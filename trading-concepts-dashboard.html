@@ -494,35 +494,53 @@
     }
 
     .tm-row[data-sabc="S"] .tm-badge-col {
-      background: linear-gradient(160deg, #fffbeb, #fef3c7);
-      border-left: 5px solid #d97706;
+      background: #ff7f7f;
+      border-left: 5px solid #dc2626;
     }
-    .tm-row[data-sabc="S"] .tm-letter {
-      color: #b45309;
+    .tm-row[data-sabc="S"] .tm-letter,
+    .tm-row[data-sabc="S"] .tm-tier-name,
+    .tm-row[data-sabc="S"] .tm-tier-rule {
+      color: #450a0a;
     }
 
     .tm-row[data-sabc="A"] .tm-badge-col {
-      background: linear-gradient(160deg, #ecfdf5, #d1fae5);
-      border-left: 5px solid var(--tier-a-bar);
+      background: #ffbf7f;
+      border-left: 5px solid #ea580c;
     }
-    .tm-row[data-sabc="A"] .tm-letter {
-      color: var(--tier-a);
+    .tm-row[data-sabc="A"] .tm-letter,
+    .tm-row[data-sabc="A"] .tm-tier-name,
+    .tm-row[data-sabc="A"] .tm-tier-rule {
+      color: #431407;
     }
 
     .tm-row[data-sabc="B"] .tm-badge-col {
-      background: linear-gradient(160deg, #eff6ff, #dbeafe);
-      border-left: 5px solid var(--primary);
+      background: #ffdf7f;
+      border-left: 5px solid #ca8a04;
     }
-    .tm-row[data-sabc="B"] .tm-letter {
-      color: var(--primary);
+    .tm-row[data-sabc="B"] .tm-letter,
+    .tm-row[data-sabc="B"] .tm-tier-name,
+    .tm-row[data-sabc="B"] .tm-tier-rule {
+      color: #422006;
     }
 
     .tm-row[data-sabc="C"] .tm-badge-col {
-      background: linear-gradient(160deg, #fff1f2, #ffe4e6);
-      border-left: 5px solid var(--tier-c-bar);
+      background: #bef264;
+      border-left: 5px solid #65a30d;
     }
-    .tm-row[data-sabc="C"] .tm-letter {
-      color: var(--tier-c);
+    .tm-row[data-sabc="C"] .tm-letter,
+    .tm-row[data-sabc="C"] .tm-tier-name,
+    .tm-row[data-sabc="C"] .tm-tier-rule {
+      color: #1a2e05;
+    }
+
+    .tm-row[data-sabc="D"] .tm-badge-col {
+      background: #7fffbf;
+      border-left: 5px solid #059669;
+    }
+    .tm-row[data-sabc="D"] .tm-letter,
+    .tm-row[data-sabc="D"] .tm-tier-name,
+    .tm-row[data-sabc="D"] .tm-tier-rule {
+      color: #022c22;
     }
 
     .tm-letter {
@@ -654,24 +672,47 @@
     }
 
     .tm-move-btn.is-current-S {
-      background: #d97706;
+      background: #dc2626;
       color: #ffffff;
-      border-color: #d97706;
+      border-color: #dc2626;
     }
     .tm-move-btn.is-current-A {
-      background: var(--tier-a);
+      background: #ea580c;
       color: #ffffff;
-      border-color: var(--tier-a);
+      border-color: #ea580c;
     }
     .tm-move-btn.is-current-B {
-      background: var(--primary);
+      background: #ca8a04;
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: #ca8a04;
     }
     .tm-move-btn.is-current-C {
-      background: var(--tier-c);
+      background: #65a30d;
       color: #ffffff;
-      border-color: var(--tier-c);
+      border-color: #65a30d;
+    }
+    .tm-move-btn.is-current-D {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .tm-right-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .tm-overview-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .tm-bench-box {
@@ -1727,18 +1768,19 @@
       </div>
 
       <div class="tm-main-split">
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="tm-board" id="tm-board"></div>
-          <div class="tm-bench-box tm-hide-print hidden" id="tm-bench-box">
-            <div class="tm-bench-header">
-              <strong style="font-size:13px;" id="tm-bench-title">🎬 Unranked Staging Tray (Click S/A/B/C or Drag into Row)</strong>
-              <span style="font-size:11.5px; color:var(--text-secondary);" id="tm-bench-count">0 remaining</span>
-            </div>
-            <div class="tm-items-col" id="tm-bench-items" style="background:transparent; padding:0;"></div>
-          </div>
-        </div>
+        <div class="tm-board" id="tm-board"></div>
 
-        <aside class="tm-preview-panel" id="tm-preview-panel"></aside>
+        <aside class="tm-right-dock tm-hide-print">
+          <div class="tm-bench-box hidden" id="tm-bench-box" data-drop-tier="BENCH">
+            <div class="tm-bench-header">
+              <strong style="font-size:12.5px;" id="tm-bench-title">🎬 Unranked Dock (Drag or Click S/A/B/C/D)</strong>
+              <span style="font-size:11px; font-weight:700; color:var(--primary);" id="tm-bench-count">0 remaining</span>
+            </div>
+            <div class="tm-items-col" id="tm-bench-items" style="background:transparent; padding:0; max-height:300px; overflow-y:auto; grid-template-columns:1fr;"></div>
+          </div>
+
+          <div class="tm-preview-panel" id="tm-preview-panel" style="position:static;"></div>
+        </aside>
       </div>
     </section>
 
@@ -1841,7 +1883,9 @@
         confluenceEn: "HTF Key Level + Killzone Session + FVG Entry",
         confluenceHi: "HTF की-लेवल + सेशन टाइमिंग + FVG एंट्री",
         bestUpgradeEn: "Execute on 5m only inside 1H liquidity pools & killzones (+20.0R, 2.33 PF, 48.3% WR on BTCUSD). Avoid 4h (0% WR).",
-        bestUpgradeHi: "सिर्फ 5m पर 1H लिक्विडिटी पूल व किलज़ोन में ट्रेड करें (BTCUSD पर +20.0R, 2.33 PF, 48.3% WR)। 4h से बचें (0% WR)।"
+        bestUpgradeHi: "सिर्फ 5m पर 1H लिक्विडिटी पूल व किलज़ोन में ट्रेड करें (BTCUSD पर +20.0R, 2.33 PF, 48.3% WR)। 4h से बचें (0% WR)।",
+        whatIsEn: "Price intentionally spikes above Equal Highs or below Equal Lows to trigger retail stop-losses (liquidity sweep), then violently reverses and breaks the prior swing (Market Structure Shift / MSS), letting you enter on the pullback FVG.",
+        whatIsHi: "इसमें प्राइस पहले जानबूझकर Equal Highs/Lows के ऊपर या नीचे जाकर रिटेल ट्रेडर्स के स्टॉप-लॉस काटता है (Liquidity Sweep), और फिर तेज रिवर्सल के साथ पिछले स्विंग को तोड़ता है (MSS) — जिसके रीटेस्ट FVG पर एंट्री ली जाती है।"
       },
       {
         id: "ict-fvg",
@@ -1872,7 +1916,9 @@
         confluenceEn: "Trend Alignment + Discount/Premium 50% Zone",
         confluenceHi: "HTF ट्रेंड + प्रीमियम/डिस्काउंट 50% ज़ोन",
         bestUpgradeEn: "Trade 15m FVGs aligned with 1H trend bias — highest total edge (+48.0R, 1.94 PF, 46.9% WR across 96 trades).",
-        bestUpgradeHi: "1H ट्रेंड बायस के साथ 15m FVG ट्रेड करें — पूरे स्टडी में सबसे ज्यादा रिटर्न (+48.0R, 1.94 PF, 46.9% WR)।"
+        bestUpgradeHi: "1H ट्रेंड बायस के साथ 15m FVG ट्रेड करें — पूरे स्टडी में सबसे ज्यादा रिटर्न (+48.0R, 1.94 PF, 46.9% WR)।",
+        whatIsEn: "A fast 3-candle institutional impulse leaves a visible gap (imbalance) between Candle 1's wick and Candle 3's wick where minimal trading occurred. When price retraces back into that gap aligned with trend bias, smart money fills remaining orders and pushes price toward the target.",
+        whatIsHi: "जब 3 कैंडल्स के तेज मूव में पहली और तीसरी कैंडल के विक्स के बीच खाली जगह (Price Imbalance) बच जाती है, तो उसे Fair Value Gap कहते हैं। ट्रेंड की दिशा में प्राइस अक्सर इस गैप को भरने लौटता है और वहीं से अगला मूव शुरू होता है।"
       },
       {
         id: "ict-ob",
@@ -1903,7 +1949,9 @@
         confluenceEn: "Must have FVG departure + Prior Liquidity Sweep",
         confluenceHi: "OB के साथ FVG और पहले लिक्विडिटी स्वीप जरूरी",
         bestUpgradeEn: "Filter OBs to 5m with 1H trend + FVG departure (+17.0R, 1.25 PF) or 1h for precision (36.8% WR, 1.46 PF).",
-        bestUpgradeHi: "OB को 5m पर 1H ट्रेंड + FVG कन्फ्लुएंस के साथ लें (+17.0R, 1.25 PF) या 1h स्विंग में चुनें (36.8% WR, 1.46 PF)।"
+        bestUpgradeHi: "OB को 5m पर 1H ट्रेंड + FVG कन्फ्लुएंस के साथ लें (+17.0R, 1.25 PF) या 1h स्विंग में चुनें (36.8% WR, 1.46 PF)।",
+        whatIsEn: "An Order Block marks the final opposite-colored candle right before a sharp institutional breakout (e.g., last bearish candle before a strong bullish rally). Traders set limit orders at that candle hoping institutions defend their footprint on the retest.",
+        whatIsHi: "तेज रैली या गिरावट से ठीक पहले बनी आखिरी विपरीत रंग की कैंडल Order Block कहलाती है। इसमें माना जाता है कि बड़े ऑर्डर्स उसी कैंडल पर लगे थे, इसलिए प्राइस के दोबारा वहां आने पर रिवर्सल ट्रेड किया जाता है।"
       },
 
       // --- Supply & Demand (3) ---
@@ -1936,7 +1984,9 @@
         confluenceEn: "Explosive 2+ Impulse Candles + Fresh HTF Base",
         confluenceHi: "ज़ोन से कम से कम 2 बड़ी इम्पल्स कैंडल्स निकलनी चाहिए",
         bestUpgradeEn: "Trade fresh 30m DBR/RBD origin zones inside 4H trend bias — achieves 45.5% WR, +9.0R net and 2.50 Profit Factor.",
-        bestUpgradeHi: "4H बायस के अंदर 30m के फ्रेश DBR/RBD ज़ोन ट्रेड करें — 45.5% WR, +9.0R और 2.50 प्रॉफिट फैक्टर मिलता है।"
+        bestUpgradeHi: "4H बायस के अंदर 30m के फ्रेश DBR/RBD ज़ोन ट्रेड करें — 45.5% WR, +9.0R और 2.50 प्रॉफिट फैक्टर मिलता है।",
+        whatIsEn: "Drop-Base-Rally (Demand) and Rally-Base-Drop (Supply) mark extreme turning points where price paused tightly (1-3 base candles) before reversing aggressively. Unfilled institutional orders sit at the base, catching sharp reversals with tight stops on the first return.",
+        whatIsHi: "जब प्राइस तेजी से गिरने के बाद 1–3 छोटी बेस कैंडल्स बनाकर अचानक ऊपर भागे (DBR), या चढ़कर तेजी से गिरे (RBD), तो वो फ्रेश रिवर्सल ज़ोन बनता है। पहली बार प्राइस वापस आने पर छोटे स्टॉप-लॉस के साथ बड़ा टारगेट मिलता है।"
       },
       {
         id: "sd-rbr-dbd",
@@ -1967,7 +2017,9 @@
         confluenceEn: "Strong Trend + Moving Average / VWAP Confluence",
         confluenceHi: "मजबूत ट्रेंड + VWAP या HTF सपोर्ट",
         bestUpgradeEn: "Upgrade from 33% to 66.7% WR (+10.2R, 4.40 PF!) by taking RBR/DBD ONLY on 1h with 4H bias confirmation.",
-        bestUpgradeHi: "इसे सिर्फ 1h पर 4H बायस के साथ ट्रेड करें — एक्यूरेसी 33% से सीधे 66.7% WR (+10.2R, 4.40 PF!) पर पहुंच जाती है।"
+        bestUpgradeHi: "इसे सिर्फ 1h पर 4H बायस के साथ ट्रेड करें — एक्यूरेसी 33% से सीधे 66.7% WR (+10.2R, 4.40 PF!) पर पहुंच जाती है।",
+        whatIsEn: "Rally-Base-Rally (RBR) and Drop-Base-Drop (DBD) are mid-trend pause zones where institutions pause briefly to accumulate before continuing in the same direction. Traders buy/sell the first pullback into that mid-trend base.",
+        whatIsHi: "चलते हुए ट्रेंड के बीच में जब प्राइस थोड़ी देर रुककर (Base बनाकर) फिर उसी दिशा में बड़ा मूव देता है, तो वह RBR/DBD कंटीन्यूएशन ज़ोन बनता है। ट्रेंड के साथ जुड़ने के लिए पहले पुलबैक पर ट्रेड लिया जाता है।"
       },
       {
         id: "sd-flip",
@@ -1998,7 +2050,9 @@
         confluenceEn: "Only trade with BOS + Fresh FVG inside flip",
         confluenceHi: "सिर्फ BOS और FVG के साथ ही ट्रेड करें",
         bestUpgradeEn: "Avoid 15m/30m (-20R/-3R) and shift Flip Zones to 1h with 4H bias — turns negative edge into 40.0% WR, +21.0R and 1.33 PF.",
-        bestUpgradeHi: "15m/30m (-20R/-3R) छोड़कर सिर्फ 1h + 4H बायस पर ट्रेड करें — इससे यही Tier C कॉन्सेप्ट 40.0% WR, +21.0R और 1.33 PF देता है।"
+        bestUpgradeHi: "15m/30m (-20R/-3R) छोड़कर सिर्फ 1h + 4H बायस पर ट्रेड करें — इससे यही Tier C कॉन्सेप्ट 40.0% WR, +21.0R और 1.33 PF देता है।",
+        whatIsEn: "Once a Supply zone is aggressively broken through, traders flip it into a Demand zone (and vice versa) expecting a bounce on retest. Because opposing orders were already spent breaking the zone, standalone flips bleed frequently unless paired with BOS + FVG.",
+        whatIsHi: "जब कोई मजबूत सप्लाई ज़ोन टूट जाता है, तो ट्रेडर्स उसे नया डिमांड ज़ोन मानकर रीटेस्ट पर ट्रेड करते हैं। लेकिन उस ज़ोन के ऑर्डर्स पहले ही खर्च हो चुके होते हैं, इसलिए अकेले फ्लिप ज़ोन पर फेकआउट बहुत होते हैं।"
       },
 
       // --- Support & Resistance (3) ---
@@ -2031,7 +2085,9 @@
         confluenceEn: "Daily/4H Swing Level + Rejection Candle",
         confluenceHi: "Daily/4H स्विंग लेवल + रिजेक्शन कैंडल",
         bestUpgradeEn: "Trade 30m Polarity Flips inside 4H trend direction for 45.9% WR, +17.4R net and 1.87 PF (avoid 15m/1h chops).",
-        bestUpgradeHi: "4H ट्रेंड की दिशा में 30m पोलैरिटी फ्लिप ट्रेड करें — 45.9% WR, +17.4R और 1.87 PF मिलता है (15m/1h से बचें)।"
+        bestUpgradeHi: "4H ट्रेंड की दिशा में 30m पोलैरिटी फ्लिप ट्रेड करें — 45.9% WR, +17.4R और 1.87 PF मिलता है (15m/1h से बचें)।",
+        whatIsEn: "A classic horizontal key swing level shifts roles: major Resistance breaks upward with conviction and turns into new Support (or Support breaks down into Resistance). Re-entering on the candle-confirmed retest rides the new trend wave cleanly.",
+        whatIsHi: "जब कोई पुराना बड़ा रेजिस्टेंस लेवल मजबूती से टूटकर नया सपोर्ट बन जाता है (या सपोर्ट टूटकर रेजिस्टेंस), तो उसे पोलैरिटी फ्लिप कहते हैं। लेवल के रीटेस्ट और रिजेक्शन कन्फर्मेशन पर ट्रेड लिया जाता है।"
       },
       {
         id: "sr-round",
@@ -2062,7 +2118,9 @@
         confluenceEn: "Wait for spike through 00 level & reclaim",
         confluenceHi: "00 लेवल के ऊपर/नीचे स्वीप होकर वापस आने पर ट्रेड करें",
         bestUpgradeEn: "Even on its best TF (5m, 1H bias), Round Numbers only break even (40.0% WR, 0.0R, 1.00 PF). Use as a sweep target, not blind entry.",
-        bestUpgradeHi: "बेस्ट TF (5m, 1H बायस) पर भी राउंड नंबर्स सिर्फ ब्रेक-ईवन (40.0% WR, 0.0R) रहते हैं। इसे एंट्री की जगह लिक्विडिटी स्वीप टारगेट मानें।"
+        bestUpgradeHi: "बेस्ट TF (5m, 1H बायस) पर भी राउंड नंबर्स सिर्फ ब्रेक-ईवन (40.0% WR, 0.0R) रहते हैं। इसे एंट्री की जगह लिक्विडिटी स्वीप टारगेट मानें।",
+        whatIsEn: "Retail traders heavily cluster buy/sell limits and stop-losses at neat psychological figures ending in 00 or 50 (e.g., 90,000 or 1.1000). Because everyone watches these exact digits, algorithms spike through them to hunt stops before reversing.",
+        whatIsHi: "बड़े राउंड नंबर्स जैसे 00 या 50 वाले लेवल्स (जैसे 90,000 या 1.1000) पर रिटेल ट्रेडर्स के बहुत सारे ऑर्डर्स और SL जमा होते हैं। मार्केट अक्सर इन नंबर्स के पार स्पाइक मारकर स्टॉप-हंट करता है।"
       },
       {
         id: "sr-trendline",
@@ -2093,7 +2151,9 @@
         confluenceEn: "Trade the Trendline Liquidity Sweep instead of blind bounce",
         confluenceHi: "अंधे बाउंस की जगह ट्रेंडलाइन स्वीप के बाद ट्रेड करें",
         bestUpgradeEn: "1h with 4H bias cuts losses nearly to breakeven (36.7% WR, -0.7R, 0.99 PF) vs 5m (-15.2R) — trade 3rd-touch sweeps instead.",
-        bestUpgradeHi: "5m (-15.2R) के मुकाबले 1h + 4H बायस नुकसान को -0.7R तक कम करता है — पर असली एज 3rd टच स्वीप के बाद रिवर्सल ट्रेड करने में है।"
+        bestUpgradeHi: "5m (-15.2R) के मुकाबले 1h + 4H बायस नुकसान को -0.7R तक कम करता है — पर असली एज 3rd टच स्वीप के बाद रिवर्सल ट्रेड करने में है।",
+        whatIsEn: "Connects two diagonal swing highs or lows and enters blindly on the 3rd touch expecting another trend bounce. Because thousands of traders draw the same diagonal line, the stop cluster just past the 3rd touch becomes prime institutional liquidity.",
+        whatIsHi: "दो स्विंग पॉइंट्स को जोड़कर एक तिरछी ट्रेंडलाइन बनाई जाती है और तीसरे टच पर बाउंस की उम्मीद में ट्रेड किया जाता है। चूंकि सबकी नज़र इसी 3rd टच पर होती है, इसलिए ट्रेंडलाइन टूटकर अक्सर SL खा लेती है।"
       },
 
       // --- Price Action (3) ---
@@ -2126,7 +2186,9 @@
         confluenceEn: "Breakout with Volume Spike + Retest Candle Confirmation",
         confluenceHi: "वॉल्यूम के साथ ब्रेकआउट + रीटेस्ट पर रिजेक्शन कैंडल",
         bestUpgradeEn: "Shift Break & Retest from 15m (-4R) to 30m with 4H trend bias — jumps to 47.8% WR, +10.0R net and 1.83 PF.",
-        bestUpgradeHi: "ब्रेक एंड रीटेस्ट को 15m (-4R) से हटाकर 30m + 4H बायस पर ट्रेड करें — सीधे 47.8% WR, +10.0R और 1.83 PF मिलता है।"
+        bestUpgradeHi: "ब्रेक एंड रीटेस्ट को 15m (-4R) से हटाकर 30m + 4H बायस पर ट्रेड करें — सीधे 47.8% WR, +10.0R और 1.83 PF मिलता है।",
+        whatIsEn: "Waits for price to decisively close outside a range or key structure level, skips chasing the breakout candle, and enters only when price pulls back to retest the broken level with a confirming rejection candle.",
+        whatIsHi: "इसमें किसी रेंज या स्ट्रक्चर लेवल के टूटने के तुरंत बाद एंट्री नहीं ली जाती, बल्कि प्राइस के वापस उस टूटे हुए लेवल पर रीटेस्ट करने और कन्फर्मेशन कैंडल देने का इंतजार किया जाता है।"
       },
       {
         id: "pa-pinbar",
@@ -2157,7 +2219,9 @@
         confluenceEn: "Only at Swing High/Low or Major S&R + 50% Wick Entry",
         confluenceHi: "सिर्फ स्विंग हाई/लो पर + 50% विक पर एंट्री",
         bestUpgradeEn: "Pin Bars lose money on 5m/15m/1h/4h, and ONLY turn profitable on 30m with 4H bias (36.8% WR, +6.5R, 1.11 PF).",
-        bestUpgradeHi: "पिन बार 5m/15m/1h/4h में लॉस देता है और सिर्फ 30m (4H बायस) पर ही प्रॉफिटेबल (36.8% WR, +6.5R, 1.11 PF) होता है।"
+        bestUpgradeHi: "पिन बार 5m/15m/1h/4h में लॉस देता है और सिर्फ 30m (4H बायस) पर ही प्रॉफिटेबल (36.8% WR, +6.5R, 1.11 PF) होता है।",
+        whatIsEn: "A single-candle rejection signal featuring a small body and a long wick (2x+ body size) showing buyers or sellers aggressively rejected an extreme price level. Works best strictly at higher-timeframe S&R, while mid-range wicks create false alarms.",
+        whatIsHi: "एक ऐसी कैंडल जिसकी बॉडी छोटी और पूंछ (Wick) बहुत लंबी होती है—जो दिखाती है कि किसी लेवल से प्राइस को तेजी से रिजेक्ट किया गया है। पर बिना बड़े S&R लेवल के यह बीच में बहुत फेल होती है।"
       },
       {
         id: "pa-double",
@@ -2188,7 +2252,9 @@
         confluenceEn: "Look for 2nd peak to sweep the 1st peak + RSI Divergence",
         confluenceHi: "दूसरा टॉप पहले को स्वीप करे + RSI डाइवर्जेंस हो तभी ट्रेड करें",
         bestUpgradeEn: "Only trade Double Tops/Bottoms on 1h aligned with 4H trend + neckline confirmation (50.0% WR, +3.2R, 1.80 PF); avoid 15m (-6.0R).",
-        bestUpgradeHi: "M/W पैटर्न को सिर्फ 1h पर 4H ट्रेंड और नेकलाइन कन्फर्मेशन के साथ ट्रेड करें (50.0% WR, +3.2R, 1.80 PF); 15m (-6.0R) से दूर रहें।"
+        bestUpgradeHi: "M/W पैटर्न को सिर्फ 1h पर 4H ट्रेंड और नेकलाइन कन्फर्मेशन के साथ ट्रेड करें (50.0% WR, +3.2R, 1.80 PF); 15m (-6.0R) से दूर रहें।",
+        whatIsEn: "Classic M (Double Top) or W (Double Bottom) chart pattern where price tests the same peak/trough twice and breaks the middle neckline. In modern markets, those two equal peaks attract stop-hunts above them before the real reversal happens.",
+        whatIsHi: "जब प्राइस एक ही हाई या लो को दो बार टेस्ट करके नेकलाइन तोड़ता है तो M या W पैटर्न बनता है। लेकिन आज के मार्केट में ऐसे Equal Highs/Lows अक्सर स्टॉप-हंट का शिकार बन जाते हैं।"
       }
     ];
 
@@ -3212,18 +3278,18 @@
         "ICT, Price Action, Supply & Demand और Support & Resistance के 12 कॉन्सेप्ट्स की एक्यूरेसी, रिपीट फ्रीक्वेंसी, सक्सेस रेट और रिस्क के आधार पर रैंकिंग।"
       );
       document.getElementById("tab-btn-tier").textContent = t("Tier List & Analysis", "टियर लिस्ट और विश्लेषण");
-      document.getElementById("tab-btn-tiermaker").textContent = t("S-A-B-C Tier Studio", "S-A-B-C टियर स्टूडियो");
+      document.getElementById("tab-btn-tiermaker").textContent = t("S-A-B-C-D Tier Studio", "S-A-B-C-D टियर स्टूडियो");
       document.getElementById("tab-btn-table").textContent = t("Full Stats Matrix", "सभी स्टैट्स टेबल");
       document.getElementById("tab-btn-charts").textContent = t("Charts & Scoring Lab", "चार्ट्स और स्कोरिंग लैब");
       document.getElementById("tm-mode-stats").textContent = t("⚡ Auto-Rank by Stats", "⚡ स्टैट्स से ऑटो-रैंक");
       document.getElementById("tm-mode-edge").textContent = t("📈 Expectancy & PF", "📈 प्रॉफिट फैक्टर रैंक");
       document.getElementById("tm-mode-accuracy").textContent = t("🎯 Win Accuracy %", "🎯 एक्यूरेसी % रैंक");
       document.getElementById("tm-mode-custom").textContent = t("✋ Custom / Video Mode", "✋ कस्टम / वीडियो मोड");
-      document.getElementById("tm-bench-label").textContent = t("Unrank All (Video Bench)", "अन-रैंक करें (वीडियो)");
+      document.getElementById("tm-bench-label").textContent = t("Start Blank (Video Bench)", "ब्लैंक शुरू करें (वीडियो)");
       document.getElementById("tm-auto-label").textContent = t("Reset to Stats", "स्टैट्स पर रीसेट");
       document.getElementById("tm-bench-title").textContent = t(
-        "🎬 Unranked Staging Tray (Click S/A/B/C or Drag into Row)",
-        "🎬 अन-रैंक्ड ट्रे (कार्ड पर S/A/B/C दबाएं या ऊपर खींचें)"
+        "🎬 Unranked Dock (Click S/A/B/C/D or Drag Left)",
+        "🎬 अन-रैंक्ड साइड पैनल (S/A/B/C/D दबाएं या बाईं ओर खींचें)"
       );
       document.getElementById("best-version-label").textContent = state.timeframeFilter === "BEST"
         ? t("Best Version: ON", "बेस्ट वर्ज़न: ON")
@@ -3254,40 +3320,64 @@
     }
 
     // =========================================================================
-    // RENDER S-A-B-C TIER STUDIO (TAB 4)
+    // RENDER S-A-B-C-D TIER STUDIO (TAB 4)
     // =========================================================================
+    const SABCD_STORAGE_KEY = "blockcraft_sabcd_v2";
+    try {
+      const savedSABCD = JSON.parse(localStorage.getItem(SABCD_STORAGE_KEY) || "null");
+      if (savedSABCD && savedSABCD.tmCustom && Object.keys(savedSABCD.tmCustom).length) {
+        state.tmMode = savedSABCD.tmMode || "custom";
+        state.tmCustom = savedSABCD.tmCustom;
+      }
+    } catch (_) {}
+
+    function saveSABCDState() {
+      try {
+        if (state.tmMode === "custom") {
+          localStorage.setItem(SABCD_STORAGE_KEY, JSON.stringify({ tmMode: state.tmMode, tmCustom: state.tmCustom }));
+        } else {
+          localStorage.removeItem(SABCD_STORAGE_KEY);
+        }
+      } catch (_) {}
+    }
+
     function getSABCTier(c, modeOverride = null) {
       const mode = modeOverride || state.tmMode;
       if (mode === "custom" && state.tmCustom[c.id]) return state.tmCustom[c.id];
       if (mode === "accuracy") {
         if (c.accuracy >= 50) return "S";
         if (c.accuracy >= 45) return "A";
-        if (c.accuracy >= 33) return "B";
-        return "C";
+        if (c.accuracy >= 35) return "B";
+        if (c.accuracy >= 27) return "C";
+        return "D";
       }
       if (mode === "edge") {
         if (c.isTFMode) {
           if ((c.profitFactor >= 2.2 && c.netR >= 9) || (c.profitFactor >= 1.9 && c.netR >= 25)) return "S";
           if (c.profitFactor >= 1.5 && c.netR >= 8) return "A";
           if (c.profitFactor >= 1.05 && c.netR > 0) return "B";
-          return "C";
+          if (c.profitFactor >= 0.80 && c.netR > -8) return "C";
+          return "D";
         }
         if (c.profitFactor >= 2.5 && c.expectancy >= 0.80) return "S";
         if (c.profitFactor >= 1.8 && c.expectancy >= 0.45) return "A";
         if (c.profitFactor >= 1.05 && c.expectancy > 0) return "B";
-        return "C";
+        if (c.profitFactor >= 0.65) return "C";
+        return "D";
       }
-      // Default: "stats" (holistic reliability + profitability)
+      // Default: "stats" (holistic reliability + profitability across S / A / B / C / D)
       if (c.isTFMode) {
         if ((c.netR >= 18 && c.profitFactor >= 1.8 && c.accuracy >= 45) || (c.accuracy >= 55 && c.profitFactor >= 3.0 && c.netR >= 10)) return "S";
         if (c.netR >= 8 && c.profitFactor >= 1.5 && c.accuracy >= 40) return "A";
         if (c.netR > 0 && c.profitFactor >= 1.05) return "B";
-        return "C";
+        if (c.netR > -8 && c.profitFactor >= 0.80) return "C";
+        return "D";
       }
       if (c.score >= 82 && c.accuracy >= 50 && c.profitFactor >= 2.5) return "S";
       if (c.score >= 71 || (c.accuracy >= 45 && c.profitFactor >= 1.8)) return "A";
       if (c.expectancy > 0 && c.profitFactor >= 1.05) return "B";
-      return "C";
+      if (c.accuracy >= 25 && c.profitFactor >= 0.65) return "C";
+      return "D";
     }
 
     function getSABCRankMetric(c) {
@@ -3309,6 +3399,7 @@
       state.tmCustom[cardId] = targetTier;
       state.selectedId = cardId;
       if (!items.some(x => x.id === cardId)) state.selectedId = items[0] ? items[0].id : cardId;
+      saveSABCDState();
       renderAll();
     }
 
@@ -3345,14 +3436,20 @@
         {
           key: "B",
           name: t("Situational", "कंडीशनल"),
-          rule: state.tmMode === "accuracy" ? t("WR 33–44.9%", "WR 33–44.9%")
+          rule: state.tmMode === "accuracy" ? t("WR 35–44.9%", "WR 35–44.9%")
             : t("Positive Exp (PF ≥ 1.05)", "पॉजिटिव एज (PF ≥ 1.05)")
         },
         {
           key: "C",
-          name: t("Trap Zone", "ट्रैप ज़ोन"),
-          rule: state.tmMode === "accuracy" ? t("WR < 33%", "WR < 33%")
-            : t("Negative / Breakeven", "लॉस / ब्रेक-ईवन")
+          name: t("Weak / Trap", "कमजोर / ट्रैप"),
+          rule: state.tmMode === "accuracy" ? t("WR 27–34.9%", "WR 27–34.9%")
+            : t("Mild Loss / 40–58% Trap", "हल्का लॉस / हाई ट्रैप")
+        },
+        {
+          key: "D",
+          name: t("Avoid Alone", "अकेले से बचें"),
+          rule: state.tmMode === "accuracy" ? t("WR < 27%", "WR < 27%")
+            : t("Lowest Win% & PF", "सबसे कम Win% व PF")
         }
       ];
 
@@ -3377,9 +3474,9 @@
               <div><span class="lbl">PF</span><strong>${c.profitFactor.toFixed(2)}</strong></div>
             </div>
             <div class="tm-move-bar tm-hide-print">
-              <span style="font-size:10px;font-weight:700;color:var(--text-muted);">${t("Move:", "बदलें:")}</span>
+              <span style="font-size:10px;font-weight:700;color:var(--text-muted);">${t("Tier:", "टियर:")}</span>
               <div class="tm-move-btns">
-                ${["S", "A", "B", "C"].map(tr => `
+                ${["S", "A", "B", "C", "D"].map(tr => `
                   <button type="button" class="tm-move-btn ${c.sabc === tr ? `is-current-${tr}` : ""}" data-move-id="${c.id}" data-move-tier="${tr}">${tr}</button>
                 `).join("")}
               </div>
@@ -3408,16 +3505,34 @@
 
       const benchList = allItems.filter(c => c.sabc === "BENCH");
       benchBox.classList.toggle("hidden", benchList.length === 0);
-      document.getElementById("tm-bench-count").textContent = t(`${benchList.length} concepts remaining`, `${benchList.length} कॉन्सेप्ट बाकी`);
+      document.getElementById("tm-bench-count").textContent = t(`${benchList.length} unranked`, `${benchList.length} बाकी`);
       benchItemsEl.innerHTML = benchList.map(renderChip).join("");
 
-      // Right Preview Panel (Selected Concept Proof & S-A-B-C Tally)
+      // Right Preview Panel: Strategy Mechanism Overview + Why S/A/B/C/D Tier Proof
       const sel = allItems.find(x => x.id === state.selectedId) || allItems[0];
       if (sel) {
-        const counts = { S: 0, A: 0, B: 0, C: 0 };
+        const counts = { S: 0, A: 0, B: 0, C: 0, D: 0 };
         allItems.forEach(x => { if (counts[x.sabc] !== undefined) counts[x.sabc]++; });
-        const badgeColor = sel.sabc === "S" ? "#d97706" : sel.sabc === "A" ? "var(--tier-a)" : sel.sabc === "B" ? "var(--primary)" : "var(--tier-c)";
+        const badgeStyles = {
+          S: { bg: "#ff7f7f", bd: "#dc2626", fg: "#450a0a" },
+          A: { bg: "#ffbf7f", bd: "#ea580c", fg: "#431407" },
+          B: { bg: "#ffdf7f", bd: "#ca8a04", fg: "#422006" },
+          C: { bg: "#bef264", bd: "#65a30d", fg: "#1a2e05" },
+          D: { bg: "#7fffbf", bd: "#059669", fg: "#022c22" },
+          BENCH: { bg: "#f1f5f9", bd: "#94a3b8", fg: "#334155" }
+        };
+        const bs = badgeStyles[sel.sabc] || badgeStyles.BENCH;
         const bestNote = state.lang === "hi" ? sel.bestUpgradeHi : sel.bestUpgradeEn;
+        const whatIs = state.lang === "hi" ? sel.whatIsHi : sel.whatIsEn;
+        const autoTier = getSABCTier(sel, "stats");
+        const tierLabel = sel.sabc === "BENCH" ? autoTier : sel.sabc;
+        const headlineMap = {
+          S: t(`Why This Strategy Is S-Tier (God Tier Edge)`, `ये स्ट्रैटेजी S-Tier (सबसे बेस्ट) क्यों है?`),
+          A: t(`Why This Strategy Is A-Tier (Elite Edge)`, `ये स्ट्रैटेजी A-Tier क्यों है?`),
+          B: t(`Why This Strategy Is B-Tier (Conditional)`, `ये स्ट्रैटेजी B-Tier क्यों है?`),
+          C: t(`Why This Strategy Is C-Tier (Weak / Trap-Prone)`, `ये स्ट्रैटेजी C-Tier क्यों है?`),
+          D: t(`Why This Strategy Is D-Tier (Avoid Standalone)`, `ये स्ट्रैटेजी D-Tier (सबसे कमजोर) क्यों है?`)
+        };
 
         previewEl.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding-bottom:10px;">
@@ -3425,36 +3540,50 @@
               <span class="cat-badge ${getCategoryClass(sel.category)}">${sel.catLabel} • ${sel.isTFMode ? `${sel.activeTF} (${sel.biasTF})` : `${sel.bestExecTF} (${sel.biasTF})`}</span>
               <h3 style="font-size:16px;font-weight:800;margin-top:5px;">${state.lang === "hi" ? sel.nameHi : sel.name}</h3>
             </div>
-            <div style="min-width:62px;padding:6px 10px;border-radius:12px;border:2px solid ${badgeColor};text-align:center;background:#fcfdff;">
-              <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;color:${badgeColor};">${t("Rank", "रैंक")}</div>
-              <div style="font-size:24px;font-weight:900;line-height:1.05;color:${badgeColor};">${sel.sabc === "BENCH" ? "—" : sel.sabc}</div>
-              <div class="tabular" style="font-size:10.5px;font-weight:700;color:var(--text-secondary);">${sel.score}/100</div>
+            <div style="min-width:62px;padding:6px 10px;border-radius:12px;border:2px solid ${bs.bd};text-align:center;background:${bs.bg};">
+              <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;color:${bs.fg};">${t("Rank", "रैंक")}</div>
+              <div style="font-size:24px;font-weight:900;line-height:1.05;color:${bs.fg};">${sel.sabc === "BENCH" ? "—" : sel.sabc}</div>
+              <div class="tabular" style="font-size:10.5px;font-weight:800;color:${bs.fg};">${sel.score}/100</div>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;">
-            ${["S", "A", "B", "C"].map(k => `
-              <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 4px;">
-                <div style="font-size:10px;font-weight:800;color:${k === "S" ? "#b45309" : k === "A" ? "var(--tier-a)" : k === "B" ? "var(--primary)" : "var(--tier-c)"};">${k} Tier</div>
-                <strong class="tabular" style="font-size:15px;">${counts[k]}</strong>
-              </div>
-            `).join("")}
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;">
+            ${["S", "A", "B", "C", "D"].map(k => {
+              const ks = badgeStyles[k];
+              return `<div style="background:${ks.bg};border:1px solid ${ks.bd};border-radius:8px;padding:5px 2px;">
+                <div style="font-size:10px;font-weight:900;color:${ks.fg};">${k} Tier</div>
+                <strong class="tabular" style="font-size:14px;color:${ks.fg};">${counts[k]}</strong>
+              </div>`;
+            }).join("")}
+          </div>
+
+          <div class="tm-overview-box">
+            <div style="font-size:11.5px;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;">
+              <span>📖 ${t("What Happens In This Strategy?", "इस स्ट्रैटेजी में क्या होता है?")}</span>
+              <span>1:${sel.rr} R:R</span>
+            </div>
+            <div style="font-size:12px;line-height:1.48;color:var(--text-main);">${whatIs || ""}</div>
+          </div>
+
+          <div class="reasoning-card" style="padding:10px 12px;border-left-color:${bs.bd};">
+            <div class="reasoning-title">${headlineMap[tierLabel] || t("Statistical Verdict", "डेटा का निष्कर्ष")}</div>
+            <div class="reasoning-text">${state.lang === "hi" ? sel.whyHi : sel.whyEn}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px;"><span style="display:block;font-size:9.5px;color:var(--text-muted);font-weight:700;">WIN %</span><strong class="tabular" style="font-size:12px;color:var(--primary);">${sel.accuracy}%</strong></div>
+              <div style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px;"><span style="display:block;font-size:9.5px;color:var(--text-muted);font-weight:700;">${sel.isTFMode ? "NET R" : "EXPECTANCY"}</span><strong class="tabular" style="font-size:12px;color:${(sel.isTFMode ? sel.netR : sel.expectancy) >= 0 ? "var(--tier-a)" : "var(--tier-c)"};">${sel.isTFMode ? `${sel.netR >= 0 ? "+" : ""}${sel.netR}R` : `${sel.expectancy >= 0 ? "+" : ""}${sel.expectancy.toFixed(2)}R`}</strong></div>
+              <div style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px;"><span style="display:block;font-size:9.5px;color:var(--text-muted);font-weight:700;">PROFIT FACTOR</span><strong class="tabular" style="font-size:12px;">${sel.profitFactor.toFixed(2)}</strong></div>
+            </div>
           </div>
 
           <div class="diagram-box" style="padding:10px;">
             <div class="diagram-header">
-              <span>${t("Setup Blueprint", "चार्ट ब्लूप्रिंट")}</span>
+              <span>${t("Visual Chart Blueprint", "चार्ट ब्लूप्रिंट")}</span>
               <span>Exec: ${sel.isTFMode ? sel.activeTF : sel.bestExecTF} • Bias: ${sel.biasTF}</span>
             </div>
             ${renderPatternSVG(sel.diagramType)}
           </div>
 
           ${renderTFStrip(sel.id, true)}
-
-          <div class="reasoning-card" style="padding:10px 12px;">
-            <div class="reasoning-title">${t("Statistical Verdict", "डेटा का निष्कर्ष")}</div>
-            <div class="reasoning-text">${state.lang === "hi" ? sel.whyHi : sel.whyEn}</div>
-          </div>
 
           <div class="best-banner">
             <div class="best-banner-title">
@@ -3464,12 +3593,13 @@
             <div class="best-banner-desc">${bestNote || ""}</div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);">
-            <span style="font-size:12px;font-weight:600;color:var(--text-secondary);">${t("Quick Assign Tier:", "तुरंत टियर चुनें:")}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:700;color:var(--text-secondary);">${t("Move To:", "टियर चुनें:")}</span>
             <div class="tm-move-btns">
-              ${["S", "A", "B", "C"].map(tr => `
+              ${["S", "A", "B", "C", "D"].map(tr => `
                 <button type="button" class="tm-move-btn ${sel.sabc === tr ? `is-current-${tr}` : ""}" data-move-id="${sel.id}" data-move-tier="${tr}">${tr}</button>
               `).join("")}
+              <button type="button" class="tm-move-btn" style="width:auto;padding:0 7px;" data-move-id="${sel.id}" data-move-tier="BENCH" title="Move back to Unranked Dock">${t("Unrank", "हटाएं")}</button>
             </div>
           </div>
         `;
@@ -3650,6 +3780,7 @@
           });
         }
         state.tmMode = m;
+        saveSABCDState();
         renderAll();
       });
     });
@@ -3657,12 +3788,14 @@
     document.getElementById("tm-btn-bench").addEventListener("click", () => {
       state.tmMode = "custom";
       CONCEPTS.forEach(c => { state.tmCustom[c.id] = "BENCH"; });
+      saveSABCDState();
       renderAll();
     });
 
     document.getElementById("tm-btn-auto").addEventListener("click", () => {
       state.tmMode = "stats";
       state.tmCustom = {};
+      saveSABCDState();
       renderAll();
     });
 
@@ -3670,6 +3803,7 @@
       state.customTiers = {};
       state.tmMode = "stats";
       state.tmCustom = {};
+      saveSABCDState();
       state.timeframeFilter = "ALL";
       state.weights = { accuracy: 35, reaction: 25, frequency: 20, safety: 20 };
       state.revealMode = false;
