@@ -1,0 +1,13 @@
+Strategy,Tier,Category,Best Timeframe,HTF Bias TF,Best TF Trades/30d,Best TF Win Rate %,Best TF Net R,Best TF Expectancy (R),Best TF Profit Factor,5m WR% | NetR,15m WR% | NetR,30m WR% | NetR,1h WR% | NetR,4h WR% | NetR
+"Liquidity Sweep + MSS (HTF Bias)",A,"ICT",5m,1H,62.1,48.3,20,0.69,2.33,"29tr / 48.3% / +20R","23tr / 30.4% / +1.5R","11tr / 27.3% / -0.5R","9tr / 33.3% / +1.5R","3tr / 0% / -3R"
+"Fair Value Gap (FVG) With Trend",A,"ICT",15m,1H,96,46.9,48,0.5,1.94,"132tr / 40.9% / +40.8R","96tr / 46.9% / +48R","57tr / 36.8% / +10.2R","51tr / 41.2% / +16.2R","21tr / 33.3% / +1.4R"
+"DBR / RBD Reversal Zone",A,"Supply & Demand",30m,4H,11,45.5,9,0.82,2.5,"23tr / 26.1% / +1R","20tr / 25% / +0R","11tr / 45.5% / +9R","8tr / 25% / +0R","6tr / 33.3% / +2R"
+"Horizontal Key Level Polarity Flip",A,"Support & Resistance",30m,4H,37,45.9,17.4,0.47,1.87,"100tr / 32% / +2.4R","84tr / 29.8% / -4R","37tr / 45.9% / +17.4R","42tr / 26.2% / -6.8R","11tr / 54.5% / +8.2R"
+"Break & Retest",B,"Price Action",30m,4H,23,47.8,10,0.43,1.83,"107tr / 34.6% / +4R","61tr / 31.1% / -4R","23tr / 47.8% / +10R","35tr / 31.4% / -2R","11tr / 45.5% / +4R"
+"Order Block (Standalone OB)",B,"ICT",5m,1H,218.6,33.3,17,0.17,1.25,"102tr / 33.3% / +17R","76tr / 30.3% / +4.5R","52tr / 36.5% / +14.5R","38tr / 36.8% / +11R","21tr / 28.6% / +0R"
+"RBR / DBD Continuation Zone",B,"Supply & Demand",1h,4H,4.5,66.7,10.2,1.13,4.4,"39tr / 35.9% / +5.8R","28tr / 39.3% / +7.2R","18tr / 33.3% / +1.2R","9tr / 66.7% / +10.2R","6tr / 33.3% / +0.4R"
+"Pin Bar / Rejection Wick",B,"Price Action",30m,4H,95,36.8,6.5,0.07,1.11,"220tr / 31.8% / -17R","172tr / 32% / -12.5R","95tr / 36.8% / +6.5R","81tr / 27.2% / -17.2R","34tr / 29.4% / -5R"
+"Supply-Turned-Demand Flip Zone",C,"Supply & Demand",1h,4H,52.5,40,21,0.2,1.33,"287tr / 34.5% / +10R","197tr / 29.9% / -20R","117tr / 32.5% / -3R","105tr / 40% / +21R","37tr / 43.2% / +11R"
+"Psychological Round Numbers",C,"Support & Resistance",5m,1H,546.4,40,0,0,1,"255tr / 40% / +0R","242tr / 38.8% / -7R","156tr / 35.9% / -16R","173tr / 37.6% / -10.5R","77tr / 26% / -27R"
+"Double Top / Double Bottom",C,"Price Action",1h,4H,4,50,3.2,0.4,1.8,"40tr / 37.5% / +2R","20tr / 25% / -6R","8tr / 25% / -2.4R","8tr / 50% / +3.2R","3tr / 33.3% / -0.2R"
+"Dynamic Trendline (3rd Touch)",C,"Support & Resistance",1h,4H,39.5,36.7,-0.7,-0.01,0.99,"188tr / 34% / -15.2R","143tr / 35% / -8R","69tr / 29% / -15R","79tr / 36.7% / -0.7R","27tr / 33.3% / -2.7R"
