@@ -564,10 +564,10 @@
     }
 
     .tm-items-col {
-      padding: 12px;
+      padding: 10px 12px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 9px;
       align-content: start;
       background: #fcfdff;
     }
@@ -575,40 +575,55 @@
     .tm-chip {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 11px;
+      border-radius: 10px;
+      padding: 7px 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       cursor: grab;
       transition: all 0.14s ease;
       position: relative;
+      user-select: none;
+      -webkit-user-drag: element;
+    }
+
+    .tm-chip:active {
+      cursor: grabbing;
     }
 
     .tm-chip:hover {
       border-color: var(--border-strong);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-sm);
     }
 
     .tm-chip.selected {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
       background: #f8fbff;
     }
 
-    .tm-chip-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    .tm-chip-img {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 4px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .tm-chip-img svg {
+      height: 74px !important;
+      width: 100% !important;
+      display: block;
     }
 
     .tm-chip-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.25;
+      text-align: center;
     }
 
     .tm-chip-metrics {
@@ -717,9 +732,17 @@
 
     .tm-bench-box {
       background: var(--bg-card);
-      border: 1.5px dashed var(--border-strong);
+      border: 2px dashed var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      padding: 14px;
+      min-height: 150px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .tm-bench-box.drag-over {
+      border-color: var(--primary);
+      background: #f8fbff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
     .tm-bench-header {
@@ -1768,17 +1791,19 @@
       </div>
 
       <div class="tm-main-split">
-        <div class="tm-board" id="tm-board"></div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="tm-board" id="tm-board"></div>
+
+          <div class="tm-bench-box tm-hide-print" id="tm-bench-box" data-drop-tier="BENCH">
+            <div class="tm-bench-header">
+              <strong style="font-size:13px;" id="tm-bench-title">🎬 Strategy Drag Pool — Drag Cards Into S / A / B / C / D Rows Above (Click Any Card for Overview)</strong>
+              <span style="font-size:11.5px; font-weight:700; color:var(--primary);" id="tm-bench-count">12 unranked</span>
+            </div>
+            <div class="tm-items-col" id="tm-bench-items" style="background:transparent; padding:0;"></div>
+          </div>
+        </div>
 
         <aside class="tm-right-dock tm-hide-print">
-          <div class="tm-bench-box hidden" id="tm-bench-box" data-drop-tier="BENCH">
-            <div class="tm-bench-header">
-              <strong style="font-size:12.5px;" id="tm-bench-title">🎬 Unranked Dock (Drag or Click S/A/B/C/D)</strong>
-              <span style="font-size:11px; font-weight:700; color:var(--primary);" id="tm-bench-count">0 remaining</span>
-            </div>
-            <div class="tm-items-col" id="tm-bench-items" style="background:transparent; padding:0; max-height:300px; overflow-y:auto; grid-template-columns:1fr;"></div>
-          </div>
-
           <div class="tm-preview-panel" id="tm-preview-panel" style="position:static;"></div>
         </aside>
       </div>
@@ -3288,8 +3313,8 @@
       document.getElementById("tm-bench-label").textContent = t("Start Blank (Video Bench)", "ब्लैंक शुरू करें (वीडियो)");
       document.getElementById("tm-auto-label").textContent = t("Reset to Stats", "स्टैट्स पर रीसेट");
       document.getElementById("tm-bench-title").textContent = t(
-        "🎬 Unranked Dock (Click S/A/B/C/D or Drag Left)",
-        "🎬 अन-रैंक्ड साइड पैनल (S/A/B/C/D दबाएं या बाईं ओर खींचें)"
+        "🎬 Strategy Drag Pool — Drag Cards Up Into S / A / B / C / D (Click Any Card for Overview)",
+        "🎬 ब्लैंक ड्रैग एरिया — नीचे से कार्ड खींचकर ऊपर S / A / B / C / D में रैंक करें (क्लिक करके ओवरव्यू देखें)"
       );
       document.getElementById("best-version-label").textContent = state.timeframeFilter === "BEST"
         ? t("Best Version: ON", "बेस्ट वर्ज़न: ON")
@@ -3322,14 +3347,23 @@
     // =========================================================================
     // RENDER S-A-B-C-D TIER STUDIO (TAB 4)
     // =========================================================================
-    const SABCD_STORAGE_KEY = "blockcraft_sabcd_v2";
+    const SABCD_STORAGE_KEY = "blockcraft_sabcd_v3";
+    function setBlankBenchDefault() {
+      state.tmMode = "custom";
+      state.tmCustom = {};
+      CONCEPTS.forEach(c => { state.tmCustom[c.id] = "BENCH"; });
+    }
     try {
       const savedSABCD = JSON.parse(localStorage.getItem(SABCD_STORAGE_KEY) || "null");
       if (savedSABCD && savedSABCD.tmCustom && Object.keys(savedSABCD.tmCustom).length) {
         state.tmMode = savedSABCD.tmMode || "custom";
         state.tmCustom = savedSABCD.tmCustom;
+      } else {
+        setBlankBenchDefault();
       }
-    } catch (_) {}
+    } catch (_) {
+      setBlankBenchDefault();
+    }
 
     function saveSABCDState() {
       try {
@@ -3456,31 +3490,10 @@
       const renderChip = (c) => {
         const isSel = c.id === state.selectedId;
         const name = state.lang === "hi" ? c.nameHi : c.name;
-        const shownTF = c.isTFMode ? c.activeTF : c.bestExecTF;
-        const midLbl = c.isTFMode ? "Net R" : "Exp";
-        const midVal = c.isTFMode
-          ? `<strong style="color:${c.netR >= 0 ? "var(--tier-a)" : "var(--tier-c)"}">${c.netR > 0 ? "+" : ""}${c.netR}R</strong>`
-          : `<strong style="color:${c.expectancy >= 0 ? "var(--tier-a)" : "var(--tier-c)"}">${c.expectancy >= 0 ? "+" : ""}${c.expectancy.toFixed(2)}R</strong>`;
         return `
           <div class="tm-chip ${isSel ? "selected" : ""}" draggable="true" data-tm-id="${c.id}">
-            <div class="tm-chip-top">
-              <span class="cat-badge ${getCategoryClass(c.category)}">${c.catLabel} • ${shownTF}</span>
-              <span class="tabular" style="font-size:11px;font-weight:800;color:var(--text-secondary);">${c.score}/100</span>
-            </div>
+            <div class="tm-chip-img">${renderPatternSVG(c.diagramType)}</div>
             <div class="tm-chip-title">${name}</div>
-            <div class="tm-chip-metrics tabular">
-              <div><span class="lbl">Win%</span><strong>${c.accuracy}%</strong></div>
-              <div><span class="lbl">${midLbl}</span>${midVal}</div>
-              <div><span class="lbl">PF</span><strong>${c.profitFactor.toFixed(2)}</strong></div>
-            </div>
-            <div class="tm-move-bar tm-hide-print">
-              <span style="font-size:10px;font-weight:700;color:var(--text-muted);">${t("Tier:", "टियर:")}</span>
-              <div class="tm-move-btns">
-                ${["S", "A", "B", "C", "D"].map(tr => `
-                  <button type="button" class="tm-move-btn ${c.sabc === tr ? `is-current-${tr}` : ""}" data-move-id="${c.id}" data-move-tier="${tr}">${tr}</button>
-                `).join("")}
-              </div>
-            </div>
           </div>
         `;
       };
@@ -3497,16 +3510,18 @@
               <div class="tm-tier-rule">${r.rule}</div>
             </div>
             <div class="tm-items-col">
-              ${list.length ? list.map(renderChip).join("") : `<div style="grid-column:1/-1;padding:16px;text-align:center;color:var(--text-muted);font-size:12px;">${t(`Drop concepts here or click [${r.key}] on any card`, `यहाँ ड्रैग करें या किसी कार्ड पर [${r.key}] दबाएं`)}</div>`}
+              ${list.length ? list.map(renderChip).join("") : `<div style="grid-column:1/-1;padding:18px;text-align:center;color:var(--text-muted);font-size:12px;">${t(`Drag strategies here for ${r.key}-Tier`, `यहाँ ${r.key}-Tier के लिए कार्ड ड्रैग करें`)}</div>`}
             </div>
           </div>
         `;
       }).join("");
 
       const benchList = allItems.filter(c => c.sabc === "BENCH");
-      benchBox.classList.toggle("hidden", benchList.length === 0);
-      document.getElementById("tm-bench-count").textContent = t(`${benchList.length} unranked`, `${benchList.length} बाकी`);
-      benchItemsEl.innerHTML = benchList.map(renderChip).join("");
+      benchBox.classList.remove("hidden");
+      document.getElementById("tm-bench-count").textContent = t(`${benchList.length} in drag pool`, `${benchList.length} कार्ड बाकी`);
+      benchItemsEl.innerHTML = benchList.length
+        ? benchList.map(renderChip).join("")
+        : `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px;">${t("All 12 concepts ranked! Drag any card back here to unrank it, or click \"Start Blank (Video Bench)\" above.", "सभी 12 कॉन्सेप्ट रैंक हो चुके हैं! वापस अन-रैंक करने के लिए किसी कार्ड को यहाँ ड्रैग करें।")}</div>`;
 
       // Right Preview Panel: Strategy Mechanism Overview + Why S/A/B/C/D Tier Proof
       const sel = allItems.find(x => x.id === state.selectedId) || allItems[0];
@@ -3566,7 +3581,7 @@
           </div>
 
           <div class="reasoning-card" style="padding:10px 12px;border-left-color:${bs.bd};">
-            <div class="reasoning-title">${headlineMap[tierLabel] || t("Statistical Verdict", "डेटा का निष्कर्ष")}</div>
+            <div class="reasoning-title">${headlineMap[tierLabel] || t("Statistical Verdict", "डेटा का निष्कर्ष")} ${sel.sabc === "BENCH" ? `<span style="font-size:10.5px;font-weight:800;color:var(--primary);margin-left:4px;">(${t("Data Suggests:", "डेटा रैंक:")} ${autoTier})</span>` : ""}</div>
             <div class="reasoning-text">${state.lang === "hi" ? sel.whyHi : sel.whyEn}</div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;">
               <div style="background:#fff;border:1px solid var(--border);border-radius:7px;padding:4px;"><span style="display:block;font-size:9.5px;color:var(--text-muted);font-weight:700;">WIN %</span><strong class="tabular" style="font-size:12px;color:var(--primary);">${sel.accuracy}%</strong></div>
@@ -3615,7 +3630,16 @@
           renderInspector();
         });
         chip.addEventListener("dragstart", (e) => {
-          e.dataTransfer.setData("text/plain", chip.getAttribute("data-tm-id"));
+          const id = chip.getAttribute("data-tm-id");
+          window._tmDragId = id;
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", id);
+          }
+        });
+        chip.addEventListener("dragend", () => {
+          window._tmDragId = null;
+          rootScope.querySelectorAll("[data-drop-tier]").forEach(z => z.classList.remove("drag-over"));
         });
       });
 
@@ -3627,18 +3651,34 @@
       });
 
       rootScope.querySelectorAll("[data-drop-tier]").forEach(zone => {
-        zone.addEventListener("dragover", (e) => {
+        const badge = zone.querySelector(".tm-badge-col");
+        if (badge) {
+          badge.style.cursor = "pointer";
+          badge.title = t("Click to place selected card into this tier", "सेलेक्टेड कार्ड को इस टियर में डालने के लिए क्लिक करें");
+          badge.addEventListener("click", () => {
+            if (state.selectedId) moveCardToSABC(state.selectedId, zone.getAttribute("data-drop-tier"));
+          });
+        }
+        zone.addEventListener("dragenter", (e) => {
           e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
           zone.classList.add("drag-over");
         });
-        zone.addEventListener("dragleave", () => {
-          zone.classList.remove("drag-over");
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", (e) => {
+          if (!zone.contains(e.relatedTarget)) zone.classList.remove("drag-over");
         });
         zone.addEventListener("drop", (e) => {
           e.preventDefault();
+          e.stopPropagation();
           zone.classList.remove("drag-over");
-          const cardId = e.dataTransfer.getData("text/plain");
+          const cardId = (e.dataTransfer && e.dataTransfer.getData("text/plain")) || window._tmDragId;
           const targetTier = zone.getAttribute("data-drop-tier");
+          window._tmDragId = null;
           if (cardId && targetTier) moveCardToSABC(cardId, targetTier);
         });
       });
