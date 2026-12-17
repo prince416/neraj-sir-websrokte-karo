@@ -612,10 +612,17 @@
       pointer-events: none;
     }
 
-    .tm-chip-img svg {
+    .tm-chip-img svg,
+    .tm-chip-img img.diagram-chart-img {
       height: 74px !important;
       width: 100% !important;
       display: block;
+    }
+
+    .tm-chip-img img.diagram-chart-img {
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 5px;
     }
 
     .tm-chip-title {
@@ -1152,6 +1159,15 @@
       padding: 10px 12px;
     }
 
+    .diagram-box img.diagram-chart-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
     .diagram-header {
       display: flex;
       justify-content: space-between;
@@ -1668,8 +1684,14 @@
         padding: 6px 8px;
       }
 
-      .print-dossier-card svg {
+      .print-dossier-card svg,
+      .print-dossier-card img.diagram-chart-img {
         height: 88px !important;
+      }
+
+      .print-dossier-card img.diagram-chart-img {
+        width: 100% !important;
+        object-fit: contain;
       }
     }
   </style>
@@ -2490,7 +2512,22 @@
     // =========================================================================
     // MINI SVG CANDLESTICK DIAGRAMS (LIGHT MODE)
     // =========================================================================
+    const CHART_IMAGES = {
+      fvg: { src: "./charts/fvg-with-trend.png", alt: "Fair Value Gap (FVG) With Trend" },
+      sweep_mss: { src: "./charts/liquidity-sweep-mss.png", alt: "Liquidity Sweep + MSS" },
+      sr_flip: { src: "./charts/horizontal-key-flip.png", alt: "Horizontal Key Level Polarity Flip" },
+      sd_reversal: { src: "./charts/dbr-rbd.png", alt: "DBR / RBD Reversal Zone" },
+      pa_retest: { src: "./charts/break-retest.png", alt: "Break & Retest (Structure Pullback)" },
+      pa_pinbar: { src: "./charts/pin-bar-rejection.png", alt: "Pin Bar / Rejection Wick" },
+      ob: { src: "./charts/order-block.png", alt: "Order Block (Standalone OB)" }
+    };
+
     function renderPatternSVG(type) {
+      if (CHART_IMAGES[type]) {
+        const img = CHART_IMAGES[type];
+        return `<img class="diagram-chart-img" src="${img.src}" alt="${img.alt}" draggable="false" />`;
+      }
+
       const grid = `<line x1="10" y1="30" x2="350" y2="30" stroke="#e2e8f0" stroke-dasharray="3 3"/>
                     <line x1="10" y1="70" x2="350" y2="70" stroke="#e2e8f0" stroke-dasharray="3 3"/>
                     <line x1="10" y1="110" x2="350" y2="110" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
