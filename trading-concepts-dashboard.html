@@ -40,6 +40,8 @@
       --cat-sd-bg: #ccfbf1;
       --cat-sr: #7c3aed;
       --cat-sr-bg: #f3e8ff;
+      --cat-ind: #0891b2;
+      --cat-ind-bg: #cffafe;
 
       --primary: #2563eb;
       --primary-bg: #eff6ff;
@@ -988,6 +990,11 @@
       color: var(--cat-sr);
     }
 
+    .cat-IND {
+      background: var(--cat-ind-bg);
+      color: var(--cat-ind);
+    }
+
     .score-chip {
       font-size: 11.5px;
       font-weight: 800;
@@ -1709,7 +1716,7 @@
         <h1 class="page-title" id="ui-title">Trading Concepts Tier List &amp; Reliability Dashboard</h1>
         <p class="page-subtitle" id="ui-subtitle">
           Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate &amp; Trap Risk across ICT, Price Action,
-          Supply &amp; Demand, and Support &amp; Resistance.
+          Fib &amp; Indicators, Support &amp; Resistance, and Supply &amp; Demand.
         </p>
       </div>
 
@@ -1752,15 +1759,17 @@
     <div class="filter-bar">
       <div class="filter-row">
         <div class="filter-pills" id="category-filters">
-          <button class="cat-filter-btn active" data-cat="ALL">All Concepts (12)</button>
+          <button class="cat-filter-btn active" data-cat="ALL">All Concepts (14)</button>
           <button class="cat-filter-btn" data-cat="ICT"><span class="cat-dot" style="background:var(--cat-ict)"></span>ICT
-            (3)</button>
+            (4)</button>
           <button class="cat-filter-btn" data-cat="PA"><span class="cat-dot" style="background:var(--cat-pa)"></span>Price
             Action (3)</button>
-          <button class="cat-filter-btn" data-cat="SD"><span class="cat-dot"
-              style="background:var(--cat-sd)"></span>Supply &amp; Demand (3)</button>
           <button class="cat-filter-btn" data-cat="SR"><span class="cat-dot"
               style="background:var(--cat-sr)"></span>Support &amp; Resistance (3)</button>
+          <button class="cat-filter-btn" data-cat="IND"><span class="cat-dot"
+              style="background:var(--cat-ind)"></span>Fib &amp; Indicators (3)</button>
+          <button class="cat-filter-btn" data-cat="SD"><span class="cat-dot"
+              style="background:var(--cat-sd)"></span>Supply &amp; Demand (1)</button>
         </div>
 
         <div class="hint-bar">
@@ -1819,7 +1828,7 @@
           <div class="tm-bench-box tm-hide-print" id="tm-bench-box" data-drop-tier="BENCH">
             <div class="tm-bench-header">
               <strong style="font-size:13px;" id="tm-bench-title">🎬 Strategy Drag Pool — Drag Cards Into S / A / B / C / D Rows Above (Click Any Card for Overview)</strong>
-              <span style="font-size:11.5px; font-weight:700; color:var(--primary);" id="tm-bench-count">12 unranked</span>
+              <span style="font-size:11.5px; font-weight:700; color:var(--primary);" id="tm-bench-count">14 unranked</span>
             </div>
             <div class="tm-items-col" id="tm-bench-items" style="background:transparent; padding:0;"></div>
           </div>
@@ -1875,17 +1884,17 @@
       </div>
 
       <div class="chart-card">
-        <div class="chart-title" id="chart2-title">4 Trading Schools Comparison</div>
+        <div class="chart-title" id="chart2-title">5 Trading Schools Comparison</div>
         <div class="chart-sub" id="chart2-sub">Average Accuracy, Working Reaction Rate, Trap Risk &amp; Reliability
           across categories.</div>
         <div class="cat-summary-list" id="cat-summary-list"></div>
       </div>
     </section>
 
-    <!-- PRINT-ONLY: All 12 Concept Deep-Dive Cards -->
+    <!-- PRINT-ONLY: All Concept Deep-Dive Cards -->
     <section id="print-dossiers" class="print-only-section">
       <div style="margin-bottom:12px;">
-        <h2 style="font-size:18px; font-weight:800; color:var(--text-main);">All 12 Concepts — Individual Reliability
+        <h2 style="font-size:18px; font-weight:800; color:var(--text-main);">All 14 Concepts — Individual Reliability
           Analysis &amp; Chart Blueprints</h2>
         <p style="font-size:12px; color:var(--text-secondary);">Detailed backtest breakdown, visual setup structure,
           tier justification, strengths, and trap conditions for every ranked concept.</p>
@@ -1896,8 +1905,8 @@
 
   <script>
     // =========================================================================
-    // DATASET: 12 Major Concepts (3 ICT, 3 Price Action, 3 Supply & Demand, 3 S&R)
-    // Sample size: 500 historical setups per concept (6,000 setups total)
+    // DATASET: 14 Major Concepts (4 ICT, 3 PA, 3 S&R, 3 Fib & Indicators, 1 S&D)
+    // Sample size: 500 historical setups per concept (7,000 setups total)
     // =========================================================================
     const CONCEPTS = [
       // --- ICT (3) ---
@@ -2000,74 +2009,142 @@
         whatIsEn: "An Order Block marks the final opposite-colored candle right before a sharp institutional breakout (e.g., last bearish candle before a strong bullish rally). Traders set limit orders at that candle hoping institutions defend their footprint on the retest.",
         whatIsHi: "तेज रैली या गिरावट से ठीक पहले बनी आखिरी विपरीत रंग की कैंडल Order Block कहलाती है। इसमें माना जाता है कि बड़े ऑर्डर्स उसी कैंडल पर लगे थे, इसलिए प्राइस के दोबारा वहां आने पर रिवर्सल ट्रेड किया जाता है।"
       },
-
-      // --- Supply & Demand (3) ---
       {
-        id: "sd-dbr-rbd",
-        category: "SD",
-        catLabel: "Supply & Demand",
-        name: "DBR / RBD Reversal Zone",
-        nameHi: "DBR / RBD फ्रेश रिवर्सल ज़ोन",
-        defaultTier: "A",
-        worked: 235,
-        total: 500,
-        reactionRate: 79,
-        accuracy: 47.0,
-        freqPerMonth: 16,
-        freqLabel: "Medium (~4/wk)",
-        freqLabelHi: "मीडियम (~4/हफ्ता)",
-        rr: 3.1,
-        expectancy: 0.93,
-        profitFactor: 2.75,
-        trapRisk: 21,
-        bestTF: "30m (4H Bias)",
-        diagramType: "sd_reversal",
-        whyEn: "Placed in Tier A because fresh Drop-Base-Rally and Rally-Base-Drop origin zones give the best Risk:Reward (1:3.1) in the entire study—making 47% accuracy highly profitable (+0.93R expectancy) with low 21% trap risk.",
-        whyHi: "इसे Tier A में रखा गया है क्योंकि फ्रेश DBR/RBD ज़ोन सबसे बेहतरीन 1:3.1 का R:R देते हैं—जिससे 47% एक्यूरेसी पर भी +0.93R एक्सपेक्टेंसी और सिर्फ 21% ट्रैप रिस्क रहता है।",
-        prosEn: ["Best average Risk:Reward (1:3.1)", "79% reaction rate on fresh un-tested base", "Objective entry/stop boundaries"],
-        prosHi: ["सबसे बेस्ट औसत R:R (1:3.1)", "अनटेस्टेड ज़ोन पर 79% रिएक्शन", "एंट्री और स्टॉप-लॉस बिल्कुल क्लियर"],
-        consEn: ["Lower frequency (16/month) — needs waiting", "2nd and 3rd touches degrade rapidly"],
-        consHi: ["महीने में कम (16 बार) बनता है", "दूसरी-तीसरी बार टच होने पर ज़ोन कमजोर पड़ता है"],
-        confluenceEn: "Explosive 2+ Impulse Candles + Fresh HTF Base",
-        confluenceHi: "ज़ोन से कम से कम 2 बड़ी इम्पल्स कैंडल्स निकलनी चाहिए",
-        bestUpgradeEn: "Trade fresh 30m DBR/RBD origin zones inside 4H trend bias — achieves 45.5% WR, +9.0R net and 2.50 Profit Factor.",
-        bestUpgradeHi: "4H बायस के अंदर 30m के फ्रेश DBR/RBD ज़ोन ट्रेड करें — 45.5% WR, +9.0R और 2.50 प्रॉफिट फैक्टर मिलता है।",
-        whatIsEn: "Drop-Base-Rally (Demand) and Rally-Base-Drop (Supply) mark extreme turning points where price paused tightly (1-3 base candles) before reversing aggressively. Unfilled institutional orders sit at the base, catching sharp reversals with tight stops on the first return.",
-        whatIsHi: "जब प्राइस तेजी से गिरने के बाद 1–3 छोटी बेस कैंडल्स बनाकर अचानक ऊपर भागे (DBR), या चढ़कर तेजी से गिरे (RBD), तो वो फ्रेश रिवर्सल ज़ोन बनता है। पहली बार प्राइस वापस आने पर छोटे स्टॉप-लॉस के साथ बड़ा टारगेट मिलता है।"
-      },
-      {
-        id: "sd-rbr-dbd",
-        category: "SD",
-        catLabel: "Supply & Demand",
-        name: "RBR / DBD Continuation Zone",
-        nameHi: "RBR / DBD ट्रेंड कंटीन्यूएशन ज़ोन",
+        id: "ict-judas-swing",
+        category: "ICT",
+        catLabel: "ICT",
+        name: "Judas Swing (Session Open Fakeout)",
+        nameHi: "Judas Swing (सेशन ओपन फेकआउट ट्रैप)",
         defaultTier: "B",
-        worked: 165,
+        worked: 153,
         total: 500,
-        reactionRate: 70,
-        accuracy: 33.0,
-        freqPerMonth: 21,
-        freqLabel: "High (~5.2/wk)",
-        freqLabelHi: "हाई (~5.2/हफ्ता)",
-        rr: 2.2,
-        expectancy: 0.06,
-        profitFactor: 1.08,
-        trapRisk: 33,
+        reactionRate: 62,
+        accuracy: 30.6,
+        freqPerMonth: 20,
+        freqLabel: "High (~5/wk)",
+        freqLabelHi: "हाई (~5/हफ्ता)",
+        rr: 2.5,
+        expectancy: 0.07,
+        profitFactor: 1.10,
+        trapRisk: 38,
         bestTF: "1h (4H Bias)",
-        diagramType: "sd_cont",
-        whyEn: "Placed in Tier B with 33.0% accuracy (+0.06R exp, 1.08 PF): works well on clean HTF trends, but mid-trend bases suffer a 33% stop-out rate during choppy pullbacks.",
-        whyHi: "इसे Tier B में 33.0% एक्यूरेसी (+0.06R एक्सपेक्टेंसी, 1.08 PF) के साथ रखा गया है: मजबूत ट्रेंड में चलता है, पर रेंजिंग मार्केट में 33% SL हिट होते हैं।",
-        prosEn: ["Frequent trend-joining setups (21/mo) with +0.06R edge", "Solid 1:2.2 R:R & 1.08 PF in momentum markets", "Easy to spot pause candles"],
-        prosHi: ["महीने में 21 मौके और पॉजिटिव (+0.06R) एक्सपेक्टेंसी", "मोमेंटम मार्केट में 1:2.2 R:R और 1.08 PF", "पहचानना आसान है"],
-        consEn: ["33.0% win rate drops further in choppy ranges", "Late-trend continuation bases trap buyers (33% risk)"],
-        consHi: ["रेंजिंग मार्केट में 33.0% एक्यूरेसी और गिरती है", "ट्रेंड के अंत में 33% ट्रैप होने का खतरा"],
-        confluenceEn: "Strong Trend + Moving Average / VWAP Confluence",
-        confluenceHi: "मजबूत ट्रेंड + VWAP या HTF सपोर्ट",
-        bestUpgradeEn: "Upgrade from 33% to 66.7% WR (+10.2R, 4.40 PF!) by taking RBR/DBD ONLY on 1h with 4H bias confirmation.",
-        bestUpgradeHi: "इसे सिर्फ 1h पर 4H बायस के साथ ट्रेड करें — एक्यूरेसी 33% से सीधे 66.7% WR (+10.2R, 4.40 PF!) पर पहुंच जाती है।",
-        whatIsEn: "Rally-Base-Rally (RBR) and Drop-Base-Drop (DBD) are mid-trend pause zones where institutions pause briefly to accumulate before continuing in the same direction. Traders buy/sell the first pullback into that mid-trend base.",
-        whatIsHi: "चलते हुए ट्रेंड के बीच में जब प्राइस थोड़ी देर रुककर (Base बनाकर) फिर उसी दिशा में बड़ा मूव देता है, तो वह RBR/DBD कंटीन्यूएशन ज़ोन बनता है। ट्रेंड के साथ जुड़ने के लिए पहले पुलबैक पर ट्रेड लिया जाता है।"
+        diagramType: "judas_swing",
+        whyEn: "Placed in Tier B: Judas Swing exploits classic London/NY open stop-hunts above Asian range highs/lows, giving 1:2.5 R:R (+0.07R exp, 1.10 PF). On 5m noise it gets chopped (15.8% WR), but on 1h with 4H bias it jumps to 57.1% WR (+7.0R, 3.33 PF).",
+        whyHi: "इसे Tier B में रखा गया है क्योंकि Judas Swing लंदन/NY ओपन पर Asian रेंज के बाहर रिटेल स्टॉप-हंट करता है (1:2.5 R:R, 1.10 PF)। 5m शोर में यह फेल होता है (15.8% WR), पर 1h + 4H बायस पर 57.1% WR (+7.0R, 3.33 PF) देता है।",
+        prosEn: ["Captures exact London/NY open manipulation trap", "Strong 1:2.5 R:R & 3.33 PF on 1h (4H bias)", "Clear invalidation right above/below the fakeout wick"],
+        prosHi: ["लंदन/NY ओपन के फेकआउट मूव को पकड़ता है", "1h + 4H बायस पर 3.33 प्रॉफिट फैक्टर और 1:2.5 R:R", "फेकआउट विक के ठीक पीछे साफ स्टॉप-लॉस"],
+        consEn: ["Bleeds on 5m without HTF bias (15.8% WR, -8.5R)", "Only valid during specific session open killzones"],
+        consHi: ["बिना HTF बायस के 5m पर नुकसान (15.8% WR, -8.5R)", "सिर्फ लंदन/NY किलज़ोन टाइमिंग में ही काम करता है"],
+        confluenceEn: "London/NY Open Killzone + Asian High/Low Sweep + MSS",
+        confluenceHi: "London/NY ओपन किलज़ोन + Asian हाई/लो स्वीप + MSS",
+        bestUpgradeEn: "Skip 5m (-8.5R) and execute Judas Swings on 1h/30m aligned with 4H bias — reaches 57.1% WR, +7.0R and 3.33 PF.",
+        bestUpgradeHi: "5m (-8.5R) छोड़कर 1h/30m पर 4H बायस के साथ Judas Swing ट्रेड करें — 57.1% WR, +7.0R और 3.33 PF मिलता है।",
+        whatIsEn: "Right at London or New York session open, smart money engineers a false initial breakout (the 'Judas Swing') past the Asian range high or low to trap breakout traders and sweep stops, before sharply reversing via MSS into the true daily trend.",
+        whatIsHi: "लंदन या न्यूयॉर्क सेशन खुलते ही स्मार्ट मनी पहले Asian रेंज के बाहर एक झूठा ब्रेकआउट ('Judas Swing') बनाती है ताकि ब्रेकआउट ट्रेडर्स फंसें और स्टॉप-लॉस कटें, फिर तेज रिवर्सल (MSS) से असली ट्रेंड शुरू होता है।"
       },
+
+      // --- Fib & Indicators (3) ---
+      {
+        id: "ind-fib-gp",
+        category: "IND",
+        catLabel: "Fib & Indicators",
+        name: "Fibonacci Golden Pocket (0.618–0.65)",
+        nameHi: "Fibonacci Golden Pocket (0.618–0.65 ज़ोन)",
+        defaultTier: "B",
+        worked: 167,
+        total: 500,
+        reactionRate: 66,
+        accuracy: 33.4,
+        freqPerMonth: 23,
+        freqLabel: "High (~5.7/wk)",
+        freqLabelHi: "हाई (~5.7/हफ्ता)",
+        rr: 2.4,
+        expectancy: 0.14,
+        profitFactor: 1.20,
+        trapRisk: 32,
+        bestTF: "1h (4H Bias)",
+        diagramType: "fib_gp",
+        whyEn: "Placed in Tier B in 500-setup overview (33.4% WR, +0.14R exp, 1.20 PF), and upgrades to Tier A on 1h with 4H bias (48.0% WR, +15.8R, 2.22 PF, 88% reaction). Deep 61.8%–65% pullbacks offer tight 0.786 stops with 1:2.4 R:R.",
+        whyHi: "500-सेटअप स्टडी में यह Tier B में है (33.4% WR, +0.14R, 1.20 PF), और 1h + 4H बायस पर सीधे Tier A (48.0% WR, +15.8R, 2.22 PF) में पहुंचता है। 0.618–0.65 ज़ोन छोटे 0.786 SL के साथ 1:2.4 R:R देता है।",
+        prosEn: ["Upgrades to Tier A on 1h + 4H bias (48.0% WR, 2.22 PF)", "Clean objective 0.618–0.65 zone & 0.786 invalidation", "88% bounce reaction rate on 1h swing impulses"],
+        prosHi: ["1h + 4H बायस पर Tier A परफॉर्मेंस (48.0% WR, 2.22 PF)", "0.618–0.65 एंट्री और 0.786 स्टॉप-लॉस बिल्कुल क्लियर", "1h स्विंग पर 88% बाउंस रिएक्शन रेट"],
+        consEn: ["Weak on 4h (25% WR) and choppy 5m swings", "Subjective anchor selection if impulse swing isn't clear"],
+        consHi: ["4h (25% WR) और छोटे 5m चॉप में कमज़ोर", "गलत स्विंग हाई/लो चुनने पर लेवल गलत बनते हैं"],
+        confluenceEn: "HTF Trend Impulse + 0.618–0.65 Overlap with FVG / S&R Flip",
+        confluenceHi: "HTF ट्रेंड इम्पल्स + 0.618–0.65 ज़ोन के अंदर FVG या S&R सपोर्ट",
+        bestUpgradeEn: "Draw Fibs only on clean 1h swings aligned with 4H trend bias — achieves 48.0% WR, +15.8R net and 2.22 Profit Factor.",
+        bestUpgradeHi: "सिर्फ 4H ट्रेंड की दिशा में 1h स्विंग्स पर Golden Pocket ट्रेड करें — 48.0% WR, +15.8R और 2.22 PF मिलता है।",
+        whatIsEn: "Measures an impulsive swing move from low to high (or high to low) and waits for a deep retracement into the 61.8%–65% 'Golden Pocket' discount/premium zone—where institutional buyers/sellers reload with stops tucked safely behind 0.786.",
+        whatIsHi: "किसी मजबूत इम्पल्स मूव के हाई-लो पर Fibonacci लगाकर प्राइस के 61.8% से 65% ('Golden Pocket') तक गहरे पुलबैक का इंतजार किया जाता है, और 0.786 के पीछे छोटा SL रखकर ट्रेंड की दिशा में एंट्री ली जाती है।"
+      },
+      {
+        id: "ind-ema",
+        category: "IND",
+        catLabel: "Fib & Indicators",
+        name: "EMA Pullback (20 / 50 EMA)",
+        nameHi: "EMA पुलबैक (20 / 50 EMA ट्रेंड)",
+        defaultTier: "B",
+        worked: 188,
+        total: 500,
+        reactionRate: 67,
+        accuracy: 37.6,
+        freqPerMonth: 29,
+        freqLabel: "Very High (~7.2/wk)",
+        freqLabelHi: "बहुत हाई (~7.2/हफ्ता)",
+        rr: 2.0,
+        expectancy: 0.13,
+        profitFactor: 1.21,
+        trapRisk: 30,
+        bestTF: "1h (4H Bias)",
+        diagramType: "ind_ema",
+        whyEn: "Placed in Tier B overall (37.6% WR, +0.13R exp, 1.21 PF, 29x/mo), and surges to Tier A on 1h (+26.0R, 50.0% WR, 2.00 PF) and 30m (+24.0R, 48.1% WR, 1.86 PF) when aligned with 4H EMA trend.",
+        whyHi: "ओवरऑल यह Tier B में है (37.6% WR, +0.13R, 1.21 PF), लेकिन 4H ट्रेंड के साथ 1h (+26.0R, 50.0% WR, 2.00 PF) और 30m (+24.0R, 48.1% WR) पर सीधे Tier A जैसा प्रॉफिट देता है।",
+        prosEn: ["100% objective dynamic support/resistance rules", "50.0% WR & +26.0R on 1h; +24.0R on 30m (4H bias)", "High frequency (29 setups/month) in trending markets"],
+        prosHi: ["100% क्लियर और मैकेनिकल नियम (कोई कन्फ्यूजन नहीं)", "1h पर 50.0% WR (+26.0R) और 30m पर +24.0R", "ट्रेंडिंग मार्केट में महीने में ~29 सेटअप्स"],
+        consEn: ["5m breaks even (33.3% WR, 0.0R) due to chop", "Lagging indicator gets whipsawed in sideways ranges"],
+        consHi: ["5m चॉप में सिर्फ ब्रेक-ईवन (33.3% WR, 0.0R)", "रेंजिंग/साइडवेज मार्केट में बार-बार SL कटता है"],
+        confluenceEn: "4H EMA20 > EMA50 Alignment + Pullback Candle Rejection",
+        confluenceHi: "4H EMA20 > EMA50 ट्रेंड + 20/50 EMA ज़ोन पर रिजेक्शन कैंडल",
+        bestUpgradeEn: "Never scalp 5m EMAs (0.0R); run 20/50 EMA pullbacks on 1h or 30m with 4H trend bias for 48–50% WR and +24R to +26R.",
+        bestUpgradeHi: "5m (0.0R) छोड़कर 1h या 30m पर 4H EMA बायस के साथ ट्रेड करें — 48–50% WR और +24R से +26R रिटर्न मिलता है।",
+        whatIsEn: "Uses the 20 EMA and 50 EMA ribbon as dynamic trend support/resistance. When HTF and execution EMAs align cleanly, traders enter on the first pullback tap into the 20–50 EMA zone with confirmation close in the trend direction.",
+        whatIsHi: "इसमें 20 EMA और 50 EMA को डायनामिक सपोर्ट/रेजिस्टेंस की तरह इस्तेमाल किया जाता है। जब बड़ा ट्रेंड और चार्ट दोनों के EMA एक दिशा में हों, तो 20–50 EMA ज़ोन पर पुलबैक बाउंस पर ट्रेड लिया जाता है।"
+      },
+      {
+        id: "ind-rsi",
+        category: "IND",
+        catLabel: "Fib & Indicators",
+        name: "RSI Divergence & Extreme (14 RSI)",
+        nameHi: "RSI डाइवर्जेंस और ओवरबॉट/ओवरसोल्ड",
+        defaultTier: "C",
+        worked: 172,
+        total: 500,
+        reactionRate: 67,
+        accuracy: 34.4,
+        freqPerMonth: 18,
+        freqLabel: "Medium (~4.5/wk)",
+        freqLabelHi: "मीडियम (~4.5/हफ्ता)",
+        rr: 1.8,
+        expectancy: -0.04,
+        profitFactor: 0.94,
+        trapRisk: 46,
+        bestTF: "1h (4H Bias)",
+        diagramType: "ind_rsi",
+        whyEn: "Placed in Tier C because trading standalone RSI divergence/extremes against strong BTCUSD momentum bleeds across all timeframes (-18.4R over 500 setups, 0.94 PF, 46% trap risk). RSI stays overbought/oversold far longer than beginners expect.",
+        whyHi: "इसे Tier C में रखा गया है क्योंकि मजबूत ट्रेंड में अकेले RSI डाइवर्जेंस या >70/<30 देखकर उल्टा ट्रेड करने से हर टाइमफ्रेम में लॉस होता है (-18.4R, 0.94 PF, 46% ट्रैप रिस्क)।",
+        prosEn: ["67% initial bounce reaction at exhaustion peaks", "Useful as a secondary filter alongside S&R or Liquidity Sweeps"],
+        prosHi: ["थकान के पॉइंट्स पर 67% शुरुआती बाउंस रिएक्शन", "S&R या Liquidity Sweep के साथ सेकंडरी फिल्टर के रूप में उपयोगी"],
+        consEn: ["Negative expectancy (-0.04R, 0.94 PF) across 500 setups", "Loses on every single BTCUSD window (5m -12.4R, 30m -11.4R)"],
+        consHi: ["500 सेटअप्स में निगेटिव एक्सपेक्टेंसी (-0.04R, 0.94 PF)", "BTCUSD के हर टाइमफ्रेम में लॉस (5m -12.4R, 30m -11.4R)"],
+        confluenceEn: "Never trade RSI alone — pair with HTF S&R Sweep + MSS",
+        confluenceHi: "RSI को कभी अकेले ट्रेड न करें — HTF S&R स्वीप + MSS के साथ ही उपयोग करें",
+        bestUpgradeEn: "Standalone RSI is negative on every BTCUSD window (-4.6R to -12.4R); only use RSI divergence as a confirmation filter at Tier-A levels.",
+        bestUpgradeHi: "अकेला RSI हर टाइमफ्रेम में निगेटिव (-4.6R से -12.4R) है; इसे सिर्फ Tier-A लेवल्स पर कन्फर्मेशन फिल्टर की तरह इस्तेमाल करें।",
+        whatIsEn: "Spots momentum exhaustion when price prints a new high/low while the 14-period RSI fails to confirm (divergence inside <30 oversold or >70 overbought zones). Alone, strong trends repeatedly invalidate early RSI signals.",
+        whatIsHi: "जब प्राइस नया हाई या लो बनाए लेकिन 14-पीरियड RSI कमजोर पड़े (डाइवर्जेंस + >70/<30 ज़ोन), तो रिवर्सल की उम्मीद में ट्रेड लिया जाता है। लेकिन तेज ट्रेंड में RSI बार-बार गलत सिग्नल देता है।"
+      },
+
+      // --- Supply & Demand (1) ---
       {
         id: "sd-flip",
         category: "SD",
@@ -2310,8 +2387,10 @@
       "ict-sweep-mss": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 48.3, netR: 20, pf: 2.33, tr: 29 }, "15m": { wr: 30.4, netR: 1.5, pf: 1.09, tr: 23 }, "30m": { wr: 27.3, netR: -0.5, pf: 0.94, tr: 11 }, "1h": { wr: 33.3, netR: 1.5, pf: 1.25, tr: 9 }, "4h": { wr: 0, netR: -3, pf: 0, tr: 3 } } },
       "ict-fvg": { bestExec: "15m", bias: "1H", tf: { "5m": { wr: 40.9, netR: 40.8, pf: 1.52, tr: 132 }, "15m": { wr: 46.9, netR: 48, pf: 1.94, tr: 96 }, "30m": { wr: 36.8, netR: 10.2, pf: 1.28, tr: 57 }, "1h": { wr: 41.2, netR: 16.2, pf: 1.54, tr: 51 }, "4h": { wr: 33.3, netR: 1.4, pf: 1.1, tr: 21 } } },
       "ict-ob": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 33.3, netR: 17, pf: 1.25, tr: 102 }, "15m": { wr: 30.3, netR: 4.5, pf: 1.08, tr: 76 }, "30m": { wr: 36.5, netR: 14.5, pf: 1.44, tr: 52 }, "1h": { wr: 36.8, netR: 11, pf: 1.46, tr: 38 }, "4h": { wr: 28.6, netR: 0, pf: 1, tr: 21 } } },
-      "sd-dbr-rbd": { bestExec: "30m", bias: "4H", tf: { "5m": { wr: 26.1, netR: 1, pf: 1.06, tr: 23 }, "15m": { wr: 25, netR: 0, pf: 1, tr: 20 }, "30m": { wr: 45.5, netR: 9, pf: 2.5, tr: 11 }, "1h": { wr: 25, netR: 0, pf: 1, tr: 8 }, "4h": { wr: 33.3, netR: 2, pf: 1.5, tr: 6 } } },
-      "sd-rbr-dbd": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 35.9, netR: 5.8, pf: 1.23, tr: 39 }, "15m": { wr: 39.3, netR: 7.2, pf: 1.42, tr: 28 }, "30m": { wr: 33.3, netR: 1.2, pf: 1.1, tr: 18 }, "1h": { wr: 66.7, netR: 10.2, pf: 4.4, tr: 9 }, "4h": { wr: 33.3, netR: 0.4, pf: 1.1, tr: 6 } } },
+      "ict-judas-swing": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 15.8, netR: -8.5, pf: 0.47, tr: 19 }, "15m": { wr: 36.4, netR: 3.0, pf: 1.43, tr: 11 }, "30m": { wr: 66.7, netR: 4.0, pf: 5.00, tr: 3 }, "1h": { wr: 57.1, netR: 7.0, pf: 3.33, tr: 7 }, "4h": { wr: 0, netR: -3.0, pf: 0, tr: 3 } } },
+      "ind-fib-gp": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 33.3, netR: 6.8, pf: 1.20, tr: 51 }, "15m": { wr: 34.8, netR: 8.4, pf: 1.28, tr: 46 }, "30m": { wr: 31.6, netR: 1.4, pf: 1.11, tr: 19 }, "1h": { wr: 48.0, netR: 15.8, pf: 2.22, tr: 25 }, "4h": { wr: 25.0, netR: -0.6, pf: 0.80, tr: 4 } } },
+      "ind-ema": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 33.3, netR: 0.0, pf: 1.00, tr: 102 }, "15m": { wr: 41.5, netR: 29.0, pf: 1.42, tr: 118 }, "30m": { wr: 48.1, netR: 24.0, pf: 1.86, tr: 54 }, "1h": { wr: 50.0, netR: 26.0, pf: 2.00, tr: 52 }, "4h": { wr: 40.0, netR: 2.0, pf: 1.33, tr: 10 } } },
+      "ind-rsi": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 26.1, netR: -12.4, pf: 0.64, tr: 46 }, "15m": { wr: 28.0, netR: -5.4, pf: 0.70, tr: 25 }, "30m": { wr: 11.8, netR: -11.4, pf: 0.24, tr: 17 }, "1h": { wr: 23.1, netR: -4.6, pf: 0.54, tr: 13 }, "4h": { wr: 0, netR: -5.0, pf: 0, tr: 5 } } },
       "sd-flip": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 34.5, netR: 10, pf: 1.05, tr: 287 }, "15m": { wr: 29.9, netR: -20, pf: 0.86, tr: 197 }, "30m": { wr: 32.5, netR: -3, pf: 0.96, tr: 117 }, "1h": { wr: 40, netR: 21, pf: 1.33, tr: 105 }, "4h": { wr: 43.2, netR: 11, pf: 1.52, tr: 37 } } },
       "sr-polarity": { bestExec: "30m", bias: "4H", tf: { "5m": { wr: 32, netR: 2.4, pf: 1.04, tr: 100 }, "15m": { wr: 29.8, netR: -4, pf: 0.93, tr: 84 }, "30m": { wr: 45.9, netR: 17.4, pf: 1.87, tr: 37 }, "1h": { wr: 26.2, netR: -6.8, pf: 0.78, tr: 42 }, "4h": { wr: 54.5, netR: 8.2, pf: 2.64, tr: 11 } } },
       "sr-round": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 40, netR: 0, pf: 1, tr: 255 }, "15m": { wr: 38.8, netR: -7, pf: 0.95, tr: 242 }, "30m": { wr: 35.9, netR: -16, pf: 0.84, tr: 156 }, "1h": { wr: 37.6, netR: -10.5, pf: 0.9, tr: 173 }, "4h": { wr: 26, netR: -27, pf: 0.53, tr: 77 } } },
@@ -2516,7 +2595,6 @@
       fvg: { src: "./charts/fvg-with-trend.png", alt: "Fair Value Gap (FVG) With Trend" },
       sweep_mss: { src: "./charts/liquidity-sweep-mss.png", alt: "Liquidity Sweep + MSS" },
       sr_flip: { src: "./charts/horizontal-key-flip.png", alt: "Horizontal Key Level Polarity Flip" },
-      sd_reversal: { src: "./charts/dbr-rbd.png", alt: "DBR / RBD Reversal Zone" },
       pa_retest: { src: "./charts/break-retest.png", alt: "Break & Retest (Structure Pullback)" },
       pa_pinbar: { src: "./charts/pin-bar-rejection.png", alt: "Pin Bar / Rejection Wick" },
       ob: { src: "./charts/order-block.png", alt: "Order Block (Standalone OB)" }
@@ -2717,6 +2795,78 @@
           <text x="195" y="28" font-size="10.5" font-weight="800" fill="#e11d48">54% Trap Sweep!</text>
           ${candle(215, 62, 46, 40, 66)}
         `;
+      } else if (type === "judas_swing") {
+        body = `
+          <rect x="30" y="54" width="98" height="34" fill="rgba(100,116,139,0.08)" stroke="#94a3b8" stroke-dasharray="3 3"/>
+          <text x="36" y="48" font-size="10" font-weight="700" fill="#475569">Asian Range</text>
+          <line x1="132" y1="16" x2="132" y2="128" stroke="#6366f1" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="136" y="23" font-size="10" font-weight="800" fill="#4f46e5">London/NY Open</text>
+          ${candle(52, 78, 62, 56, 84)}
+          ${candle(80, 64, 80, 60, 86)}
+          ${candle(108, 78, 60, 56, 82)}
+          <!-- Judas Fakeout Sweep -->
+          ${candle(148, 60, 38, 22, 64)}
+          <circle cx="148" cy="24" r="6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="160" y="34" font-size="10.5" font-weight="800" fill="#d97706">Judas Fakeout!</text>
+          <!-- MSS Break -->
+          <line x1="108" y1="86" x2="295" y2="86" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="232" y="80" font-size="10.5" font-weight="700" fill="#e11d48">MSS Break</text>
+          ${candle(182, 42, 92, 38, 96)}
+          ${candle(212, 90, 74, 70, 94)}
+          <circle cx="212" cy="74" r="5" fill="#10b981"/>
+          <text x="222" y="64" font-size="10.5" font-weight="700" fill="#059669">Entry</text>
+          ${candle(248, 76, 118, 72, 124)}
+        `;
+      } else if (type === "fib_gp") {
+        body = `
+          <rect x="115" y="76" width="215" height="20" fill="rgba(245,158,11,0.16)" stroke="#d97706" stroke-dasharray="4 3"/>
+          <text x="242" y="90" font-size="10.5" font-weight="800" fill="#b45309">0.618–0.65 Golden Pocket</text>
+          <line x1="115" y1="112" x2="330" y2="112" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="285" y="124" font-size="10" font-weight="700" fill="#e11d48">0.786 SL</text>
+          ${candle(52, 118, 92, 88, 122)}
+          ${candle(82, 90, 56, 52, 94)}
+          ${candle(112, 56, 30, 24, 60)}
+          <!-- Pullback to 0.618-0.65 -->
+          ${candle(146, 32, 62, 30, 66)}
+          ${candle(178, 62, 88, 58, 94)}
+          <circle cx="178" cy="88" r="5" fill="#10b981"/>
+          <text x="140" y="108" font-size="10.5" font-weight="700" fill="#059669">GP Entry</text>
+          ${candle(212, 86, 48, 44, 90)}
+          ${candle(244, 48, 24, 18, 52)}
+        `;
+      } else if (type === "ind_ema") {
+        body = `
+          <path d="M 30 118 Q 130 88 215 72 T 330 30" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+          <path d="M 30 126 Q 135 102 220 88 T 330 50" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <text x="34" y="24" font-size="10.5" font-weight="800" fill="#2563eb">20 EMA</text>
+          <text x="88" y="24" font-size="10.5" font-weight="800" fill="#d97706">50 EMA</text>
+          ${candle(62, 112, 94, 90, 116)}
+          ${candle(96, 94, 72, 68, 98)}
+          ${candle(130, 72, 54, 48, 76)}
+          ${candle(164, 56, 76, 52, 82)}
+          ${candle(196, 76, 86, 72, 92)}
+          <circle cx="196" cy="86" r="5" fill="#10b981"/>
+          <text x="180" y="108" font-size="10.5" font-weight="700" fill="#059669">EMA Pullback</text>
+          ${candle(234, 84, 52, 48, 86)}
+          ${candle(268, 52, 30, 24, 56)}
+        `;
+      } else if (type === "ind_rsi") {
+        body = `
+          <line x1="65" y1="36" x2="185" y2="22" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="112" y="20" font-size="10" font-weight="700" fill="#0f172a">Price Higher High</text>
+          ${candle(65, 62, 38, 34, 66)}
+          ${candle(100, 40, 56, 36, 60)}
+          ${candle(135, 54, 34, 30, 58)}
+          ${candle(175, 36, 24, 20, 42)}
+          ${candle(215, 28, 52, 24, 56)}
+          <!-- RSI subpane -->
+          <rect x="30" y="80" width="295" height="46" fill="rgba(225,29,72,0.05)" stroke="#cbd5e1"/>
+          <line x1="30" y1="92" x2="325" y2="92" stroke="#e11d48" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="34" y="90" font-size="9" font-weight="700" fill="#e11d48">RSI 70</text>
+          <polyline points="55,116 70,88 105,108 175,98 220,118" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="70" y1="88" x2="175" y2="98" stroke="#e11d48" stroke-width="1.8"/>
+          <text x="184" y="102" font-size="10.5" font-weight="800" fill="#e11d48">Bearish Div (46% Trap!)</text>
+        `;
       }
 
       return `<svg viewBox="0 0 360 135" width="100%" height="125" style="display:block;">${grid}${body}</svg>`;
@@ -2731,7 +2881,7 @@
       const tierA = enriched.filter(c => c.tier === "A");
       const avgAccA = tierA.length ? (tierA.reduce((s, c) => s + c.accuracy, 0) / tierA.length).toFixed(1) : "0.0";
       const totalNetR = isTFMode ? enriched.reduce((s, c) => s + (c.netR || 0), 0).toFixed(1) : null;
-      const totalTrades = isTFMode ? enriched.reduce((s, c) => s + c.total, 0) : 6000;
+      const totalTrades = isTFMode ? enriched.reduce((s, c) => s + c.total, 0) : CONCEPTS.length * 500;
       const avgWorkA = tierA.length ? (tierA.reduce((s, c) => s + c.reactionRate, 0) / tierA.length).toFixed(1) : "0.0";
       const top = [...enriched].sort((a, b) => (isTFMode ? (b.netR - a.netR) || (b.score - a.score) : b.score - a.score))[0];
       const tfTag = state.timeframeFilter === "BEST"
@@ -2742,7 +2892,7 @@
         <div class="kpi-card">
           <div class="kpi-label"><span>${isTFMode ? t("Active Strategy Mode", "एक्टिव टाइमफ्रेम मोड") : t("Concepts Ranked", "कुल रैंक किए गए कॉन्सेप्ट")}</span><span>📊</span></div>
           <div class="kpi-value tabular">${isTFMode ? tfTag : `${CONCEPTS.length} ${t("Concepts", "कॉन्सेप्ट्स")}`}</div>
-          <div class="kpi-sub">${isTFMode ? `${tierA.length} Tier A • ${enriched.filter(c => c.netR > 0).length}/12 ${t("Profitable", "प्रॉफिटेबल")}` : "3 ICT • 3 Price Action • 3 S&amp;D • 3 S&amp;R"}</div>
+          <div class="kpi-sub">${isTFMode ? `${tierA.length} Tier A • ${enriched.filter(c => c.netR > 0).length}/${CONCEPTS.length} ${t("Profitable", "प्रॉफिटेबल")}` : "4 ICT • 3 PA • 3 S&amp;R • 3 Fib/Ind • 1 S&amp;D"}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label"><span>${isTFMode ? t("Real BTCUSD Sample", "रियल BTCUSD ट्रेड्स") : t("Total Sample Tested", "कुल बैकटेस्ट सैंपल")}</span><span>🧪</span></div>
@@ -3193,12 +3343,14 @@
       const labelOffsets = {
         "ict-sweep-mss": { dx: 0, dy: -16, anchor: "middle" },
         "ict-fvg": { dx: -12, dy: -6, anchor: "end" },
-        "sd-dbr-rbd": { dx: -12, dy: -4, anchor: "end" },
+        "ict-judas-swing": { dx: 12, dy: -4, anchor: "start" },
+        "ind-fib-gp": { dx: -12, dy: -6, anchor: "end" },
+        "ind-ema": { dx: 12, dy: -8, anchor: "start" },
+        "ind-rsi": { dx: 0, dy: -15, anchor: "middle" },
         "sr-polarity": { dx: 12, dy: -6, anchor: "start" },
         "pa-break-retest": { dx: 12, dy: -4, anchor: "start" },
         "pa-pinbar": { dx: 12, dy: 4, anchor: "start" },
         "ict-ob": { dx: 0, dy: -16, anchor: "middle" },
-        "sd-rbr-dbd": { dx: 14, dy: 4, anchor: "start" },
         "sr-trendline": { dx: 12, dy: 16, anchor: "start" },
         "pa-double": { dx: 0, dy: -15, anchor: "middle" },
         "sd-flip": { dx: 0, dy: 17, anchor: "middle" },
@@ -3268,9 +3420,10 @@
       // Category Summary Cards
       const cats = [
         { key: "ICT", name: "ICT (Inner Circle Trader)", color: "var(--cat-ict)" },
-        { key: "SD", name: "Supply & Demand", color: "var(--cat-sd)" },
+        { key: "IND", name: "Fib & Indicators (Fib / EMA / RSI)", color: "var(--cat-ind)" },
         { key: "PA", name: "Price Action", color: "var(--cat-pa)" },
-        { key: "SR", name: "Support & Resistance", color: "var(--cat-sr)" }
+        { key: "SR", name: "Support & Resistance", color: "var(--cat-sr)" },
+        { key: "SD", name: "Supply & Demand", color: "var(--cat-sd)" }
       ];
 
       document.getElementById("cat-summary-list").innerHTML = cats.map(cat => {
@@ -3328,16 +3481,16 @@
 
     function syncLanguageLabels() {
       document.getElementById("ui-eyebrow").textContent = t(
-        "500-SETUP BACKTEST STUDY • REAL BTCUSD 5-TF MATRIX • 12 CORE CONCEPTS",
-        "500-सेटअप बैकटेस्ट स्टडी • रियल BTCUSD 5-TF मैट्रिक्स • 12 प्रमुख कॉन्सेप्ट्स"
+        `500-SETUP BACKTEST STUDY • REAL BTCUSD 5-TF MATRIX • ${CONCEPTS.length} CORE CONCEPTS`,
+        `500-सेटअप बैकटेस्ट स्टडी • रियल BTCUSD 5-TF मैट्रिक्स • ${CONCEPTS.length} प्रमुख कॉन्सेप्ट्स`
       );
       document.getElementById("ui-title").textContent = t(
         "Trading Concepts Tier List & Reliability Dashboard",
         "ट्रेडिंग कॉन्सेप्ट्स टियर लिस्ट और रिलायबिलिटी डैशबोर्ड"
       );
       document.getElementById("ui-subtitle").textContent = t(
-        "Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate & Trap Risk across ICT, Price Action, Supply & Demand, and Support & Resistance.",
-        "ICT, Price Action, Supply & Demand और Support & Resistance के 12 कॉन्सेप्ट्स की एक्यूरेसी, रिपीट फ्रीक्वेंसी, सक्सेस रेट और रिस्क के आधार पर रैंकिंग।"
+        "Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate & Trap Risk across ICT, Price Action, Fib & Indicators, Support & Resistance, and Supply & Demand.",
+        `ICT, Price Action, Fib & Indicators, Support & Resistance और Supply & Demand के ${CONCEPTS.length} कॉन्सेप्ट्स की एक्यूरेसी, रिपीट फ्रीक्वेंसी, सक्सेस रेट और रिस्क के आधार पर रैंकिंग।`
       );
       document.getElementById("tab-btn-tier").textContent = t("Tier List & Analysis", "टियर लिस्ट और विश्लेषण");
       document.getElementById("tab-btn-tiermaker").textContent = t("S-A-B-C-D Tier Studio", "S-A-B-C-D टियर स्टूडियो");
@@ -3384,7 +3537,7 @@
     // =========================================================================
     // RENDER S-A-B-C-D TIER STUDIO (TAB 4)
     // =========================================================================
-    const SABCD_STORAGE_KEY = "blockcraft_sabcd_v3";
+    const SABCD_STORAGE_KEY = "blockcraft_sabcd_v4";
     function setBlankBenchDefault() {
       state.tmMode = "custom";
       state.tmCustom = {};
@@ -3414,7 +3567,7 @@
 
     function getSABCTier(c, modeOverride = null) {
       const mode = modeOverride || state.tmMode;
-      if (mode === "custom" && state.tmCustom[c.id]) return state.tmCustom[c.id];
+      if (mode === "custom") return state.tmCustom[c.id] || "BENCH";
       if (mode === "accuracy") {
         if (c.accuracy >= 50) return "S";
         if (c.accuracy >= 45) return "A";
@@ -3558,7 +3711,7 @@
       document.getElementById("tm-bench-count").textContent = t(`${benchList.length} in drag pool`, `${benchList.length} कार्ड बाकी`);
       benchItemsEl.innerHTML = benchList.length
         ? benchList.map(renderChip).join("")
-        : `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px;">${t("All 12 concepts ranked! Drag any card back here to unrank it, or click \"Start Blank (Video Bench)\" above.", "सभी 12 कॉन्सेप्ट रैंक हो चुके हैं! वापस अन-रैंक करने के लिए किसी कार्ड को यहाँ ड्रैग करें।")}</div>`;
+        : `<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px;">${t(`All ${allItems.length} concepts ranked! Drag any card back here to unrank it, or click "Start Blank (Video Bench)" above.`, `सभी ${allItems.length} कॉन्सेप्ट रैंक हो चुके हैं! वापस अन-रैंक करने के लिए किसी कार्ड को यहाँ ड्रैग करें।`)}</div>`;
 
       // Right Preview Panel: Strategy Mechanism Overview + Why S/A/B/C/D Tier Proof
       const sel = allItems.find(x => x.id === state.selectedId) || allItems[0];
