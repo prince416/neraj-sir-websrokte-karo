@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trading Concepts Tier List & Reliability Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M8 21l6-6 4 4 6-8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-page: #f6f8fc;
@@ -36,8 +37,6 @@
       --cat-ict-bg: #eef2ff;
       --cat-pa: #0284c7;
       --cat-pa-bg: #e0f2fe;
-      --cat-sd: #0d9488;
-      --cat-sd-bg: #ccfbf1;
       --cat-sr: #7c3aed;
       --cat-sr-bg: #f3e8ff;
       --cat-ind: #0891b2;
@@ -980,11 +979,6 @@
       color: var(--cat-pa);
     }
 
-    .cat-SD {
-      background: var(--cat-sd-bg);
-      color: var(--cat-sd);
-    }
-
     .cat-SR {
       background: var(--cat-sr-bg);
       color: var(--cat-sr);
@@ -1716,7 +1710,7 @@
         <h1 class="page-title" id="ui-title">Trading Concepts Tier List &amp; Reliability Dashboard</h1>
         <p class="page-subtitle" id="ui-subtitle">
           Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate &amp; Trap Risk across ICT, Price Action,
-          Fib &amp; Indicators, Support &amp; Resistance, and Supply &amp; Demand.
+          Support &amp; Resistance, and Fib &amp; Indicators.
         </p>
       </div>
 
@@ -1765,11 +1759,9 @@
           <button class="cat-filter-btn" data-cat="PA"><span class="cat-dot" style="background:var(--cat-pa)"></span>Price
             Action (3)</button>
           <button class="cat-filter-btn" data-cat="SR"><span class="cat-dot"
-              style="background:var(--cat-sr)"></span>Support &amp; Resistance (3)</button>
+              style="background:var(--cat-sr)"></span>Support &amp; Resistance (4)</button>
           <button class="cat-filter-btn" data-cat="IND"><span class="cat-dot"
               style="background:var(--cat-ind)"></span>Fib &amp; Indicators (3)</button>
-          <button class="cat-filter-btn" data-cat="SD"><span class="cat-dot"
-              style="background:var(--cat-sd)"></span>Supply &amp; Demand (1)</button>
         </div>
 
         <div class="hint-bar">
@@ -1782,7 +1774,6 @@
         <span class="tf-filter-title" id="tf-filter-title">Timeframe Basis (Real BTCUSD):</span>
         <div class="filter-pills" id="tf-filters">
           <button class="tf-filter-btn active" data-tf="ALL" id="tf-btn-ALL">500-Setup Overview</button>
-          <button class="tf-filter-btn tf-best-pill" data-tf="BEST" id="tf-btn-BEST">★ Best Version (Auto-Opt)</button>
           <button class="tf-filter-btn" data-tf="5m" id="tf-btn-5m">5m (14d)</button>
           <button class="tf-filter-btn" data-tf="15m" id="tf-btn-15m">15m (30d)</button>
           <button class="tf-filter-btn" data-tf="30m" id="tf-btn-30m">30m (30d)</button>
@@ -1884,7 +1875,7 @@
       </div>
 
       <div class="chart-card">
-        <div class="chart-title" id="chart2-title">5 Trading Schools Comparison</div>
+        <div class="chart-title" id="chart2-title">4 Trading Schools Comparison</div>
         <div class="chart-sub" id="chart2-sub">Average Accuracy, Working Reaction Rate, Trap Risk &amp; Reliability
           across categories.</div>
         <div class="cat-summary-list" id="cat-summary-list"></div>
@@ -1905,7 +1896,7 @@
 
   <script>
     // =========================================================================
-    // DATASET: 14 Major Concepts (4 ICT, 3 PA, 3 S&R, 3 Fib & Indicators, 1 S&D)
+    // DATASET: 14 Major Concepts (4 ICT, 4 Support & Resistance, 3 PA, 3 Fib & Indicators)
     // Sample size: 500 historical setups per concept (7,000 setups total)
     // =========================================================================
     const CONCEPTS = [
@@ -2144,11 +2135,11 @@
         whatIsHi: "जब प्राइस नया हाई या लो बनाए लेकिन 14-पीरियड RSI कमजोर पड़े (डाइवर्जेंस + >70/<30 ज़ोन), तो रिवर्सल की उम्मीद में ट्रेड लिया जाता है। लेकिन तेज ट्रेंड में RSI बार-बार गलत सिग्नल देता है।"
       },
 
-      // --- Supply & Demand (1) ---
+      // --- Support & Resistance (4) ---
       {
         id: "sd-flip",
-        category: "SD",
-        catLabel: "Supply & Demand",
+        category: "SR",
+        catLabel: "Support & Resistance",
         name: "Supply-Turned-Demand Flip Zone",
         nameHi: "S&D फ्लिप ज़ोन (टूटा हुआ ज़ोन)",
         defaultTier: "C",
@@ -2673,35 +2664,6 @@
           <circle cx="245" cy="91" r="5" fill="#10b981"/>
           ${candle(275, 90, 52, 48, 94)}
         `;
-      } else if (type === "sd_reversal") {
-        body = `
-          <rect x="125" y="94" width="175" height="22" fill="rgba(13,148,136,0.14)" stroke="#0d9488"/>
-          <text x="220" y="109" font-size="11" font-weight="700" fill="#0f766e">Fresh DBR Demand Base</text>
-          ${candle(58, 36, 68, 32, 72)}
-          ${candle(88, 66, 98, 62, 102)}
-          ${candle(118, 96, 104, 93, 108, 10)}
-          ${candle(140, 104, 98, 95, 110, 10)}
-          ${candle(170, 98, 56, 52, 100)}
-          ${candle(200, 58, 34, 30, 62)}
-          ${candle(230, 38, 74, 36, 78)}
-          ${candle(260, 72, 98, 70, 102)}
-          <circle cx="260" cy="96" r="5" fill="#0d9488"/>
-          ${candle(290, 96, 52, 48, 99)}
-        `;
-      } else if (type === "sd_cont") {
-        body = `
-          <rect x="115" y="64" width="180" height="20" fill="rgba(13,148,136,0.12)" stroke="#0d9488" stroke-dasharray="4 3"/>
-          <text x="208" y="78" font-size="11" font-weight="700" fill="#0f766e">RBR Continuation Base</text>
-          ${candle(60, 122, 98, 94, 126)}
-          ${candle(90, 98, 78, 74, 102)}
-          ${candle(120, 76, 70, 66, 82, 10)}
-          ${candle(145, 70, 77, 67, 83, 10)}
-          ${candle(175, 74, 42, 38, 78)}
-          ${candle(205, 44, 62, 40, 66)}
-          ${candle(235, 60, 72, 56, 78)}
-          <circle cx="235" cy="70" r="5" fill="#10b981"/>
-          ${candle(268, 68, 32, 28, 72)}
-        `;
       } else if (type === "sd_flip") {
         body = `
           <rect x="50" y="62" width="250" height="20" fill="rgba(244,63,94,0.1)" stroke="#e11d48" stroke-dasharray="4 3"/>
@@ -2892,7 +2854,7 @@
         <div class="kpi-card">
           <div class="kpi-label"><span>${isTFMode ? t("Active Strategy Mode", "एक्टिव टाइमफ्रेम मोड") : t("Concepts Ranked", "कुल रैंक किए गए कॉन्सेप्ट")}</span><span>📊</span></div>
           <div class="kpi-value tabular">${isTFMode ? tfTag : `${CONCEPTS.length} ${t("Concepts", "कॉन्सेप्ट्स")}`}</div>
-          <div class="kpi-sub">${isTFMode ? `${tierA.length} Tier A • ${enriched.filter(c => c.netR > 0).length}/${CONCEPTS.length} ${t("Profitable", "प्रॉफिटेबल")}` : "4 ICT • 3 PA • 3 S&amp;R • 3 Fib/Ind • 1 S&amp;D"}</div>
+          <div class="kpi-sub">${isTFMode ? `${tierA.length} Tier A • ${enriched.filter(c => c.netR > 0).length}/${CONCEPTS.length} ${t("Profitable", "प्रॉफिटेबल")}` : "4 ICT • 4 S&amp;R • 3 PA • 3 Fib/Ind"}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label"><span>${isTFMode ? t("Real BTCUSD Sample", "रियल BTCUSD ट्रेड्स") : t("Total Sample Tested", "कुल बैकटेस्ट सैंपल")}</span><span>🧪</span></div>
@@ -3158,27 +3120,7 @@
             <ul>${cons.map(x => `<li>${x}</li>`).join("")}</ul>
           </div>
         </div>
-
-        ${c.isTFMode
-          ? `<div class="inspector-actions"><span style="color:var(--text-secondary)">${t("TF Tiers are calculated live from BTCUSD Net R & Profit Factor. Switch to 500-Setup Overview to override manually.", "टाइमफ्रेम टियर रियल BTCUSD नेट R और PF पर आधारित हैं।")}</span></div>`
-          : `<div class="inspector-actions">
-               <span style="color:var(--text-secondary)">${t("Override Tier for Video:", "वीडियो के लिए टियर बदलें:")}</span>
-               <select class="tier-select" id="override-tier-select">
-                 <option value="A" ${c.tier === "A" ? "selected" : ""}>Tier A (${t("Elite", "बेस्ट")})</option>
-                 <option value="B" ${c.tier === "B" ? "selected" : ""}>Tier B (${t("Situational", "ठीक")})</option>
-                 <option value="C" ${c.tier === "C" ? "selected" : ""}>Tier C (${t("High Risk", "रिस्की")})</option>
-               </select>
-             </div>`
-        }
       `;
-
-      const overrideEl = document.getElementById("override-tier-select");
-      if (overrideEl) {
-        overrideEl.addEventListener("change", (e) => {
-          state.customTiers[c.id] = e.target.value;
-          renderAll();
-        });
-      }
 
       panel.querySelectorAll("[data-tf-select]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3343,15 +3285,15 @@
       const labelOffsets = {
         "ict-sweep-mss": { dx: 0, dy: -16, anchor: "middle" },
         "ict-fvg": { dx: -12, dy: -6, anchor: "end" },
-        "ict-judas-swing": { dx: 12, dy: -4, anchor: "start" },
-        "ind-fib-gp": { dx: -12, dy: -6, anchor: "end" },
-        "ind-ema": { dx: 12, dy: -8, anchor: "start" },
-        "ind-rsi": { dx: 0, dy: -15, anchor: "middle" },
+        "ict-judas-swing": { dx: 12, dy: 14, anchor: "start" },
+        "ind-fib-gp": { dx: 12, dy: -6, anchor: "start" },
+        "ind-ema": { dx: 10, dy: -14, anchor: "start" },
+        "ind-rsi": { dx: -12, dy: 4, anchor: "end" },
         "sr-polarity": { dx: 12, dy: -6, anchor: "start" },
         "pa-break-retest": { dx: 12, dy: -4, anchor: "start" },
-        "pa-pinbar": { dx: 12, dy: 4, anchor: "start" },
+        "pa-pinbar": { dx: -12, dy: 14, anchor: "end" },
         "ict-ob": { dx: 0, dy: -16, anchor: "middle" },
-        "sr-trendline": { dx: 12, dy: 16, anchor: "start" },
+        "sr-trendline": { dx: -12, dy: 14, anchor: "end" },
         "pa-double": { dx: 0, dy: -15, anchor: "middle" },
         "sd-flip": { dx: 0, dy: 17, anchor: "middle" },
         "sr-round": { dx: -12, dy: 4, anchor: "end" }
@@ -3422,8 +3364,7 @@
         { key: "ICT", name: "ICT (Inner Circle Trader)", color: "var(--cat-ict)" },
         { key: "IND", name: "Fib & Indicators (Fib / EMA / RSI)", color: "var(--cat-ind)" },
         { key: "PA", name: "Price Action", color: "var(--cat-pa)" },
-        { key: "SR", name: "Support & Resistance", color: "var(--cat-sr)" },
-        { key: "SD", name: "Supply & Demand", color: "var(--cat-sd)" }
+        { key: "SR", name: "Support & Resistance", color: "var(--cat-sr)" }
       ];
 
       document.getElementById("cat-summary-list").innerHTML = cats.map(cat => {
@@ -3489,8 +3430,8 @@
         "ट्रेडिंग कॉन्सेप्ट्स टियर लिस्ट और रिलायबिलिटी डैशबोर्ड"
       );
       document.getElementById("ui-subtitle").textContent = t(
-        "Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate & Trap Risk across ICT, Price Action, Fib & Indicators, Support & Resistance, and Supply & Demand.",
-        `ICT, Price Action, Fib & Indicators, Support & Resistance और Supply & Demand के ${CONCEPTS.length} कॉन्सेप्ट्स की एक्यूरेसी, रिपीट फ्रीक्वेंसी, सक्सेस रेट और रिस्क के आधार पर रैंकिंग।`
+        "Ranked by Repeat Frequency, Win Accuracy, Working Reaction Rate & Trap Risk across ICT, Price Action, Support & Resistance, and Fib & Indicators.",
+        `ICT, Price Action, Support & Resistance और Fib & Indicators के ${CONCEPTS.length} कॉन्सेप्ट्स की एक्यूरेसी, रिपीट फ्रीक्वेंसी, सक्सेस रेट और रिस्क के आधार पर रैंकिंग।`
       );
       document.getElementById("tab-btn-tier").textContent = t("Tier List & Analysis", "टियर लिस्ट और विश्लेषण");
       document.getElementById("tab-btn-tiermaker").textContent = t("S-A-B-C-D Tier Studio", "S-A-B-C-D टियर स्टूडियो");
@@ -3511,7 +3452,6 @@
         : t("Best Version", "बेस्ट वर्ज़न");
       document.getElementById("tf-filter-title").textContent = t("Timeframe Basis (Real BTCUSD):", "टाइमफ्रेम फ़िल्टर (रियल BTCUSD):");
       document.getElementById("tf-btn-ALL").textContent = t("500-Setup Overview", "500-सेटअप ओवरव्यू");
-      document.getElementById("tf-btn-BEST").textContent = t("★ Best Version (Auto-Opt)", "★ बेस्ट वर्ज़न (एक क्लिक)");
       document.getElementById("lang-label").textContent = state.lang === "en" ? "EN → हिंदी" : "हिंदी → EN";
       document.getElementById("reveal-label").textContent = state.revealMode
         ? t("Video Reveal Mode: ON", "वीडियो रिवील मोड: ON")
