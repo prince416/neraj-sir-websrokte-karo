@@ -1727,22 +1727,6 @@
           <span>★</span>
           <span id="best-version-label">Best Version</span>
         </button>
-
-        <button class="pill-btn" id="btn-lang" title="Switch language between English and Hindi/Hinglish">
-          <span>🌐</span>
-          <span id="lang-label">EN → हिंदी</span>
-        </button>
-
-        <button class="pill-btn" id="btn-reveal-mode"
-          title="Hide tiers &amp; stats so you can reveal them one-by-one while recording">
-          <span>🎬</span>
-          <span id="reveal-label">Video Reveal Mode: OFF</span>
-        </button>
-
-        <button class="pill-btn" id="btn-reset" title="Reset custom tiers and scoring weights">
-          <span>↺</span>
-          <span id="reset-label">Reset</span>
-        </button>
       </div>
     </header>
 
@@ -3452,11 +3436,6 @@
         : t("Best Version", "बेस्ट वर्ज़न");
       document.getElementById("tf-filter-title").textContent = t("Timeframe Basis (Real BTCUSD):", "टाइमफ्रेम फ़िल्टर (रियल BTCUSD):");
       document.getElementById("tf-btn-ALL").textContent = t("500-Setup Overview", "500-सेटअप ओवरव्यू");
-      document.getElementById("lang-label").textContent = state.lang === "en" ? "EN → हिंदी" : "हिंदी → EN";
-      document.getElementById("reveal-label").textContent = state.revealMode
-        ? t("Video Reveal Mode: ON", "वीडियो रिवील मोड: ON")
-        : t("Video Reveal Mode: OFF", "वीडियो रिवील मोड: OFF");
-      document.getElementById("reset-label").textContent = t("Reset", "रीसेट");
       document.getElementById("ui-hint").textContent = t(
         "Click any card or timeframe box to inspect full stats & reasoning",
         "किसी भी कार्ड या टाइमफ्रेम पर क्लिक करके पूरा कारण और स्टैट्स देखें"
@@ -3925,22 +3904,6 @@
       renderAll();
     });
 
-    document.getElementById("btn-lang").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "hi" : "en";
-      renderAll();
-    });
-
-    document.getElementById("btn-reveal-mode").addEventListener("click", () => {
-      state.revealMode = !state.revealMode;
-      document.getElementById("btn-reveal-mode").classList.toggle("active", state.revealMode);
-      if (state.revealMode) {
-        state.revealedIds = new Set([state.selectedId]);
-      } else {
-        state.revealedIds = new Set(CONCEPTS.map(c => c.id));
-      }
-      renderAll();
-    });
-
     document.querySelectorAll(".tm-mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const m = btn.getAttribute("data-tm-mode");
@@ -3966,20 +3929,6 @@
       state.tmMode = "stats";
       state.tmCustom = {};
       saveSABCDState();
-      renderAll();
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      state.customTiers = {};
-      state.tmMode = "stats";
-      state.tmCustom = {};
-      saveSABCDState();
-      state.timeframeFilter = "ALL";
-      state.weights = { accuracy: 35, reaction: 25, frequency: 20, safety: 20 };
-      state.revealMode = false;
-      state.revealedIds = new Set(CONCEPTS.map(c => c.id));
-      document.getElementById("btn-reveal-mode").classList.remove("active");
-      syncTimeframeUI();
       renderAll();
     });
 
