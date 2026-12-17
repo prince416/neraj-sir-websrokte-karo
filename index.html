@@ -1719,7 +1719,6 @@
           <button class="seg-btn active" data-tab="tier" id="tab-btn-tier">Tier List &amp; Analysis</button>
           <button class="seg-btn" data-tab="tiermaker" id="tab-btn-tiermaker">S-A-B-C Tier Studio</button>
           <button class="seg-btn" data-tab="table" id="tab-btn-table">Full Stats Matrix</button>
-          <button class="seg-btn" data-tab="charts" id="tab-btn-charts">Charts &amp; Scoring Lab</button>
         </div>
 
         <button class="pill-btn btn-best-version" id="btn-best-version"
@@ -1727,33 +1726,20 @@
           <span>★</span>
           <span id="best-version-label">Best Version</span>
         </button>
+
+        <button class="pill-btn" id="btn-reveal-mode"
+          title="Hide tiers &amp; stats so you can reveal them one-by-one while recording">
+          <span>🎬</span>
+          <span id="reveal-label">Video Reveal Mode: OFF</span>
+        </button>
       </div>
     </header>
 
     <!-- KPI Strip -->
     <section class="kpi-grid" id="kpi-strip"></section>
 
-    <!-- Category & Timeframe Filter Bar -->
+    <!-- Timeframe Filter Bar -->
     <div class="filter-bar">
-      <div class="filter-row">
-        <div class="filter-pills" id="category-filters">
-          <button class="cat-filter-btn active" data-cat="ALL">All Concepts (14)</button>
-          <button class="cat-filter-btn" data-cat="ICT"><span class="cat-dot" style="background:var(--cat-ict)"></span>ICT
-            (4)</button>
-          <button class="cat-filter-btn" data-cat="PA"><span class="cat-dot" style="background:var(--cat-pa)"></span>Price
-            Action (3)</button>
-          <button class="cat-filter-btn" data-cat="SR"><span class="cat-dot"
-              style="background:var(--cat-sr)"></span>Support &amp; Resistance (4)</button>
-          <button class="cat-filter-btn" data-cat="IND"><span class="cat-dot"
-              style="background:var(--cat-ind)"></span>Fib &amp; Indicators (3)</button>
-        </div>
-
-        <div class="hint-bar">
-          <span id="ui-hint">Click any card to inspect full stats &amp; reasoning</span>
-          <span><span class="kbd">↑</span> <span class="kbd">↓</span> Navigate</span>
-        </div>
-      </div>
-
       <div class="tf-filter-row" id="tf-filter-wrap">
         <span class="tf-filter-title" id="tf-filter-title">Timeframe Basis (Real BTCUSD):</span>
         <div class="filter-pills" id="tf-filters">
@@ -1837,32 +1823,6 @@
           </thead>
           <tbody id="stats-tbody"></tbody>
         </table>
-      </div>
-    </section>
-
-    <!-- VIEW 3: Charts & Scoring Lab -->
-    <section id="view-charts" class="analytics-grid hidden">
-      <div style="display:flex; flex-direction:column; gap:18px;">
-        <div class="chart-card">
-          <div class="chart-title" id="chart1-title">Repeat Frequency vs. Accuracy Matrix (Bubble = Reliability)</div>
-          <div class="chart-sub" id="chart1-sub">Top-right quadrant represents high-frequency, high-accuracy setups.
-            Click any bubble to inspect.</div>
-          <div id="scatter-chart-container"></div>
-        </div>
-
-        <div class="chart-card sim-card-hide-print">
-          <div class="chart-title" id="sim-title">Live Tier Scoring Formula Simulator</div>
-          <div class="chart-sub" id="sim-sub">Adjust the weight of each metric to demonstrate why concepts land in Tier
-            A, B, or C.</div>
-          <div class="sim-sliders" id="sim-sliders"></div>
-        </div>
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title" id="chart2-title">4 Trading Schools Comparison</div>
-        <div class="chart-sub" id="chart2-sub">Average Accuracy, Working Reaction Rate, Trap Risk &amp; Reliability
-          across categories.</div>
-        <div class="cat-summary-list" id="cat-summary-list"></div>
       </div>
     </section>
 
@@ -2348,8 +2308,8 @@
         prosHi: ["शुरुआती लोगों के लिए पहचानना आसान", "नेकलाइन रीटेस्ट पर थोड़ा बेहतर चलता है"],
         consEn: ["Equal Highs/Lows get swept 54% of the time", "29% accuracy & negative -0.19R expectancy"],
         consHi: ["Equal Highs/Lows पर 54% स्टॉप-हंट होता है", "29% एक्यूरेसी और निगेटिव (-0.19R) एक्सपेक्टेंसी"],
-        confluenceEn: "Look for 2nd peak to sweep the 1st peak + RSI Divergence",
-        confluenceHi: "दूसरा टॉप पहले को स्वीप करे + RSI डाइवर्जेंस हो तभी ट्रेड करें",
+        confluenceEn: "Look for 2nd peak/trough sweep + Neckline Break & Retest",
+        confluenceHi: "दूसरा टॉप/बॉटम पहले को स्वीप करे + नेकलाइन ब्रेक व रीटेस्ट हो",
         bestUpgradeEn: "Only trade Double Tops/Bottoms on 1h aligned with 4H trend + neckline confirmation (50.0% WR, +3.2R, 1.80 PF); avoid 15m (-6.0R).",
         bestUpgradeHi: "M/W पैटर्न को सिर्फ 1h पर 4H ट्रेंड और नेकलाइन कन्फर्मेशन के साथ ट्रेड करें (50.0% WR, +3.2R, 1.80 PF); 15m (-6.0R) से दूर रहें।",
         whatIsEn: "Classic M (Double Top) or W (Double Bottom) chart pattern where price tests the same peak/trough twice and breaks the middle neckline. In modern markets, those two equal peaks attract stop-hunts above them before the real reversal happens.",
@@ -2564,7 +2524,7 @@
     }
 
     // =========================================================================
-    // MINI SVG CANDLESTICK DIAGRAMS (LIGHT MODE)
+    // CHART SETUP BLUEPRINTS (14 TRADINGVIEW PNGs)
     // =========================================================================
     const CHART_IMAGES = {
       fvg: { src: "./charts/fvg-with-trend.png", alt: "Fair Value Gap (FVG) With Trend" },
@@ -2572,250 +2532,23 @@
       sr_flip: { src: "./charts/horizontal-key-flip.png", alt: "Horizontal Key Level Polarity Flip" },
       pa_retest: { src: "./charts/break-retest.png", alt: "Break & Retest (Structure Pullback)" },
       pa_pinbar: { src: "./charts/pin-bar-rejection.png", alt: "Pin Bar / Rejection Wick" },
-      ob: { src: "./charts/order-block.png", alt: "Order Block (Standalone OB)" }
+      ob: { src: "./charts/order-block.png", alt: "Order Block (Standalone OB)" },
+      ind_ema: { src: "./charts/ema-20-50.png", alt: "EMA Pullback (20 / 50 EMA)" },
+      judas_swing: { src: "./charts/judas-swing.png", alt: "Judas Swing (Session Open Fakeout)" },
+      fib_gp: { src: "./charts/fib-golden-pocket.png", alt: "Fibonacci Golden Pocket (0.618–0.65)" },
+      sd_flip: { src: "./charts/supply-turned-demand.png", alt: "Supply-Turned-Demand Flip Zone" },
+      pa_double: { src: "./charts/double-top-bottom.png", alt: "Double Top / Double Bottom (M & W)" },
+      ind_rsi: { src: "./charts/rsi-divergence.png", alt: "RSI Divergence & Extreme (14 RSI)" },
+      sr_round: { src: "./charts/round-numbers.png", alt: "Psychological Round Numbers (00/50)" },
+      sr_trendline: { src: "./charts/dynamic-trendline.png", alt: "Dynamic Trendline (3rd Touch)" }
     };
 
     function renderPatternSVG(type) {
-      if (CHART_IMAGES[type]) {
-        const img = CHART_IMAGES[type];
+      const img = CHART_IMAGES[type];
+      if (img) {
         return `<img class="diagram-chart-img" src="${img.src}" alt="${img.alt}" draggable="false" />`;
       }
-
-      const grid = `<line x1="10" y1="30" x2="350" y2="30" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-                    <line x1="10" y1="70" x2="350" y2="70" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-                    <line x1="10" y1="110" x2="350" y2="110" stroke="#e2e8f0" stroke-dasharray="3 3"/>`;
-
-      const candle = (x, o, c, h, l, w = 12) => {
-        const bull = c < o; // SVG y goes down
-        const col = bull ? "#10b981" : "#f43f5e";
-        const top = Math.min(o, c);
-        const bodyH = Math.max(4, Math.abs(o - c));
-        return `<line x1="${x}" y1="${h}" x2="${x}" y2="${l}" stroke="${col}" stroke-width="2"/>
-                <rect x="${x - w / 2}" y="${top}" width="${w}" height="${bodyH}" rx="2" fill="${col}"/>`;
-      };
-
-      let body = "";
-      if (type === "sweep_mss") {
-        body = `
-          <line x1="30" y1="45" x2="220" y2="45" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <text x="34" y="39" font-size="11" font-weight="700" fill="#0284c7">BSL Liquidity (Equal Highs)</text>
-          ${candle(65, 65, 48, 45, 72)}
-          ${candle(90, 50, 68, 47, 74)}
-          ${candle(115, 66, 47, 45, 70)}
-          ${candle(140, 49, 64, 46, 68)}
-          <!-- Sweep candle -->
-          ${candle(168, 62, 58, 22, 66)}
-          <circle cx="168" cy="24" r="7" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <text x="180" y="25" font-size="11" font-weight="800" fill="#d97706">Sweep!</text>
-          <!-- MSS -->
-          <line x1="120" y1="74" x2="290" y2="74" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="225" y="69" font-size="11" font-weight="700" fill="#e11d48">MSS Break</text>
-          ${candle(196, 58, 86, 55, 92)}
-          ${candle(222, 84, 72, 68, 88)}
-          <circle cx="222" cy="70" r="5" fill="#10b981"/>
-          <text x="232" y="88" font-size="11" font-weight="700" fill="#059669">Entry</text>
-          ${candle(250, 73, 108, 70, 115)}
-          ${candle(278, 106, 126, 102, 130)}
-        `;
-      } else if (type === "fvg") {
-        body = `
-          <rect x="135" y="54" width="160" height="24" fill="rgba(79,70,229,0.12)" stroke="#6366f1" stroke-dasharray="4 3"/>
-          <text x="225" y="70" font-size="11" font-weight="700" fill="#4f46e5">FVG Imbalance</text>
-          ${candle(65, 118, 100, 96, 124)}
-          ${candle(95, 102, 82, 78, 106)}
-          ${candle(125, 84, 76, 72, 88)}
-          <!-- Impulse 3-candle FVG -->
-          ${candle(155, 76, 40, 36, 80)}
-          ${candle(185, 42, 32, 26, 54)}
-          <!-- Pullback into FVG -->
-          ${candle(215, 34, 62, 32, 66)}
-          <circle cx="215" cy="63" r="5" fill="#10b981"/>
-          <text x="200" y="92" font-size="11" font-weight="700" fill="#059669">FVG Tap Entry</text>
-          ${candle(248, 60, 34, 30, 64)}
-          ${candle(278, 35, 18, 14, 38)}
-        `;
-      } else if (type === "ob") {
-        body = `
-          <rect x="115" y="86" width="175" height="22" fill="rgba(245,158,11,0.14)" stroke="#d97706" stroke-dasharray="4 3"/>
-          <text x="215" y="101" font-size="11" font-weight="700" fill="#b45309">Bullish Order Block</text>
-          ${candle(65, 65, 84, 60, 90)}
-          ${candle(95, 82, 96, 78, 102)}
-          ${candle(125, 90, 106, 87, 110)}
-          ${candle(155, 104, 60, 56, 106)}
-          ${candle(185, 62, 42, 38, 65)}
-          ${candle(215, 46, 76, 44, 80)}
-          ${candle(245, 74, 92, 70, 96)}
-          <circle cx="245" cy="91" r="5" fill="#10b981"/>
-          ${candle(275, 90, 52, 48, 94)}
-        `;
-      } else if (type === "sd_flip") {
-        body = `
-          <rect x="50" y="62" width="250" height="20" fill="rgba(244,63,94,0.1)" stroke="#e11d48" stroke-dasharray="4 3"/>
-          <text x="58" y="56" font-size="11" font-weight="700" fill="#e11d48">Old Supply Broken → Flip Zone</text>
-          ${candle(75, 86, 68, 64, 90)}
-          ${candle(105, 70, 96, 66, 100)}
-          ${candle(140, 94, 44, 40, 98)}
-          ${candle(175, 46, 66, 42, 72)}
-          ${candle(210, 65, 88, 62, 96)}
-          <text x="220" y="106" font-size="11" font-weight="700" fill="#e11d48">High Trap Risk (44%)</text>
-          ${candle(245, 86, 98, 82, 106)}
-        `;
-      } else if (type === "sr_flip") {
-        body = `
-          <line x1="25" y1="68" x2="335" y2="68" stroke="#7c3aed" stroke-width="2"/>
-          <text x="30" y="61" font-size="11" font-weight="700" fill="#7c3aed">Resistance → New Support (Polarity Flip)</text>
-          ${candle(65, 104, 72, 68, 108)}
-          ${candle(95, 74, 96, 69, 100)}
-          ${candle(125, 95, 72, 68, 98)}
-          ${candle(155, 74, 90, 70, 94)}
-          ${candle(185, 88, 40, 36, 92)}
-          ${candle(215, 42, 66, 38, 70)}
-          <circle cx="215" cy="67" r="5" fill="#10b981"/>
-          ${candle(248, 66, 34, 30, 69)}
-          ${candle(280, 36, 22, 18, 40)}
-        `;
-      } else if (type === "sr_round") {
-        body = `
-          <line x1="25" y1="65" x2="335" y2="65" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <text x="28" y="54" font-size="10.5" font-weight="700" fill="#475569">25,000 / 1.1000 Round Level</text>
-          ${candle(75, 102, 70, 66, 106)}
-          ${candle(105, 72, 84, 67, 88)}
-          ${candle(135, 82, 68, 65, 86)}
-          ${candle(170, 70, 48, 42, 74)}
-          <text x="184" y="42" font-size="11" font-weight="700" fill="#e11d48">Stop Hunt Spike!</text>
-          ${candle(205, 50, 92, 46, 96)}
-          ${candle(240, 90, 106, 86, 112)}
-        `;
-      } else if (type === "sr_trendline") {
-        body = `
-          <line x1="40" y1="115" x2="295" y2="45" stroke="#7c3aed" stroke-width="2"/>
-          <text x="45" y="128" font-size="11" font-weight="700" fill="#7c3aed">1st Touch</text>
-          <text x="130" y="104" font-size="11" font-weight="700" fill="#7c3aed">2nd</text>
-          <text x="200" y="88" font-size="11" font-weight="800" fill="#e11d48">3rd Touch Swept!</text>
-          ${candle(70, 98, 110, 94, 114)}
-          ${candle(105, 108, 76, 72, 110)}
-          ${candle(140, 78, 88, 74, 92)}
-          ${candle(175, 86, 56, 52, 88)}
-          ${candle(210, 58, 92, 54, 98)}
-          <circle cx="210" cy="86" r="7" fill="none" stroke="#e11d48" stroke-width="2"/>
-          ${candle(245, 90, 112, 86, 116)}
-        `;
-      } else if (type === "pa_retest") {
-        body = `
-          <line x1="30" y1="74" x2="325" y2="74" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"/>
-          <text x="34" y="67" font-size="11" font-weight="700" fill="#0284c7">Structure Break &amp; Retest</text>
-          ${candle(65, 106, 80, 76, 110)}
-          ${candle(95, 82, 98, 77, 102)}
-          ${candle(130, 96, 52, 48, 98)}
-          ${candle(165, 54, 42, 38, 58)}
-          ${candle(200, 44, 72, 42, 76)}
-          <circle cx="200" cy="73" r="5" fill="#10b981"/>
-          <text x="210" y="89" font-size="11" font-weight="700" fill="#059669">Clean Retest</text>
-          ${candle(235, 70, 38, 34, 74)}
-          ${candle(270, 40, 22, 18, 44)}
-        `;
-      } else if (type === "pa_pinbar") {
-        body = `
-          <line x1="30" y1="98" x2="325" y2="98" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="34" y="114" font-size="11" font-weight="700" fill="#475569">Key Support Level</text>
-          ${candle(75, 54, 78, 50, 82)}
-          ${candle(110, 76, 94, 72, 98)}
-          <!-- Pin Bar -->
-          <line x1="150" y1="62" x2="150" y2="112" stroke="#10b981" stroke-width="2.5"/>
-          <rect x="143" y="64" width="14" height="12" rx="2" fill="#10b981"/>
-          <circle cx="150" cy="108" r="6" fill="none" stroke="#0284c7" stroke-width="2"/>
-          <text x="164" y="109" font-size="11" font-weight="700" fill="#0284c7">Long Rejection Wick</text>
-          ${candle(195, 64, 44, 40, 68)}
-          ${candle(235, 46, 28, 24, 50)}
-        `;
-      } else if (type === "pa_double") {
-        body = `
-          <line x1="50" y1="38" x2="280" y2="38" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="50" y="21" font-size="10.5" font-weight="700" fill="#e11d48">Equal Highs (Liquidity)</text>
-          <line x1="50" y1="88" x2="280" y2="88" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="55" y="103" font-size="11" font-weight="600" fill="#64748b">Neckline</text>
-          ${candle(75, 84, 44, 39, 88)}
-          ${candle(110, 46, 84, 42, 88)}
-          ${candle(145, 82, 44, 39, 86)}
-          ${candle(180, 46, 64, 24, 68)}
-          <text x="195" y="28" font-size="10.5" font-weight="800" fill="#e11d48">54% Trap Sweep!</text>
-          ${candle(215, 62, 46, 40, 66)}
-        `;
-      } else if (type === "judas_swing") {
-        body = `
-          <rect x="30" y="54" width="98" height="34" fill="rgba(100,116,139,0.08)" stroke="#94a3b8" stroke-dasharray="3 3"/>
-          <text x="36" y="48" font-size="10" font-weight="700" fill="#475569">Asian Range</text>
-          <line x1="132" y1="16" x2="132" y2="128" stroke="#6366f1" stroke-width="1.4" stroke-dasharray="4 3"/>
-          <text x="136" y="23" font-size="10" font-weight="800" fill="#4f46e5">London/NY Open</text>
-          ${candle(52, 78, 62, 56, 84)}
-          ${candle(80, 64, 80, 60, 86)}
-          ${candle(108, 78, 60, 56, 82)}
-          <!-- Judas Fakeout Sweep -->
-          ${candle(148, 60, 38, 22, 64)}
-          <circle cx="148" cy="24" r="6" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <text x="160" y="34" font-size="10.5" font-weight="800" fill="#d97706">Judas Fakeout!</text>
-          <!-- MSS Break -->
-          <line x1="108" y1="86" x2="295" y2="86" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="232" y="80" font-size="10.5" font-weight="700" fill="#e11d48">MSS Break</text>
-          ${candle(182, 42, 92, 38, 96)}
-          ${candle(212, 90, 74, 70, 94)}
-          <circle cx="212" cy="74" r="5" fill="#10b981"/>
-          <text x="222" y="64" font-size="10.5" font-weight="700" fill="#059669">Entry</text>
-          ${candle(248, 76, 118, 72, 124)}
-        `;
-      } else if (type === "fib_gp") {
-        body = `
-          <rect x="115" y="76" width="215" height="20" fill="rgba(245,158,11,0.16)" stroke="#d97706" stroke-dasharray="4 3"/>
-          <text x="242" y="90" font-size="10.5" font-weight="800" fill="#b45309">0.618–0.65 Golden Pocket</text>
-          <line x1="115" y1="112" x2="330" y2="112" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <text x="285" y="124" font-size="10" font-weight="700" fill="#e11d48">0.786 SL</text>
-          ${candle(52, 118, 92, 88, 122)}
-          ${candle(82, 90, 56, 52, 94)}
-          ${candle(112, 56, 30, 24, 60)}
-          <!-- Pullback to 0.618-0.65 -->
-          ${candle(146, 32, 62, 30, 66)}
-          ${candle(178, 62, 88, 58, 94)}
-          <circle cx="178" cy="88" r="5" fill="#10b981"/>
-          <text x="140" y="108" font-size="10.5" font-weight="700" fill="#059669">GP Entry</text>
-          ${candle(212, 86, 48, 44, 90)}
-          ${candle(244, 48, 24, 18, 52)}
-        `;
-      } else if (type === "ind_ema") {
-        body = `
-          <path d="M 30 118 Q 130 88 215 72 T 330 30" fill="none" stroke="#2563eb" stroke-width="2.2"/>
-          <path d="M 30 126 Q 135 102 220 88 T 330 50" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <text x="34" y="24" font-size="10.5" font-weight="800" fill="#2563eb">20 EMA</text>
-          <text x="88" y="24" font-size="10.5" font-weight="800" fill="#d97706">50 EMA</text>
-          ${candle(62, 112, 94, 90, 116)}
-          ${candle(96, 94, 72, 68, 98)}
-          ${candle(130, 72, 54, 48, 76)}
-          ${candle(164, 56, 76, 52, 82)}
-          ${candle(196, 76, 86, 72, 92)}
-          <circle cx="196" cy="86" r="5" fill="#10b981"/>
-          <text x="180" y="108" font-size="10.5" font-weight="700" fill="#059669">EMA Pullback</text>
-          ${candle(234, 84, 52, 48, 86)}
-          ${candle(268, 52, 30, 24, 56)}
-        `;
-      } else if (type === "ind_rsi") {
-        body = `
-          <line x1="65" y1="36" x2="185" y2="22" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <text x="112" y="20" font-size="10" font-weight="700" fill="#0f172a">Price Higher High</text>
-          ${candle(65, 62, 38, 34, 66)}
-          ${candle(100, 40, 56, 36, 60)}
-          ${candle(135, 54, 34, 30, 58)}
-          ${candle(175, 36, 24, 20, 42)}
-          ${candle(215, 28, 52, 24, 56)}
-          <!-- RSI subpane -->
-          <rect x="30" y="80" width="295" height="46" fill="rgba(225,29,72,0.05)" stroke="#cbd5e1"/>
-          <line x1="30" y1="92" x2="325" y2="92" stroke="#e11d48" stroke-width="1" stroke-dasharray="3 3"/>
-          <text x="34" y="90" font-size="9" font-weight="700" fill="#e11d48">RSI 70</text>
-          <polyline points="55,116 70,88 105,108 175,98 220,118" fill="none" stroke="#7c3aed" stroke-width="2"/>
-          <line x1="70" y1="88" x2="175" y2="98" stroke="#e11d48" stroke-width="1.8"/>
-          <text x="184" y="102" font-size="10.5" font-weight="800" fill="#e11d48">Bearish Div (46% Trap!)</text>
-        `;
-      }
-
-      return `<svg viewBox="0 0 360 135" width="100%" height="125" style="display:block;">${grid}${body}</svg>`;
+      return `<svg viewBox="0 0 360 135" width="100%" height="125" style="display:block;"></svg>`;
     }
 
     // =========================================================================
@@ -3211,176 +2944,6 @@
     }
 
     // =========================================================================
-    // RENDER CHARTS & SIMULATOR (TAB 3)
-    // =========================================================================
-    function renderCharts() {
-      const items = getFilteredConcepts();
-      const isTFMode = state.timeframeFilter !== "ALL";
-      const W = 720, H = 370;
-      const padL = 56, padR = 30, padT = 28, padB = 46;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      // Dynamic bounds when TF filter is active; tight 8..38 x 18..68 in Overview mode
-      const maxFreqVal = isTFMode ? Math.max(40, ...items.map(c => c.freqPerMonth)) : 38;
-      const xMin = isTFMode ? 0 : 8;
-      const xMax = isTFMode ? Math.ceil(maxFreqVal * 1.12 / 10) * 10 : 38;
-      const maxAccVal = isTFMode ? Math.max(55, ...items.map(c => c.accuracy)) : 68;
-      const minAccVal = isTFMode ? Math.min(20, ...items.map(c => c.accuracy)) : 18;
-      const yMin = isTFMode ? Math.max(0, Math.floor((minAccVal - 5) / 10) * 10) : 18;
-      const yMax = isTFMode ? Math.min(80, Math.ceil((maxAccVal + 8) / 10) * 10) : 68;
-
-      const xPos = f => padL + ((f - xMin) / (xMax - xMin || 1)) * plotW;
-      const yPos = a => padT + plotH - ((a - yMin) / (yMax - yMin || 1)) * plotH;
-
-      const midX = isTFMode ? xPos(Math.round((xMin + xMax) * 0.4)) : xPos(21);
-      const midY = isTFMode ? yPos(40) : yPos(42);
-
-      let gridLines = "";
-      const yTicks = isTFMode
-        ? [yMin, Math.round((yMin + yMax) * 0.25), Math.round((yMin + yMax) * 0.5), Math.round((yMin + yMax) * 0.75), yMax]
-        : [20, 30, 40, 50, 60];
-      [...new Set(yTicks)].forEach(y => {
-        const py = yPos(y);
-        gridLines += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-                      <text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#64748b">${y}%</text>`;
-      });
-
-      const xStep = isTFMode ? Math.max(10, Math.round(xMax / 5)) : 5;
-      const xTicks = isTFMode
-        ? [0, xStep, xStep * 2, xStep * 3, xStep * 4, xMax].filter((v, i, a) => v <= xMax && a.indexOf(v) === i)
-        : [10, 15, 20, 25, 30, 35];
-      xTicks.forEach(x => {
-        const px = xPos(x);
-        gridLines += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-                      <text x="${px}" y="${H - padB + 18}" text-anchor="middle" font-size="11" fill="#64748b">${x}/mo</text>`;
-      });
-
-      const quadrants = `
-        <rect x="${midX}" y="${padT}" width="${Math.max(0, W - padR - midX)}" height="${Math.max(0, midY - padT)}" fill="rgba(16,185,129,0.06)"/>
-        <text x="${W - padR - 8}" y="${padT + 16}" text-anchor="end" font-size="11" font-weight="700" fill="#059669">${t("SWEET SPOT: High Freq + High Acc", "स्वीट स्पॉट: हाई फ्रीक्वेंसी + हाई एक्यूरेसी")}</text>
-        <text x="${padL + 8}" y="${padT + 16}" font-size="11" font-weight="700" fill="#0284c7">${t("SNIPER: Lower Freq + High Acc", "स्नाइपर: कम फ्रीक्वेंसी + हाई एक्यूरेसी")}</text>
-        <text x="${W - padR - 8}" y="${H - padB - 8}" text-anchor="end" font-size="11" font-weight="700" fill="#d97706">${t("SCALP NOISE: High Freq + Low Acc", "स्कैल्प शोर: ज्यादा बार + कम एक्यूरेसी")}</text>
-        <text x="${padL + 8}" y="${H - padB - 8}" font-size="11" font-weight="700" fill="#e11d48">${t("TRAP ZONE: Low Freq + Low Acc", "ट्रैप ज़ोन: कम बार + कम एक्यूरेसी")}</text>
-        <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1.2"/>
-        <line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="#94a3b8" stroke-width="1.2"/>
-      `;
-
-      const labelOffsets = {
-        "ict-sweep-mss": { dx: 0, dy: -16, anchor: "middle" },
-        "ict-fvg": { dx: -12, dy: -6, anchor: "end" },
-        "ict-judas-swing": { dx: 12, dy: 14, anchor: "start" },
-        "ind-fib-gp": { dx: 12, dy: -6, anchor: "start" },
-        "ind-ema": { dx: 10, dy: -14, anchor: "start" },
-        "ind-rsi": { dx: -10, dy: -16, anchor: "end" },
-        "sr-polarity": { dx: 12, dy: -6, anchor: "start" },
-        "pa-break-retest": { dx: 12, dy: -4, anchor: "start" },
-        "pa-pinbar": { dx: -12, dy: 14, anchor: "end" },
-        "ict-ob": { dx: 0, dy: -16, anchor: "middle" },
-        "sr-trendline": { dx: -12, dy: 14, anchor: "end" },
-        "pa-double": { dx: 0, dy: -15, anchor: "middle" },
-        "sd-flip": { dx: 0, dy: 17, anchor: "middle" },
-        "sr-round": { dx: -12, dy: 4, anchor: "end" }
-      };
-
-      const bubbles = items.map(c => {
-        const cx = xPos(c.freqPerMonth);
-        const cy = yPos(c.accuracy);
-        const r = Math.max(9, Math.min(20, (c.score - 25) * 0.30));
-        const fill = c.tier === "A" ? "#10b981" : c.tier === "B" ? "#f59e0b" : "#f43f5e";
-        const shortName = c.name.split(" (")[0].replace("Liquidity ", "Liq. ").replace("Horizontal Key Level ", "Horiz. ");
-        const off = isTFMode ? { dx: cx > W - 120 ? -12 : 0, dy: cy < padT + 40 ? r + 14 : -r - 6, anchor: cx > W - 120 ? "end" : "middle" } : (labelOffsets[c.id] || { dx: 0, dy: -r - 5, anchor: "middle" });
-        const ly = off.dy > 0 ? cy + r + 13 : cy - r - 5;
-        return `
-          <g class="bubble-node" data-id="${c.id}" style="cursor:pointer;">
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.22" stroke="${fill}" stroke-width="2.2"/>
-            <circle cx="${cx}" cy="${cy}" r="3.5" fill="${fill}"/>
-            <text x="${cx + off.dx}" y="${ly}" text-anchor="${off.anchor}" font-size="10.5" font-weight="700" fill="#0f172a">${shortName}${isTFMode ? ` (${c.activeTF})` : ""}</text>
-          </g>
-        `;
-      }).join("");
-
-      document.getElementById("scatter-chart-container").innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; background:#fcfdff; border:1px solid var(--border); border-radius:12px;">
-          ${quadrants}
-          ${gridLines}
-          <text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${isTFMode ? t("BTCUSD Frequency (Trades / 30d) →", "BTCUSD फ्रीक्वेंसी (ट्रेड्स / 30 दिन) →") : t("Repeat Frequency (Setups / Month) →", "रिपीट फ्रीक्वेंसी (सेटअप / महीना) →")}</text>
-          <text x="15" y="${H / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" transform="rotate(-90 15 ${H / 2})">${t("Win Accuracy (%) →", "एक्यूरेसी (%) →")}</text>
-          ${bubbles}
-        </svg>
-      `;
-
-      document.querySelectorAll(".bubble-node").forEach(node => {
-        node.addEventListener("click", () => {
-          state.selectedId = node.getAttribute("data-id");
-          state.activeTab = "tier";
-          syncTabUI();
-          renderAll();
-        });
-      });
-
-      // Weight Sliders
-      const sliders = [
-        { key: "accuracy", label: t("Win Accuracy Weight", "एक्यूरेसी वेट") },
-        { key: "reaction", label: isTFMode ? t("Profit Factor Weight", "प्रॉफिट फैक्टर वेट") : t("Working Reaction Weight", "रिएक्शन वेट") },
-        { key: "frequency", label: t("Repeat Frequency Weight", "रिपीट फ्रीक्वेंसी वेट") },
-        { key: "safety", label: isTFMode ? t("Net Return Weight", "नेट रिटर्न वेट") : t("Low Trap Risk Weight", "लो रिस्क वेट") }
-      ];
-      document.getElementById("sim-sliders").innerHTML = sliders.map(s => `
-        <div class="slider-item">
-          <label>
-            <span>${s.label}</span>
-            <span class="tabular">${state.weights[s.key]}%</span>
-          </label>
-          <input type="range" min="0" max="60" step="5" value="${state.weights[s.key]}" data-wkey="${s.key}" />
-        </div>
-      `).join("");
-
-      document.querySelectorAll("#sim-sliders input[type='range']").forEach(inp => {
-        inp.addEventListener("input", (e) => {
-          state.weights[e.target.getAttribute("data-wkey")] = Number(e.target.value);
-          renderAll();
-        });
-      });
-
-      // Category Summary Cards
-      const cats = [
-        { key: "ICT", name: "ICT (Inner Circle Trader)", color: "var(--cat-ict)" },
-        { key: "IND", name: "Fib & Indicators (Fib / EMA / RSI)", color: "var(--cat-ind)" },
-        { key: "PA", name: "Price Action", color: "var(--cat-pa)" },
-        { key: "SR", name: "Support & Resistance", color: "var(--cat-sr)" }
-      ];
-
-      document.getElementById("cat-summary-list").innerHTML = cats.map(cat => {
-        const list = CONCEPTS.filter(c => c.category === cat.key).map(getDisplayMetrics);
-        const avgAcc = (list.reduce((s, c) => s + c.accuracy, 0) / list.length).toFixed(1);
-        const avgReact = (list.reduce((s, c) => s + c.reactionRate, 0) / list.length).toFixed(1);
-        const netSum = isTFMode ? list.reduce((s, c) => s + (c.netR || 0), 0).toFixed(1) : null;
-        const avgTrap = (list.reduce((s, c) => s + c.trapRisk, 0) / list.length).toFixed(1);
-        const avgScore = Math.round(list.reduce((s, c) => s + c.score, 0) / list.length);
-        const avgFreq = (list.reduce((s, c) => s + c.freqPerMonth, 0) / list.length).toFixed(1);
-
-        return `
-          <div class="cat-summary-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="color:${cat.color}; font-size:14px;">${cat.name}</strong>
-              <span class="score-chip ${avgScore >= 72 ? 'score-A' : avgScore >= 52 ? 'score-B' : 'score-C'} tabular">${t("Avg Score", "औसत स्कोर")}: ${avgScore}/100</span>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; font-size:12px;">
-              <div><div style="color:var(--text-muted)">${t("Accuracy", "एक्यूरेसी")}</div><strong class="tabular">${avgAcc}%</strong></div>
-              <div><div style="color:var(--text-muted)">${isTFMode ? t("Net R", "नेट R") : t("Reaction", "रिएक्शन")}</div><strong class="tabular">${isTFMode ? `${Number(netSum) >= 0 ? "+" : ""}${netSum}R` : `${avgReact}%`}</strong></div>
-              <div><div style="color:var(--text-muted)">${t("Freq/Mo", "रिपीट/Mo")}</div><strong class="tabular">${avgFreq}x</strong></div>
-              <div><div style="color:var(--text-muted)">${isTFMode ? t("Loss%", "लॉस%") : t("Trap Risk", "ट्रैप रिस्क")}</div><strong class="tabular">${avgTrap}%</strong></div>
-            </div>
-            <div class="mini-progress" style="width:100%; margin-top:10px; height:7px;">
-              <div style="width:${avgScore}%; background:${cat.color}"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // =========================================================================
     // UI SYNC & EVENTS
     // =========================================================================
     function syncTimeframeUI() {
@@ -3420,7 +2983,6 @@
       document.getElementById("tab-btn-tier").textContent = t("Tier List & Analysis", "टियर लिस्ट और विश्लेषण");
       document.getElementById("tab-btn-tiermaker").textContent = t("S-A-B-C-D Tier Studio", "S-A-B-C-D टियर स्टूडियो");
       document.getElementById("tab-btn-table").textContent = t("Full Stats Matrix", "सभी स्टैट्स टेबल");
-      document.getElementById("tab-btn-charts").textContent = t("Charts & Scoring Lab", "चार्ट्स और स्कोरिंग लैब");
       document.getElementById("tm-mode-stats").textContent = t("⚡ Auto-Rank by Stats", "⚡ स्टैट्स से ऑटो-रैंक");
       document.getElementById("tm-mode-edge").textContent = t("📈 Expectancy & PF", "📈 प्रॉफिट फैक्टर रैंक");
       document.getElementById("tm-mode-accuracy").textContent = t("🎯 Win Accuracy %", "🎯 एक्यूरेसी % रैंक");
@@ -3436,10 +2998,9 @@
         : t("Best Version", "बेस्ट वर्ज़न");
       document.getElementById("tf-filter-title").textContent = t("Timeframe Basis (Real BTCUSD):", "टाइमफ्रेम फ़िल्टर (रियल BTCUSD):");
       document.getElementById("tf-btn-ALL").textContent = t("500-Setup Overview", "500-सेटअप ओवरव्यू");
-      document.getElementById("ui-hint").textContent = t(
-        "Click any card or timeframe box to inspect full stats & reasoning",
-        "किसी भी कार्ड या टाइमफ्रेम पर क्लिक करके पूरा कारण और स्टैट्स देखें"
-      );
+      document.getElementById("reveal-label").textContent = state.revealMode
+        ? t("Video Reveal Mode: ON", "वीडियो रिवील मोड: ON")
+        : t("Video Reveal Mode: OFF", "वीडियो रिवील मोड: OFF");
       syncTimeframeUI();
     }
 
@@ -3450,7 +3011,6 @@
       document.getElementById("view-tier").classList.toggle("hidden", state.activeTab !== "tier");
       document.getElementById("view-tiermaker").classList.toggle("hidden", state.activeTab !== "tiermaker");
       document.getElementById("view-table").classList.toggle("hidden", state.activeTab !== "table");
-      document.getElementById("view-charts").classList.toggle("hidden", state.activeTab !== "charts");
     }
 
     // =========================================================================
@@ -3865,7 +3425,6 @@
       renderTierMaker();
       renderInspector();
       renderTable();
-      renderCharts();
       renderPrintDossiers();
     }
 
@@ -3874,19 +3433,6 @@
       btn.addEventListener("click", () => {
         state.activeTab = btn.getAttribute("data-tab");
         syncTabUI();
-      });
-    });
-
-    document.querySelectorAll(".cat-filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.categoryFilter = btn.getAttribute("data-cat");
-        document.querySelectorAll(".cat-filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const visible = getFilteredConcepts();
-        if (visible.length && !visible.some(v => v.id === state.selectedId)) {
-          state.selectedId = visible[0].id;
-        }
-        renderAll();
       });
     });
 
@@ -3901,6 +3447,17 @@
     document.getElementById("btn-best-version").addEventListener("click", () => {
       state.timeframeFilter = state.timeframeFilter === "BEST" ? "ALL" : "BEST";
       syncTimeframeUI();
+      renderAll();
+    });
+
+    document.getElementById("btn-reveal-mode").addEventListener("click", () => {
+      state.revealMode = !state.revealMode;
+      document.getElementById("btn-reveal-mode").classList.toggle("active", state.revealMode);
+      if (state.revealMode) {
+        state.revealedIds = new Set([state.selectedId]);
+      } else {
+        state.revealedIds = new Set(CONCEPTS.map(c => c.id));
+      }
       renderAll();
     });
 
