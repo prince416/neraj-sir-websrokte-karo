@@ -1840,499 +1840,42 @@
 
   <script>
     // =========================================================================
-    // DATASET: 14 Major Concepts (4 ICT, 4 Support & Resistance, 3 PA, 3 Fib & Indicators)
-    // Sample size: 500 historical setups per concept (7,000 setups total)
+    // DATASET: 14 Major Concepts (Pine-Verified on Delta Exchange BTCUSD 2025–2026)
+    // Unified rules: pyramiding=0, Wilder RMA ATR/RSI, lookahead=off HTF closes, SL-first
     // =========================================================================
     const CONCEPTS = [
-      // --- ICT (3) ---
-      {
-        id: "ict-sweep-mss",
-        category: "ICT",
-        catLabel: "ICT",
-        name: "Liquidity Sweep + MSS",
-        nameHi: "Liquidity Sweep + MSS (स्टॉप हंट + स्ट्रक्चर शिफ्ट)",
-        defaultTier: "A",
-        worked: 290,
-        total: 500,
-        reactionRate: 84,
-        accuracy: 58.0,
-        freqPerMonth: 22,
-        freqLabel: "High (~5.5/wk)",
-        freqLabelHi: "हाई (~5.5/हफ्ता)",
-        rr: 2.8,
-        expectancy: 1.20,
-        profitFactor: 3.87,
-        trapRisk: 18,
-        bestTF: "5m (1H Bias)",
-        diagramType: "sweep_mss",
-        whyEn: "Placed in Tier A because it waits for retail stop-losses to get swept first, then confirms institutional intent with a Market Structure Shift (MSS). Even at 58% accuracy, 1:2.8 R:R and 18% trap risk produce +1.20R expectancy.",
-        whyHi: "इसे Tier A में रखा गया है क्योंकि यह पहले रिटेल स्टॉप-लॉस (Liquidity) स्वीप होने का इंतजार करता है और फिर MSS से कन्फर्मेशन देता है। 58% एक्यूरेसी और 1:2.8 R:R से +1.20R एक्सपेक्टेंसी मिलती है।",
-        prosEn: ["Strong win rate (58%) & expectancy (+1.20R)", "Confirmation entry prevents catching falling knives", "Works across Indices, Forex & Crypto"],
-        prosHi: ["मजबूत एक्यूरेसी (58%) और +1.20R एक्सपेक्टेंसी", "MSS कन्फर्मेशन से फेकआउट से बचाव", "Nifty, Forex और Crypto सभी में कारगर"],
-        consEn: ["Requires patience to wait for sweep + shift", "Sometimes fast reversals leave without deep pullback"],
-        consHi: ["स्वीप + शिफ्ट दोनों के लिए धैर्य चाहिए", "तेज रिवर्सल में कभी-कभी रीटेस्ट मिस हो जाता है"],
-        confluenceEn: "HTF Key Level + Killzone Session + FVG Entry",
-        confluenceHi: "HTF की-लेवल + सेशन टाइमिंग + FVG एंट्री",
-        bestUpgradeEn: "Execute on 5m only inside 1H liquidity pools & killzones (+20.0R, 2.33 PF, 48.3% WR on BTCUSD). Avoid 4h (0% WR).",
-        bestUpgradeHi: "सिर्फ 5m पर 1H लिक्विडिटी पूल व किलज़ोन में ट्रेड करें (BTCUSD पर +20.0R, 2.33 PF, 48.3% WR)। 4h से बचें (0% WR)।",
-        whatIsEn: "Price intentionally spikes above Equal Highs or below Equal Lows to trigger retail stop-losses (liquidity sweep), then violently reverses and breaks the prior swing (Market Structure Shift / MSS), letting you enter on the pullback FVG.",
-        whatIsHi: "इसमें प्राइस पहले जानबूझकर Equal Highs/Lows के ऊपर या नीचे जाकर रिटेल ट्रेडर्स के स्टॉप-लॉस काटता है (Liquidity Sweep), और फिर तेज रिवर्सल के साथ पिछले स्विंग को तोड़ता है (MSS) — जिसके रीटेस्ट FVG पर एंट्री ली जाती है।"
-      },
-      {
-        id: "ict-fvg",
-        category: "ICT",
-        catLabel: "ICT",
-        name: "Fair Value Gap (FVG) With Trend",
-        nameHi: "Fair Value Gap (FVG) ट्रेंड के साथ",
-        defaultTier: "A",
-        worked: 270,
-        total: 500,
-        reactionRate: 81,
-        accuracy: 54.0,
-        freqPerMonth: 34,
-        freqLabel: "Very High (~8.5/wk)",
-        freqLabelHi: "बहुत हाई (~8.5/हफ्ता)",
-        rr: 2.4,
-        expectancy: 0.84,
-        profitFactor: 2.82,
-        trapRisk: 22,
-        bestTF: "15m (1H Bias)",
-        diagramType: "fvg",
-        whyEn: "Placed in Tier A for combining the highest repeat frequency (34 setups/month) with 54% target accuracy and 1:2.4 R:R. Price naturally rebalances institutional inefficiency when aligned with higher-timeframe bias.",
-        whyHi: "इसे Tier A में इसलिए रखा है क्योंकि यह महीने में सबसे ज्यादा 34 बार रिपीट होता है और 54% एक्यूरेसी व 1:2.4 R:R देता है। ट्रेंड की दिशा में प्राइस इम्बैलेंस भरने जरूर आता है।",
-        prosEn: ["Repeats almost daily (34x/month)", "81% clean reaction rate on first fill", "Precise invalidation & tight stop-loss"],
-        prosHi: ["लगभग रोज रिपीट होता है (34 बार/महीना)", "पहली बार टच होने पर 81% रिएक्शन रेट", "छोटा और सटीक स्टॉप-लॉस"],
-        consEn: ["Counter-trend FVGs get blown through easily", "Multiple stacked FVGs can confuse entry"],
-        consHi: ["ट्रेंड के खिलाफ FVG जल्दी फेल होते हैं", "एक साथ कई FVG होने पर कन्फ्यूजन होता है"],
-        confluenceEn: "Trend Alignment + Discount/Premium 50% Zone",
-        confluenceHi: "HTF ट्रेंड + प्रीमियम/डिस्काउंट 50% ज़ोन",
-        bestUpgradeEn: "Trade 15m FVGs aligned with 1H trend bias — highest total edge (+48.0R, 1.94 PF, 46.9% WR across 96 trades).",
-        bestUpgradeHi: "1H ट्रेंड बायस के साथ 15m FVG ट्रेड करें — पूरे स्टडी में सबसे ज्यादा रिटर्न (+48.0R, 1.94 PF, 46.9% WR)।",
-        whatIsEn: "A fast 3-candle institutional impulse leaves a visible gap (imbalance) between Candle 1's wick and Candle 3's wick where minimal trading occurred. When price retraces back into that gap aligned with trend bias, smart money fills remaining orders and pushes price toward the target.",
-        whatIsHi: "जब 3 कैंडल्स के तेज मूव में पहली और तीसरी कैंडल के विक्स के बीच खाली जगह (Price Imbalance) बच जाती है, तो उसे Fair Value Gap कहते हैं। ट्रेंड की दिशा में प्राइस अक्सर इस गैप को भरने लौटता है और वहीं से अगला मूव शुरू होता है।"
-      },
-      {
-        id: "ict-ob",
-        category: "ICT",
-        catLabel: "ICT",
-        name: "Order Block (Standalone OB)",
-        nameHi: "Order Block (अकेला OB कॉन्सेप्ट)",
-        defaultTier: "B",
-        worked: 175,
-        total: 500,
-        reactionRate: 72,
-        accuracy: 35.0,
-        freqPerMonth: 19,
-        freqLabel: "Med-High (~4.7/wk)",
-        freqLabelHi: "मीडियम-हाई (~4.7/हफ्ता)",
-        rr: 2.7,
-        expectancy: 0.30,
-        profitFactor: 1.45,
-        trapRisk: 34,
-        bestTF: "5m (1H Bias)",
-        diagramType: "ob",
-        whyEn: "Placed in Tier B because standalone Order Blocks have a 35.0% win rate (+0.30R exp, 1.45 PF) and a 34% trap rate. Many unconfirmed OBs act as inducement before a deeper liquidity sweep.",
-        whyHi: "इसे Tier B में रखा गया है क्योंकि अकेले OB पर 35.0% एक्यूरेसी (+0.30R एक्सपेक्टेंसी, 1.45 PF) मिलती है और 34% ट्रैप रिस्क रहता है। कई OB असल में Inducement बन जाते हैं।",
-        prosEn: ["Strong 1:2.7 R:R with 1.45 Profit Factor", "Clear institutional footprint candle", "Strong reaction (72%) when unmitigated"],
-        prosHi: ["मजबूत 1:2.7 R:R और 1.45 प्रॉफिट फैक्टर", "साफ इंस्टीट्यूशनल कैंडल फुटप्रिंट", "फ्रेश OB पर 72% रिएक्शन रेट"],
-        consEn: ["35.0% standalone accuracy due to 34% inducement traps", "Already mitigated OBs fail sharply"],
-        consHi: ["34% Inducement ट्रैप से सिर्फ 35.0% एक्यूरेसी", "एक बार टेस्ट हो चुके OB फेल हो जाते हैं"],
-        confluenceEn: "Must have FVG departure + Prior Liquidity Sweep",
-        confluenceHi: "OB के साथ FVG और पहले लिक्विडिटी स्वीप जरूरी",
-        bestUpgradeEn: "Filter OBs to 5m with 1H trend + FVG departure (+17.0R, 1.25 PF) or 1h for precision (36.8% WR, 1.46 PF).",
-        bestUpgradeHi: "OB को 5m पर 1H ट्रेंड + FVG कन्फ्लुएंस के साथ लें (+17.0R, 1.25 PF) या 1h स्विंग में चुनें (36.8% WR, 1.46 PF)।",
-        whatIsEn: "An Order Block marks the final opposite-colored candle right before a sharp institutional breakout (e.g., last bearish candle before a strong bullish rally). Traders set limit orders at that candle hoping institutions defend their footprint on the retest.",
-        whatIsHi: "तेज रैली या गिरावट से ठीक पहले बनी आखिरी विपरीत रंग की कैंडल Order Block कहलाती है। इसमें माना जाता है कि बड़े ऑर्डर्स उसी कैंडल पर लगे थे, इसलिए प्राइस के दोबारा वहां आने पर रिवर्सल ट्रेड किया जाता है।"
-      },
-      {
-        id: "ict-judas-swing",
-        category: "ICT",
-        catLabel: "ICT",
-        name: "Judas Swing (Session Open Fakeout)",
-        nameHi: "Judas Swing (सेशन ओपन फेकआउट ट्रैप)",
-        defaultTier: "B",
-        worked: 153,
-        total: 500,
-        reactionRate: 62,
-        accuracy: 30.6,
-        freqPerMonth: 20,
-        freqLabel: "High (~5/wk)",
-        freqLabelHi: "हाई (~5/हफ्ता)",
-        rr: 2.5,
-        expectancy: 0.07,
-        profitFactor: 1.10,
-        trapRisk: 38,
-        bestTF: "1h (4H Bias)",
-        diagramType: "judas_swing",
-        whyEn: "Placed in Tier B: Judas Swing exploits classic London/NY open stop-hunts above Asian range highs/lows, giving 1:2.5 R:R (+0.07R exp, 1.10 PF). On 5m noise it gets chopped (15.8% WR), but on 1h with 4H bias it jumps to 57.1% WR (+7.0R, 3.33 PF).",
-        whyHi: "इसे Tier B में रखा गया है क्योंकि Judas Swing लंदन/NY ओपन पर Asian रेंज के बाहर रिटेल स्टॉप-हंट करता है (1:2.5 R:R, 1.10 PF)। 5m शोर में यह फेल होता है (15.8% WR), पर 1h + 4H बायस पर 57.1% WR (+7.0R, 3.33 PF) देता है।",
-        prosEn: ["Captures exact London/NY open manipulation trap", "Strong 1:2.5 R:R & 3.33 PF on 1h (4H bias)", "Clear invalidation right above/below the fakeout wick"],
-        prosHi: ["लंदन/NY ओपन के फेकआउट मूव को पकड़ता है", "1h + 4H बायस पर 3.33 प्रॉफिट फैक्टर और 1:2.5 R:R", "फेकआउट विक के ठीक पीछे साफ स्टॉप-लॉस"],
-        consEn: ["Bleeds on 5m without HTF bias (15.8% WR, -8.5R)", "Only valid during specific session open killzones"],
-        consHi: ["बिना HTF बायस के 5m पर नुकसान (15.8% WR, -8.5R)", "सिर्फ लंदन/NY किलज़ोन टाइमिंग में ही काम करता है"],
-        confluenceEn: "London/NY Open Killzone + Asian High/Low Sweep + MSS",
-        confluenceHi: "London/NY ओपन किलज़ोन + Asian हाई/लो स्वीप + MSS",
-        bestUpgradeEn: "Skip 5m (-8.5R) and execute Judas Swings on 1h/30m aligned with 4H bias — reaches 57.1% WR, +7.0R and 3.33 PF.",
-        bestUpgradeHi: "5m (-8.5R) छोड़कर 1h/30m पर 4H बायस के साथ Judas Swing ट्रेड करें — 57.1% WR, +7.0R और 3.33 PF मिलता है।",
-        whatIsEn: "Right at London or New York session open, smart money engineers a false initial breakout (the 'Judas Swing') past the Asian range high or low to trap breakout traders and sweep stops, before sharply reversing via MSS into the true daily trend.",
-        whatIsHi: "लंदन या न्यूयॉर्क सेशन खुलते ही स्मार्ट मनी पहले Asian रेंज के बाहर एक झूठा ब्रेकआउट ('Judas Swing') बनाती है ताकि ब्रेकआउट ट्रेडर्स फंसें और स्टॉप-लॉस कटें, फिर तेज रिवर्सल (MSS) से असली ट्रेंड शुरू होता है।"
-      },
-
-      // --- Fib & Indicators (3) ---
-      {
-        id: "ind-fib-gp",
-        category: "IND",
-        catLabel: "Fib & Indicators",
-        name: "Fibonacci Golden Pocket (0.618–0.65)",
-        nameHi: "Fibonacci Golden Pocket (0.618–0.65 ज़ोन)",
-        defaultTier: "B",
-        worked: 167,
-        total: 500,
-        reactionRate: 66,
-        accuracy: 33.4,
-        freqPerMonth: 23,
-        freqLabel: "High (~5.7/wk)",
-        freqLabelHi: "हाई (~5.7/हफ्ता)",
-        rr: 2.4,
-        expectancy: 0.14,
-        profitFactor: 1.20,
-        trapRisk: 32,
-        bestTF: "1h (4H Bias)",
-        diagramType: "fib_gp",
-        whyEn: "Placed in Tier B in 500-setup overview (33.4% WR, +0.14R exp, 1.20 PF), and upgrades to Tier A on 1h with 4H bias (48.0% WR, +15.8R, 2.22 PF, 88% reaction). Deep 61.8%–65% pullbacks offer tight 0.786 stops with 1:2.4 R:R.",
-        whyHi: "500-सेटअप स्टडी में यह Tier B में है (33.4% WR, +0.14R, 1.20 PF), और 1h + 4H बायस पर सीधे Tier A (48.0% WR, +15.8R, 2.22 PF) में पहुंचता है। 0.618–0.65 ज़ोन छोटे 0.786 SL के साथ 1:2.4 R:R देता है।",
-        prosEn: ["Upgrades to Tier A on 1h + 4H bias (48.0% WR, 2.22 PF)", "Clean objective 0.618–0.65 zone & 0.786 invalidation", "88% bounce reaction rate on 1h swing impulses"],
-        prosHi: ["1h + 4H बायस पर Tier A परफॉर्मेंस (48.0% WR, 2.22 PF)", "0.618–0.65 एंट्री और 0.786 स्टॉप-लॉस बिल्कुल क्लियर", "1h स्विंग पर 88% बाउंस रिएक्शन रेट"],
-        consEn: ["Weak on 4h (25% WR) and choppy 5m swings", "Subjective anchor selection if impulse swing isn't clear"],
-        consHi: ["4h (25% WR) और छोटे 5m चॉप में कमज़ोर", "गलत स्विंग हाई/लो चुनने पर लेवल गलत बनते हैं"],
-        confluenceEn: "HTF Trend Impulse + 0.618–0.65 Overlap with FVG / S&R Flip",
-        confluenceHi: "HTF ट्रेंड इम्पल्स + 0.618–0.65 ज़ोन के अंदर FVG या S&R सपोर्ट",
-        bestUpgradeEn: "Draw Fibs only on clean 1h swings aligned with 4H trend bias — achieves 48.0% WR, +15.8R net and 2.22 Profit Factor.",
-        bestUpgradeHi: "सिर्फ 4H ट्रेंड की दिशा में 1h स्विंग्स पर Golden Pocket ट्रेड करें — 48.0% WR, +15.8R और 2.22 PF मिलता है।",
-        whatIsEn: "Measures an impulsive swing move from low to high (or high to low) and waits for a deep retracement into the 61.8%–65% 'Golden Pocket' discount/premium zone—where institutional buyers/sellers reload with stops tucked safely behind 0.786.",
-        whatIsHi: "किसी मजबूत इम्पल्स मूव के हाई-लो पर Fibonacci लगाकर प्राइस के 61.8% से 65% ('Golden Pocket') तक गहरे पुलबैक का इंतजार किया जाता है, और 0.786 के पीछे छोटा SL रखकर ट्रेंड की दिशा में एंट्री ली जाती है।"
-      },
-      {
-        id: "ind-ema",
-        category: "IND",
-        catLabel: "Fib & Indicators",
-        name: "EMA Pullback (20 / 50 EMA)",
-        nameHi: "EMA पुलबैक (20 / 50 EMA ट्रेंड)",
-        defaultTier: "B",
-        worked: 188,
-        total: 500,
-        reactionRate: 67,
-        accuracy: 37.6,
-        freqPerMonth: 29,
-        freqLabel: "Very High (~7.2/wk)",
-        freqLabelHi: "बहुत हाई (~7.2/हफ्ता)",
-        rr: 2.0,
-        expectancy: 0.13,
-        profitFactor: 1.21,
-        trapRisk: 30,
-        bestTF: "1h (4H Bias)",
-        diagramType: "ind_ema",
-        whyEn: "Placed in Tier B overall (37.6% WR, +0.13R exp, 1.21 PF, 29x/mo), and surges to Tier A on 1h (+26.0R, 50.0% WR, 2.00 PF) and 30m (+24.0R, 48.1% WR, 1.86 PF) when aligned with 4H EMA trend.",
-        whyHi: "ओवरऑल यह Tier B में है (37.6% WR, +0.13R, 1.21 PF), लेकिन 4H ट्रेंड के साथ 1h (+26.0R, 50.0% WR, 2.00 PF) और 30m (+24.0R, 48.1% WR) पर सीधे Tier A जैसा प्रॉफिट देता है।",
-        prosEn: ["100% objective dynamic support/resistance rules", "50.0% WR & +26.0R on 1h; +24.0R on 30m (4H bias)", "High frequency (29 setups/month) in trending markets"],
-        prosHi: ["100% क्लियर और मैकेनिकल नियम (कोई कन्फ्यूजन नहीं)", "1h पर 50.0% WR (+26.0R) और 30m पर +24.0R", "ट्रेंडिंग मार्केट में महीने में ~29 सेटअप्स"],
-        consEn: ["5m breaks even (33.3% WR, 0.0R) due to chop", "Lagging indicator gets whipsawed in sideways ranges"],
-        consHi: ["5m चॉप में सिर्फ ब्रेक-ईवन (33.3% WR, 0.0R)", "रेंजिंग/साइडवेज मार्केट में बार-बार SL कटता है"],
-        confluenceEn: "4H EMA20 > EMA50 Alignment + Pullback Candle Rejection",
-        confluenceHi: "4H EMA20 > EMA50 ट्रेंड + 20/50 EMA ज़ोन पर रिजेक्शन कैंडल",
-        bestUpgradeEn: "Never scalp 5m EMAs (0.0R); run 20/50 EMA pullbacks on 1h or 30m with 4H trend bias for 48–50% WR and +24R to +26R.",
-        bestUpgradeHi: "5m (0.0R) छोड़कर 1h या 30m पर 4H EMA बायस के साथ ट्रेड करें — 48–50% WR और +24R से +26R रिटर्न मिलता है।",
-        whatIsEn: "Uses the 20 EMA and 50 EMA ribbon as dynamic trend support/resistance. When HTF and execution EMAs align cleanly, traders enter on the first pullback tap into the 20–50 EMA zone with confirmation close in the trend direction.",
-        whatIsHi: "इसमें 20 EMA और 50 EMA को डायनामिक सपोर्ट/रेजिस्टेंस की तरह इस्तेमाल किया जाता है। जब बड़ा ट्रेंड और चार्ट दोनों के EMA एक दिशा में हों, तो 20–50 EMA ज़ोन पर पुलबैक बाउंस पर ट्रेड लिया जाता है।"
-      },
-      {
-        id: "ind-rsi",
-        category: "IND",
-        catLabel: "Fib & Indicators",
-        name: "RSI Divergence & Extreme (14 RSI)",
-        nameHi: "RSI डाइवर्जेंस और ओवरबॉट/ओवरसोल्ड",
-        defaultTier: "C",
-        worked: 172,
-        total: 500,
-        reactionRate: 67,
-        accuracy: 34.4,
-        freqPerMonth: 18,
-        freqLabel: "Medium (~4.5/wk)",
-        freqLabelHi: "मीडियम (~4.5/हफ्ता)",
-        rr: 1.8,
-        expectancy: -0.04,
-        profitFactor: 0.94,
-        trapRisk: 46,
-        bestTF: "1h (4H Bias)",
-        diagramType: "ind_rsi",
-        whyEn: "Placed in Tier C because trading standalone RSI divergence/extremes against strong BTCUSD momentum bleeds across all timeframes (-18.4R over 500 setups, 0.94 PF, 46% trap risk). RSI stays overbought/oversold far longer than beginners expect.",
-        whyHi: "इसे Tier C में रखा गया है क्योंकि मजबूत ट्रेंड में अकेले RSI डाइवर्जेंस या >70/<30 देखकर उल्टा ट्रेड करने से हर टाइमफ्रेम में लॉस होता है (-18.4R, 0.94 PF, 46% ट्रैप रिस्क)।",
-        prosEn: ["67% initial bounce reaction at exhaustion peaks", "Useful as a secondary filter alongside S&R or Liquidity Sweeps"],
-        prosHi: ["थकान के पॉइंट्स पर 67% शुरुआती बाउंस रिएक्शन", "S&R या Liquidity Sweep के साथ सेकंडरी फिल्टर के रूप में उपयोगी"],
-        consEn: ["Negative expectancy (-0.04R, 0.94 PF) across 500 setups", "Loses on every single BTCUSD window (5m -12.4R, 30m -11.4R)"],
-        consHi: ["500 सेटअप्स में निगेटिव एक्सपेक्टेंसी (-0.04R, 0.94 PF)", "BTCUSD के हर टाइमफ्रेम में लॉस (5m -12.4R, 30m -11.4R)"],
-        confluenceEn: "Never trade RSI alone — pair with HTF S&R Sweep + MSS",
-        confluenceHi: "RSI को कभी अकेले ट्रेड न करें — HTF S&R स्वीप + MSS के साथ ही उपयोग करें",
-        bestUpgradeEn: "Standalone RSI is negative on every BTCUSD window (-4.6R to -12.4R); only use RSI divergence as a confirmation filter at Tier-A levels.",
-        bestUpgradeHi: "अकेला RSI हर टाइमफ्रेम में निगेटिव (-4.6R से -12.4R) है; इसे सिर्फ Tier-A लेवल्स पर कन्फर्मेशन फिल्टर की तरह इस्तेमाल करें।",
-        whatIsEn: "Spots momentum exhaustion when price prints a new high/low while the 14-period RSI fails to confirm (divergence inside <30 oversold or >70 overbought zones). Alone, strong trends repeatedly invalidate early RSI signals.",
-        whatIsHi: "जब प्राइस नया हाई या लो बनाए लेकिन 14-पीरियड RSI कमजोर पड़े (डाइवर्जेंस + >70/<30 ज़ोन), तो रिवर्सल की उम्मीद में ट्रेड लिया जाता है। लेकिन तेज ट्रेंड में RSI बार-बार गलत सिग्नल देता है।"
-      },
-
-      // --- Support & Resistance (4) ---
-      {
-        id: "sd-flip",
-        category: "SR",
-        catLabel: "Support & Resistance",
-        name: "Supply-Turned-Demand Flip Zone",
-        nameHi: "S&D फ्लिप ज़ोन (टूटा हुआ ज़ोन)",
-        defaultTier: "C",
-        worked: 135,
-        total: 500,
-        reactionRate: 64,
-        accuracy: 27.0,
-        freqPerMonth: 14,
-        freqLabel: "Med-Low (~3.5/wk)",
-        freqLabelHi: "मीडियम-कम (~3.5/हफ्ता)",
-        rr: 2.0,
-        expectancy: -0.19,
-        profitFactor: 0.74,
-        trapRisk: 44,
-        bestTF: "1h (4H Bias)",
-        diagramType: "sd_flip",
-        whyEn: "Placed in Tier C because a flip zone forms after orders were already absorbed in the original break. Accuracy drops to 27% (-0.19R expectancy, 0.74 PF) with 44% trap risk.",
-        whyHi: "इसे Tier C में रखा गया है क्योंकि फ्लिप ज़ोन पहले ही ऑर्डर्स को खा चुका होता है। इसकी एक्यूरेसी सिर्फ 27% (-0.19R एक्सपेक्टेंसी) है और 44% ट्रैप रिस्क है।",
-        prosEn: ["Useful secondary confluence with structure", "Decent 1:2 R:R when clean"],
-        prosHi: ["सेकंडरी कन्फर्मेशन के लिए ठीक है", "सही चलने पर 1:2 R:R"],
-        consEn: ["Low 27% standalone accuracy (-0.19R exp)", "High subjectivity & 44% fakeout rate"],
-        consHi: ["अकेले सिर्फ 27% एक्यूरेसी (-0.19R)", "44% फेकआउट और गलत ज़ोन ड्रॉ होने का रिस्क"],
-        confluenceEn: "Only trade with BOS + Fresh FVG inside flip",
-        confluenceHi: "सिर्फ BOS और FVG के साथ ही ट्रेड करें",
-        bestUpgradeEn: "Avoid 15m/30m (-20R/-3R) and shift Flip Zones to 1h with 4H bias — turns negative edge into 40.0% WR, +21.0R and 1.33 PF.",
-        bestUpgradeHi: "15m/30m (-20R/-3R) छोड़कर सिर्फ 1h + 4H बायस पर ट्रेड करें — इससे यही Tier C कॉन्सेप्ट 40.0% WR, +21.0R और 1.33 PF देता है।",
-        whatIsEn: "Once a Supply zone is aggressively broken through, traders flip it into a Demand zone (and vice versa) expecting a bounce on retest. Because opposing orders were already spent breaking the zone, standalone flips bleed frequently unless paired with BOS + FVG.",
-        whatIsHi: "जब कोई मजबूत सप्लाई ज़ोन टूट जाता है, तो ट्रेडर्स उसे नया डिमांड ज़ोन मानकर रीटेस्ट पर ट्रेड करते हैं। लेकिन उस ज़ोन के ऑर्डर्स पहले ही खर्च हो चुके होते हैं, इसलिए अकेले फ्लिप ज़ोन पर फेकआउट बहुत होते हैं।"
-      },
-
-      // --- Support & Resistance (3) ---
-      {
-        id: "sr-polarity",
-        category: "SR",
-        catLabel: "Support & Resistance",
-        name: "Horizontal Key Level Polarity Flip",
-        nameHi: "हॉरिजॉन्टल की-लेवल पोलैरिटी फ्लिप (S&R)",
-        defaultTier: "A",
-        worked: 230,
-        total: 500,
-        reactionRate: 77,
-        accuracy: 46.0,
-        freqPerMonth: 20,
-        freqLabel: "High (~5/wk)",
-        freqLabelHi: "हाई (~5/हफ्ता)",
-        rr: 2.3,
-        expectancy: 0.52,
-        profitFactor: 1.96,
-        trapRisk: 24,
-        bestTF: "30m (4H Bias)",
-        diagramType: "sr_flip",
-        whyEn: "Placed in Tier A as the gold standard of classic S&R: major swing resistance turning into support (or vice versa) produces 46% accuracy at 1:2.3 R:R (+0.52R expectancy) with 77% clean reactions.",
-        whyHi: "इसे Tier A में रखा गया है क्योंकि यह क्लासिक S&R का सबसे भरोसेमंद रूप है। पुराना रेजिस्टेंस जब सपोर्ट बनता है तो 46% एक्यूरेसी और 1:2.3 R:R से +0.52R एक्सपेक्टेंसी देता है।",
-        prosEn: ["46% win rate at 1:2.3 R:R (1.96 PF) & 77% reaction rate", "Universally watched by all market participants", "Clean invalidation below/above the level"],
-        prosHi: ["46% एक्यूरेसी पर 1:2.3 R:R (1.96 PF) और 77% रिएक्शन रेट", "बड़े और छोटे सभी ट्रेडर्स इसे देखते हैं", "साफ और सीधा स्टॉप-लॉस"],
-        consEn: ["Minor intraday levels create noise", "Needs candle close confirmation to avoid wick traps"],
-        consHi: ["छोटे टाइमफ्रेम के लेवल पर शोर ज्यादा होता है", "कैंडल क्लोज का इंतजार जरूरी है"],
-        confluenceEn: "Daily/4H Swing Level + Rejection Candle",
-        confluenceHi: "Daily/4H स्विंग लेवल + रिजेक्शन कैंडल",
-        bestUpgradeEn: "Trade 30m Polarity Flips inside 4H trend direction for 45.9% WR, +17.4R net and 1.87 PF (avoid 15m/1h chops).",
-        bestUpgradeHi: "4H ट्रेंड की दिशा में 30m पोलैरिटी फ्लिप ट्रेड करें — 45.9% WR, +17.4R और 1.87 PF मिलता है (15m/1h से बचें)।",
-        whatIsEn: "A classic horizontal key swing level shifts roles: major Resistance breaks upward with conviction and turns into new Support (or Support breaks down into Resistance). Re-entering on the candle-confirmed retest rides the new trend wave cleanly.",
-        whatIsHi: "जब कोई पुराना बड़ा रेजिस्टेंस लेवल मजबूती से टूटकर नया सपोर्ट बन जाता है (या सपोर्ट टूटकर रेजिस्टेंस), तो उसे पोलैरिटी फ्लिप कहते हैं। लेवल के रीटेस्ट और रिजेक्शन कन्फर्मेशन पर ट्रेड लिया जाता है।"
-      },
-      {
-        id: "sr-round",
-        category: "SR",
-        catLabel: "Support & Resistance",
-        name: "Psychological Round Numbers (00/50)",
-        nameHi: "राउंड नंबर लेवल्स (00 / 50 साइकोलॉजिकल)",
-        defaultTier: "C",
-        worked: 115,
-        total: 500,
-        reactionRate: 66,
-        accuracy: 23.0,
-        freqPerMonth: 26,
-        freqLabel: "High (~6.5/wk)",
-        freqLabelHi: "हाई (~6.5/हफ्ता)",
-        rr: 1.5,
-        expectancy: -0.43,
-        profitFactor: 0.45,
-        trapRisk: 49,
-        bestTF: "5m (1H Bias)",
-        diagramType: "sr_round",
-        whyEn: "Placed in Tier C (Lowest Win Rate): 23% full-target accuracy (-0.43R expectancy, 0.45 PF). Institutions deliberately spike past 00/50 levels to harvest clustered limit/stop orders (49% trap risk).",
-        whyHi: "इसे Tier C में रखा गया है: सिर्फ 23% फुल-टारगेट एक्यूरेसी (-0.43R एक्सपेक्टेंसी)। स्मार्ट मनी रिटेल ऑर्डर्स हंट करने के लिए 00/50 को जानबूझकर तोड़ती है (49% रिस्क)।",
-        prosEn: ["High frequency (26/month) for quick scalps", "66% initial bounce/pause rate"],
-        prosHi: ["महीने में 26 बार मिलने वाला तेज स्कैल्प सेटअप", "66% शुरुआती बाउंस रेट"],
-        consEn: ["49% stop-hunt trap rate & 23% accuracy", "Low 1:1.5 R:R and negative -0.43R expectancy"],
-        consHi: ["49% स्टॉप-हंट और सिर्फ 23% एक्यूरेसी", "कम 1:1.5 R:R और निगेटिव (-0.43R) एक्सपेक्टेंसी"],
-        confluenceEn: "Wait for spike through 00 level & reclaim",
-        confluenceHi: "00 लेवल के ऊपर/नीचे स्वीप होकर वापस आने पर ट्रेड करें",
-        bestUpgradeEn: "Even on its best TF (5m, 1H bias), Round Numbers only break even (40.0% WR, 0.0R, 1.00 PF). Use as a sweep target, not blind entry.",
-        bestUpgradeHi: "बेस्ट TF (5m, 1H बायस) पर भी राउंड नंबर्स सिर्फ ब्रेक-ईवन (40.0% WR, 0.0R) रहते हैं। इसे एंट्री की जगह लिक्विडिटी स्वीप टारगेट मानें।",
-        whatIsEn: "Retail traders heavily cluster buy/sell limits and stop-losses at neat psychological figures ending in 00 or 50 (e.g., 90,000 or 1.1000). Because everyone watches these exact digits, algorithms spike through them to hunt stops before reversing.",
-        whatIsHi: "बड़े राउंड नंबर्स जैसे 00 या 50 वाले लेवल्स (जैसे 90,000 या 1.1000) पर रिटेल ट्रेडर्स के बहुत सारे ऑर्डर्स और SL जमा होते हैं। मार्केट अक्सर इन नंबर्स के पार स्पाइक मारकर स्टॉप-हंट करता है।"
-      },
-      {
-        id: "sr-trendline",
-        category: "SR",
-        catLabel: "Support & Resistance",
-        name: "Dynamic Trendline (3rd Touch)",
-        nameHi: "डायनामिक ट्रेंडलाइन (तीसरा टच बाउंस)",
-        defaultTier: "C",
-        worked: 150,
-        total: 500,
-        reactionRate: 56,
-        accuracy: 30.0,
-        freqPerMonth: 17,
-        freqLabel: "Medium (~4.2/wk)",
-        freqLabelHi: "मीडियम (~4.2/हफ्ता)",
-        rr: 1.7,
-        expectancy: -0.19,
-        profitFactor: 0.73,
-        trapRisk: 58,
-        bestTF: "1h (4H Bias)",
-        diagramType: "sr_trendline",
-        whyEn: "Placed in Tier C: 30% win rate (-0.19R expectancy) and 58% trap risk. Trendlines are highly subjective and the '3rd touch' creates an obvious pool of stop-losses that gets swept before the real move.",
-        whyHi: "इसे Tier C में रखा गया है: सिर्फ 30% एक्यूरेसी (-0.19R एक्सपेक्टेंसी) और 58% ट्रैप रिस्क। ट्रेंडलाइन हर कोई अलग खींचता है और तीसरे टच पर जमा स्टॉप-लॉस सबसे ज्यादा हंट होते हैं।",
-        prosEn: ["Visualizes trend slope clearly", "Works slightly better on trendline breakouts than bounces"],
-        prosHi: ["ट्रेंड की ढलान समझने में मददगार", "बाउंस से ज्यादा ट्रेंडलाइन ब्रेकआउट पर काम करता है"],
-        consEn: ["Highest trap risk (58%) in the entire study", "Negative expectancy (-0.19R) at 30% accuracy", "Subjective anchor points"],
-        consHi: ["पूरे डेटा में सबसे ज्यादा 58% ट्रैप रिस्क", "30% एक्यूरेसी पर निगेटिव एक्सपेक्टेंसी (-0.19R)", "सब्जेक्टिव लाइन ड्रॉइंग"],
-        confluenceEn: "Trade the Trendline Liquidity Sweep instead of blind bounce",
-        confluenceHi: "अंधे बाउंस की जगह ट्रेंडलाइन स्वीप के बाद ट्रेड करें",
-        bestUpgradeEn: "1h with 4H bias cuts losses nearly to breakeven (36.7% WR, -0.7R, 0.99 PF) vs 5m (-15.2R) — trade 3rd-touch sweeps instead.",
-        bestUpgradeHi: "5m (-15.2R) के मुकाबले 1h + 4H बायस नुकसान को -0.7R तक कम करता है — पर असली एज 3rd टच स्वीप के बाद रिवर्सल ट्रेड करने में है।",
-        whatIsEn: "Connects two diagonal swing highs or lows and enters blindly on the 3rd touch expecting another trend bounce. Because thousands of traders draw the same diagonal line, the stop cluster just past the 3rd touch becomes prime institutional liquidity.",
-        whatIsHi: "दो स्विंग पॉइंट्स को जोड़कर एक तिरछी ट्रेंडलाइन बनाई जाती है और तीसरे टच पर बाउंस की उम्मीद में ट्रेड किया जाता है। चूंकि सबकी नज़र इसी 3rd टच पर होती है, इसलिए ट्रेंडलाइन टूटकर अक्सर SL खा लेती है।"
-      },
-
-      // --- Price Action (3) ---
-      {
-        id: "pa-break-retest",
-        category: "PA",
-        catLabel: "Price Action",
-        name: "Break & Retest (Structure Pullback)",
-        nameHi: "ब्रेक एंड रीटेस्ट (ब्रेकआउट पुलबैक)",
-        defaultTier: "B",
-        worked: 205,
-        total: 500,
-        reactionRate: 73,
-        accuracy: 41.0,
-        freqPerMonth: 24,
-        freqLabel: "High (~6/wk)",
-        freqLabelHi: "हाई (~6/हफ्ता)",
-        rr: 2.1,
-        expectancy: 0.27,
-        profitFactor: 1.46,
-        trapRisk: 31,
-        bestTF: "30m (4H Bias)",
-        diagramType: "pa_retest",
-        whyEn: "Placed in Tier B as the most reliable classic Price Action setup: 41% accuracy at 1:2.1 R:R (+0.27R expectancy) and 24 setups/month. Deep wicks during retests cause a 31% stop-out rate.",
-        whyHi: "इसे Tier B में रखा गया है क्योंकि यह प्राइस एक्शन का सबसे भरोसेमंद सेटअप है (41% एक्यूरेसी, 1:2.1 R:R, +0.27R एक्सपेक्टेंसी)। गहरे रीटेस्ट विक्स से 31% स्टॉप-आउट रिस्क रहता है।",
-        prosEn: ["High frequency (24/mo) & easy visual rules", "41% win rate with 1:2.1 R:R (+0.27R exp)", "Avoids chasing breakout candles"],
-        prosHi: ["महीने में 24 बार बनता है और नियम आसान हैं", "41% एक्यूरेसी और 1:2.1 R:R (+0.27R)", "फेक ब्रेकआउट चेज़ करने से बचाता है"],
-        consEn: ["Strong momentum breakouts often don't retest", "Deep pullbacks wick out tight stops (31% risk)"],
-        consHi: ["तेज मोमेंटम में रीटेस्ट मिलता ही नहीं", "गहरे पुलबैक में छोटा SL कट जाता है (31% रिस्क)"],
-        confluenceEn: "Breakout with Volume Spike + Retest Candle Confirmation",
-        confluenceHi: "वॉल्यूम के साथ ब्रेकआउट + रीटेस्ट पर रिजेक्शन कैंडल",
-        bestUpgradeEn: "Shift Break & Retest from 15m (-4R) to 30m with 4H trend bias — jumps to 47.8% WR, +10.0R net and 1.83 PF.",
-        bestUpgradeHi: "ब्रेक एंड रीटेस्ट को 15m (-4R) से हटाकर 30m + 4H बायस पर ट्रेड करें — सीधे 47.8% WR, +10.0R और 1.83 PF मिलता है।",
-        whatIsEn: "Waits for price to decisively close outside a range or key structure level, skips chasing the breakout candle, and enters only when price pulls back to retest the broken level with a confirming rejection candle.",
-        whatIsHi: "इसमें किसी रेंज या स्ट्रक्चर लेवल के टूटने के तुरंत बाद एंट्री नहीं ली जाती, बल्कि प्राइस के वापस उस टूटे हुए लेवल पर रीटेस्ट करने और कन्फर्मेशन कैंडल देने का इंतजार किया जाता है।"
-      },
-      {
-        id: "pa-pinbar",
-        category: "PA",
-        catLabel: "Price Action",
-        name: "Pin Bar / Rejection Wick",
-        nameHi: "पिन बार / रिजेक्शन विक कैंडल",
-        defaultTier: "B",
-        worked: 185,
-        total: 500,
-        reactionRate: 69,
-        accuracy: 37.0,
-        freqPerMonth: 28,
-        freqLabel: "Very High (~7/wk)",
-        freqLabelHi: "बहुत हाई (~7/हफ्ता)",
-        rr: 1.9,
-        expectancy: 0.07,
-        profitFactor: 1.12,
-        trapRisk: 36,
-        bestTF: "30m (4H Bias)",
-        diagramType: "pa_pinbar",
-        whyEn: "Placed in Tier B: appears frequently (28/mo) with 37.0% accuracy (+0.07R exp, 1.12 PF), but wide rejection wicks limit R:R to 1:1.9 and mid-range pins fail 36% of the time.",
-        whyHi: "इसे Tier B में रखा गया है: यह महीने में 28 बार बनता है और 37.0% एक्यूरेसी (+0.07R, 1.12 PF) देता है, लेकिन लंबी विक के कारण SL बड़ा (1:1.9 R:R) और 36% फेल रिस्क रहता है।",
-        prosEn: ["Very high frequency (28 setups/mo)", "Positive +0.07R expectancy & 1.12 Profit Factor", "Great trigger when at HTF S&R"],
-        prosHi: ["महीने में 28 बार रिपीट होता है", "पॉजिटिव +0.07R एक्सपेक्टेंसी और 1.12 PF", "HTF लेवल पर बेस्ट ट्रिगर"],
-        consEn: ["37.0% win rate limits upside without HTF location", "36% failure rate in sideways consolidation"],
-        consHi: ["बिना HTF लेवल के 37.0% एक्यूरेसी कमजोर पड़ती है", "रेंजिंग मार्केट में 36% फेल रेट"],
-        confluenceEn: "Only at Swing High/Low or Major S&R + 50% Wick Entry",
-        confluenceHi: "सिर्फ स्विंग हाई/लो पर + 50% विक पर एंट्री",
-        bestUpgradeEn: "Pin Bars lose money on 5m/15m/1h/4h, and ONLY turn profitable on 30m with 4H bias (36.8% WR, +6.5R, 1.11 PF).",
-        bestUpgradeHi: "पिन बार 5m/15m/1h/4h में लॉस देता है और सिर्फ 30m (4H बायस) पर ही प्रॉफिटेबल (36.8% WR, +6.5R, 1.11 PF) होता है।",
-        whatIsEn: "A single-candle rejection signal featuring a small body and a long wick (2x+ body size) showing buyers or sellers aggressively rejected an extreme price level. Works best strictly at higher-timeframe S&R, while mid-range wicks create false alarms.",
-        whatIsHi: "एक ऐसी कैंडल जिसकी बॉडी छोटी और पूंछ (Wick) बहुत लंबी होती है—जो दिखाती है कि किसी लेवल से प्राइस को तेजी से रिजेक्ट किया गया है। पर बिना बड़े S&R लेवल के यह बीच में बहुत फेल होती है।"
-      },
-      {
-        id: "pa-double",
-        category: "PA",
-        catLabel: "Price Action",
-        name: "Double Top / Double Bottom (M & W)",
-        nameHi: "डबल टॉप / डबल बॉटम (M और W पैटर्न)",
-        defaultTier: "C",
-        worked: 145,
-        total: 500,
-        reactionRate: 59,
-        accuracy: 29.0,
-        freqPerMonth: 12,
-        freqLabel: "Low (~3/wk)",
-        freqLabelHi: "कम (~3/हफ्ता)",
-        rr: 1.8,
-        expectancy: -0.19,
-        profitFactor: 0.74,
-        trapRisk: 54,
-        bestTF: "1h (4H Bias)",
-        diagramType: "pa_double",
-        whyEn: "Placed in Tier C because textbook Double Tops/Bottoms create obvious Equal Highs/Lows—the exact liquidity pool targeted by Tier A Liquidity Sweeps! 29% accuracy, low frequency (12/mo) & 54% trap rate.",
-        whyHi: "इसे Tier C में रखा गया है क्योंकि डबल टॉप/बॉटम असल में Equal Highs/Lows बनाते हैं—जिन्हें Tier A वाले Liquidity Sweep ट्रेडर्स टारगेट करते हैं! सिर्फ 29% एक्यूरेसी और 54% ट्रैप रिस्क।",
-        prosEn: ["Easy for beginners to recognize visually", "Works better when neckline retests cleanly"],
-        prosHi: ["शुरुआती लोगों के लिए पहचानना आसान", "नेकलाइन रीटेस्ट पर थोड़ा बेहतर चलता है"],
-        consEn: ["Equal Highs/Lows get swept 54% of the time", "29% accuracy & negative -0.19R expectancy"],
-        consHi: ["Equal Highs/Lows पर 54% स्टॉप-हंट होता है", "29% एक्यूरेसी और निगेटिव (-0.19R) एक्सपेक्टेंसी"],
-        confluenceEn: "Look for 2nd peak/trough sweep + Neckline Break & Retest",
-        confluenceHi: "दूसरा टॉप/बॉटम पहले को स्वीप करे + नेकलाइन ब्रेक व रीटेस्ट हो",
-        bestUpgradeEn: "Only trade Double Tops/Bottoms on 1h aligned with 4H trend + neckline confirmation (50.0% WR, +3.2R, 1.80 PF); avoid 15m (-6.0R).",
-        bestUpgradeHi: "M/W पैटर्न को सिर्फ 1h पर 4H ट्रेंड और नेकलाइन कन्फर्मेशन के साथ ट्रेड करें (50.0% WR, +3.2R, 1.80 PF); 15m (-6.0R) से दूर रहें।",
-        whatIsEn: "Classic M (Double Top) or W (Double Bottom) chart pattern where price tests the same peak/trough twice and breaks the middle neckline. In modern markets, those two equal peaks attract stop-hunts above them before the real reversal happens.",
-        whatIsHi: "जब प्राइस एक ही हाई या लो को दो बार टेस्ट करके नेकलाइन तोड़ता है तो M या W पैटर्न बनता है। लेकिन आज के मार्केट में ऐसे Equal Highs/Lows अक्सर स्टॉप-हंट का शिकार बन जाते हैं।"
-      }
+      {"id": "ict-fvg", "category": "ICT", "catLabel": "ICT", "name": "Fair Value Gap (FVG) With Trend", "nameHi": "Fair Value Gap (FVG) ट्रेंड के साथ", "defaultTier": "A", "worked": 176, "total": 500, "reactionRate": 68.2, "accuracy": 35.2, "freqPerMonth": 24.3, "freqLabel": "Medium (~5.7/wk)", "freqLabelHi": "मीडियम (~5.7/हफ्ता)", "rr": 2.2, "expectancy": 0.13, "profitFactor": 1.2, "trapRisk": 31.8, "bestTF": "1h (4H Bias)", "diagramType": "fvg", "whyEn": "Ranked Tier A (#1 Profit Factor 1.20): across 500 Pine-verified BTCUSD setups (30m, 4H bias) at 1:2.2 R:R, FVG delivered +63.2R (+0.13R/trade) with 35.2% win rate and 68.2% reaction rate.", "whyHi": "Tier A (#1 प्रॉफिट फैक्टर 1.2): 500 TradingView-verified BTCUSD सेटअप्स (30m, 4H बायस) में 1:2.2 R:R पर +63.2R (+0.13R/ट्रेड) मिला, 35.2% एक्यूरेसी और 68.2% रिएक्शन रेट के साथ।", "prosEn": ["+63.2R net across 500 audited 30m setups (1.2 PF)", "Surges on 1h (48.4% WR, +17.0R, 2.06 PF) & 30m (50.0% WR, +15.6R)", "68.2% clean reaction rate with strict displacement filter"], "prosHi": ["500 30m सेटअप्स में +63.2R नेट प्रॉफिट (1.2 PF)", "1h पर 48.4% WR (+17.0R, 2.06 PF) और 30m पर 50.0% WR (+15.6R)", "डिस्प्लेसमेंट फिल्टर के साथ 68.2% रिएक्शन रेट"], "consEn": ["15m recent 30d window struggled (-11.2R, 26.4% WR) during choppy 1H bias flips", "Requires >0.8 ATR displacement body to avoid low-quality micro-gaps"], "consHi": ["15m के पिछले 30 दिन की चॉप में (-11.2R, 26.4% WR) कमज़ोर रहा", "छोटे बेकार गैप्स से बचने के लिए >0.8 ATR डिस्प्लेसमेंट जरूरी है"], "confluenceEn": "0.8+ ATR Displacement Candle + HTF EMA20/50 Trend", "confluenceHi": "0.8+ ATR इम्पल्स कैंडल + HTF EMA20/50 ट्रेंड", "bestUpgradeEn": "Run FVG with 0.8+ ATR displacement on 1h (4H bias) for 48.4% WR, +17.0R and 2.06 PF (or 30m 4H bias: 50.0% WR, +15.6R, 2.20 PF). Avoid recent 15m chop (-11.2R).", "bestUpgradeHi": "1h (4H बायस) पर 0.8+ ATR डिस्प्लेसमेंट के साथ ट्रेड करें — 48.4% WR, +17.0R और 2.06 PF मिलता है (30m पर 50.0% WR, +15.6R)। 15m चॉप से बचें।", "whatIsEn": "A fast 3-candle institutional displacement (>0.8 ATR body) leaves an imbalance gap between Candle 1's wick and Candle 3's wick. Aligned with higher-timeframe EMA20/50 bias, price rebalances into the gap and continues with the trend.", "whatIsHi": "जब 3 कैंडल्स के तेज इम्पल्स मूव (>0.8 ATR बॉडी) में पहली और तीसरी कैंडल के विक्स के बीच खाली जगह (Price Imbalance) बच जाती है, तो उसे Fair Value Gap कहते हैं। HTF ट्रेंड की दिशा में प्राइस गैप भरकर आगे बढ़ता है।"},
+      {"id": "ict-sweep-mss", "category": "ICT", "catLabel": "ICT", "name": "Liquidity Sweep + MSS", "nameHi": "Liquidity Sweep + MSS (स्टॉप हंट + स्ट्रक्चर शिफ्ट)", "defaultTier": "A", "worked": 161, "total": 500, "reactionRate": 67.4, "accuracy": 32.2, "freqPerMonth": 33.1, "freqLabel": "High (~7.7/wk)", "freqLabelHi": "हाई (~7.7/हफ्ता)", "rr": 2.5, "expectancy": 0.13, "profitFactor": 1.19, "trapRisk": 32.6, "bestTF": "5m (1H Bias)", "diagramType": "sweep_mss", "whyEn": "Ranked Tier A (#1 Net Return +63.5R): across 500 setups (5m, 1H bias) at 1:2.5 R:R, waiting for sweep + MSS yields +63.5R (+0.13R/trade, 1.19 PF) and 32.2% WR.", "whyHi": "Tier A (#1 नेट रिटर्न +63.5R): 500 सेटअप्स (5m, 1H बायस) में 1:2.5 R:R पर +63.5R (+0.13R/ट्रेड, 1.19 PF) और 32.2% WR देता है।", "prosEn": ["Highest 500-setup net return (+63.5R, 1.19 PF) in the study", "Strong 1:2.5 R:R lets 32.2% accuracy stay highly profitable", "Best TF 5m (55.6% WR, +8.5R, 3.12 PF)"], "prosHi": ["पूरे स्टडी में सबसे ज्यादा +63.5R नेट रिटर्न (1.19 PF)", "1:2.5 R:R की वजह से 32.2% WR पर भी दमदार प्रॉफिट", "बेस्ट TF 5m पर 55.6% WR (+8.5R, 3.12 PF)"], "consEn": ["Lower signal frequency on 15m+ (only 12 trades in 30d on 15m, -1.5R)", "Requires patience waiting for both sweep and MSS close"], "consHi": ["15m और बड़े टाइमफ्रेम पर कम ट्रेड मिलते हैं (15m 30d में 12 ट्रेड, -1.5R)", "स्वीप और MSS क्लोज दोनों का इंतजार करना पड़ता है"], "confluenceEn": "Pivot Liquidity Sweep + 4-Bar MSS Break + HTF EMA Bias", "confluenceHi": "पिवट लिक्विडिटी स्वीप + 4-बार MSS ब्रेक + HTF EMA बायस", "bestUpgradeEn": "Execute on 5m aligned with 1H EMA bias — delivers 55.6% WR, +8.5R and 3.12 PF over 9 trades in 14d (and +63.5R across 500 5m setups).", "bestUpgradeHi": "5m पर 1H EMA बायस के साथ ट्रेड करें — 14 दिन में 55.6% WR, +8.5R और 3.12 PF मिलता है (500 5m सेटअप्स में +63.5R)।", "whatIsEn": "Price sweeps a confirmed pivot high/low to trigger retail stop-losses, then immediately closes past the opposing 4-bar swing (Market Structure Shift / MSS) aligned with higher-timeframe EMA20/50 trend bias.", "whatIsHi": "इसमें प्राइस पहले कन्फर्म स्विंग हाई/लो के पार जाकर स्टॉप-लॉस काटता है (Liquidity Sweep), और फिर HTF ट्रेंड की दिशा में 4-बार स्विंग को तोड़कर (MSS) एंट्री देता है।"},
+      {"id": "ict-judas-swing", "category": "ICT", "catLabel": "ICT", "name": "Judas Swing (Session Open Fakeout)", "nameHi": "Judas Swing (सेशन ओपन फेकआउट ट्रैप)", "defaultTier": "A", "worked": 160, "total": 500, "reactionRate": 66.2, "accuracy": 32.0, "freqPerMonth": 38.4, "freqLabel": "High (~8.9/wk)", "freqLabelHi": "हाई (~8.9/हफ्ता)", "rr": 2.5, "expectancy": 0.12, "profitFactor": 1.18, "trapRisk": 33.8, "bestTF": "15m (1H Bias)", "diagramType": "judas_swing", "whyEn": "Ranked Tier A: across 500 setups (5m, 1H bias) at 1:2.5 R:R, Judas Swing generated +60.0R (+0.12R/trade, 1.18 PF) with 32.0% WR—catching session-open manipulation cleanly.", "whyHi": "Tier A: 500 सेटअप्स (5m, 1H बायस) में 1:2.5 R:R पर +60.0R (+0.12R/ट्रेड, 1.18 PF) और 32.0% WR मिला — सेशन ओपन ट्रैप को बखूबी पकड़ता है।", "prosEn": ["+60.0R net (+0.12R exp, 1.18 PF) across 500 setups", "15m (50.0% WR, +7.5R, 2.5 PF) & 30m (60.0% WR, +5.5R) shine", "Tight stop-loss right behind the fakeout sweep wick"], "prosHi": ["500 सेटअप्स में +60.0R नेट प्रॉफिट (1.18 PF)", "15m (50.0% WR, +7.5R, 2.5 PF) और 30m (60.0% WR, +5.5R) पर शानदार एज", "फेकआउट विक के ठीक पीछे छोटा स्टॉप-लॉस"], "consEn": ["5m recent 14d sample bled (-7.5R, 9.1% WR) in low-volatility opens", "Strict London/NY killzone timing limits total trade count"], "consHi": ["5m के पिछले 14 दिनों में (-7.5R, 9.1% WR) नुकसान रहा", "सिर्फ लंदन/NY किलज़ोन में ही एंट्री मिलती है"], "confluenceEn": "London (07–10 UTC) / NY (12–15 UTC) Range Sweep + MSS + HTF Bias", "confluenceHi": "London/NY किलज़ोन रेंज स्वीप + MSS + HTF EMA बायस", "bestUpgradeEn": "Trade Judas Swings on 15m (1H bias) for 50.0% WR, +7.5R and 2.5 PF (or 30m 4H bias: 60.0% WR, +5.5R). Also profitable on 15m 2yr audit (+39.0R across 311 setups).", "bestUpgradeHi": "15m (1H बायस) पर ट्रेड करें — 50.0% WR, +7.5R और 2.5 PF मिलता है (30m पर 60.0% WR, +5.5R)।", "whatIsEn": "During London (07:00–10:00 UTC) or New York (12:00–15:00 UTC) opens, price sweeps the pre-session 20-bar range high/low to trap breakout traders, then snaps back past a 4-bar MSS in the HTF trend direction.", "whatIsHi": "लंदन (07–10 UTC) या न्यूयॉर्क (12–15 UTC) सेशन खुलते ही प्राइस पिछली रेंज के बाहर फेक ब्रेकआउट मारकर स्टॉप-लॉस काटता है, फिर HTF ट्रेंड की दिशा में MSS से रिवर्स होता है।"},
+      {"id": "ind-fib-gp", "category": "IND", "catLabel": "Fib & Indicators", "name": "Fibonacci Golden Pocket (0.618–0.65)", "nameHi": "Fibonacci Golden Pocket (0.618–0.65 ज़ोन)", "defaultTier": "A", "worked": 164, "total": 500, "reactionRate": 68.4, "accuracy": 32.8, "freqPerMonth": 33.0, "freqLabel": "High (~7.7/wk)", "freqLabelHi": "हाई (~7.7/हफ्ता)", "rr": 2.4, "expectancy": 0.12, "profitFactor": 1.17, "trapRisk": 31.6, "bestTF": "15m (1H Bias)", "diagramType": "fib_gp", "whyEn": "Ranked Tier A: across 500 15m setups (1H bias) at 1:2.4 R:R, Golden Pocket scored +57.6R (+0.12R/trade, 1.17 PF) with 32.8% WR and 68.4% reaction rate.", "whyHi": "Tier A: 500 15m सेटअप्स (1H बायस) में 1:2.4 R:R पर +57.6R (+0.12R/ट्रेड, 1.17 PF) मिला, 32.8% एक्यूरेसी और 68.4% रिएक्शन रेट के साथ।", "prosEn": ["+57.6R net across 500 setups on 15m (1.17 PF)", "Strong 15m 30d edge (46.2% WR, +22.2R, 2.06 PF) & 1h (50.0% WR, +9.8R)", "68.4% reaction rate with crisp 0.786 invalidation"], "prosHi": ["15m के 500 सेटअप्स में +57.6R नेट प्रॉफिट (1.17 PF)", "15m 30d में 46.2% WR (+22.2R, 2.06 PF) और 1h पर 50.0% WR (+9.8R)", "0.786 SL के साथ 68.4% रिएक्शन रेट"], "consEn": ["5m (-4.0R, 26.3% WR) & 30m (-3.8R, 21.4% WR) recent windows bled", "Requires clear >2.2 ATR swing range to filter sideways noise"], "consHi": ["5m (-4.0R) और 30m (-3.8R) के हालिया डेटा में कमज़ोर", "रेंजिंग मार्केट में >2.2 ATR इम्पल्स फिल्टर जरूरी है"], "confluenceEn": "2.2+ ATR Swing Impulse + 0.618–0.65 Retracement + HTF EMA Bias", "confluenceHi": "2.2+ ATR इम्पल्स स्विंग + 0.618–0.65 रीट्रेसमेंट + HTF बायस", "bestUpgradeEn": "Execute Golden Pocket on 15m (1H bias) for 46.2% WR, +22.2R and 2.06 PF (or 1h 4H bias: 50.0% WR, +9.8R, 2.40 PF). Avoid 5m/30m chop.", "bestUpgradeHi": "15m (1H बायस) पर Golden Pocket ट्रेड करें — 46.2% WR, +22.2R और 2.06 PF मिलता है (1h पर 50.0% WR, +9.8R)।", "whatIsEn": "Identifies a confirmed >2.2 ATR swing impulse aligned with HTF EMA20/50 trend and enters when price pulls back into the 61.8%–65% Golden Pocket with confirmation close, placing stops beyond the 0.786 level.", "whatIsHi": "HTF ट्रेंड की दिशा में बने >2.2 ATR इम्पल्स स्विंग पर जब प्राइस 61.8% से 65% ('Golden Pocket') ज़ोन में पुलबैक और कन्फर्मेशन क्लोज दे, तो 0.786 के पीछे स्टॉप-लॉस रखकर एंट्री ली जाती है।"},
+      {"id": "pa-break-retest", "category": "PA", "catLabel": "Price Action", "name": "Break & Retest (Structure Pullback)", "nameHi": "ब्रेक एंड रीटेस्ट (ब्रेकआउट पुलबैक)", "defaultTier": "B", "worked": 176, "total": 500, "reactionRate": 68.2, "accuracy": 35.2, "freqPerMonth": 43.3, "freqLabel": "High (~10.1/wk)", "freqLabelHi": "हाई (~10.1/हफ्ता)", "rr": 2.0, "expectancy": 0.06, "profitFactor": 1.09, "trapRisk": 31.8, "bestTF": "1h (4H Bias)", "diagramType": "pa_retest", "whyEn": "Ranked Tier B (Top Classic PA): across 500 15m setups at 1:2.0 R:R, Break & Retest produced +28.0R (+0.06R/trade, 1.09 PF) with 35.2% WR—solid positive edge, though 5m/15m recent chop dragged.", "whyHi": "Tier B (सबसे भरोसेमंद क्लासिक PA): 500 15m सेटअप्स में 1:2.0 R:R पर +28.0R (+0.06R/ट्रेड, 1.09 PF) और 35.2% WR मिला — पर हालिया 5m/15m चॉप में स्लिपेज रहा।", "prosEn": ["+28.0R net across 500 15m setups (35.2% WR, 1.09 PF)", "Profitable on 30m (+3.0R), 1h (+4.0R, 1.25 PF), and 4h (50.0% WR, +3.0R)", "Avoids chasing fake breakout wicks"], "prosHi": ["500 15m सेटअप्स में +28.0R प्रॉफिट (35.2% WR, 1.09 PF)", "30m (+3.0R), 1h (+4.0R) और 4h (50.0% WR) पर पॉजिटिव", "फेक ब्रेकआउट चेज़ करने से बचाता है"], "consEn": ["Recent 5m (-9.0R, 27.5% WR) & 15m (-4.0R, 30.0% WR) struggled", "Fast breakouts often run without retesting"], "consHi": ["हालिया 5m (-9.0R) और 15m (-4.0R) विंडो में लॉस रहा", "तेज ब्रेकआउट में अक्सर रीटेस्ट नहीं मिलता"], "confluenceEn": "20-Bar Structure Breakout + Pullback Candle Close + HTF Bias", "confluenceHi": "20-बार स्ट्रक्चर ब्रेकआउट + पुलबैक क्लोज + HTF बायस", "bestUpgradeEn": "Shift Break & Retest from 5m/15m (-9R/-4R) up to 1h (4H bias) for 38.5% WR, +4.0R and 1.25 PF (or 4h 1D bias: 50.0% WR, +3.0R, 2.00 PF).", "bestUpgradeHi": "5m/15m (-9R/-4R) छोड़कर 1h (4H बायस) पर ट्रेड करें — 38.5% WR, +4.0R और 1.25 PF मिलता है (4h पर 50.0% WR)।", "whatIsEn": "Waits for price to close decisively beyond a 20-bar Donchian structure high/low, skips chasing the breakout bar, and enters only on the pullback retest with a confirming candle close aligned with HTF EMA bias.", "whatIsHi": "20-बार स्ट्रक्चर हाई/लो के टूटने पर तुरंत एंट्री न लेकर, प्राइस के टूटे हुए लेवल पर वापस रीटेस्ट करने और HTF बायस की दिशा में कन्फर्मेशन कैंडल क्लोज देने पर ट्रेड लिया जाता है।"},
+      {"id": "pa-double", "category": "PA", "catLabel": "Price Action", "name": "Double Top / Double Bottom (M & W)", "nameHi": "डबल टॉप / डबल बॉटम (M और W पैटर्न)", "defaultTier": "B", "worked": 187, "total": 500, "reactionRate": 68.8, "accuracy": 37.4, "freqPerMonth": 25.5, "freqLabel": "High (~5.9/wk)", "freqLabelHi": "हाई (~5.9/हफ्ता)", "rr": 1.8, "expectancy": 0.05, "profitFactor": 1.08, "trapRisk": 31.2, "bestTF": "1h (4H Bias)", "diagramType": "pa_double", "whyEn": "Ranked Tier B: when traded strictly on neckline break (not blind 2nd touch), Double Top/Bottom delivered +23.6R (+0.05R/trade, 1.08 PF) with 37.4% WR across 500 15m setups at 1:1.8 R:R.", "whyHi": "Tier B: बिना नेकलाइन ब्रेक के अंधे 2nd टच की जगह नेकलाइन ब्रेक क्लोज पर ट्रेड करने से 500 15m सेटअप्स में +23.6R (37.4% WR, 1.08 PF) मिला।", "prosEn": ["+23.6R net across 500 15m setups (37.4% WR, 1.08 PF)", "Surged on 1h (88.9% WR, +13.4R) & 5m (44.1% WR, +8.0R)", "Neckline close filters out equal-high/low liquidity sweeps"], "prosHi": ["500 15m सेटअप्स में +23.6R प्रॉफिट (37.4% WR, 1.08 PF)", "1h (88.9% WR, +13.4R) और 5m (44.1% WR, +8.0R) पर मजबूत", "नेकलाइन क्लोज फेक ट्रैप से बचाता है"], "consEn": ["Low signal count on HTF (only 9 trades in 60d on 1h & 30m)", "30m recent sample bled (-6.2R, 11.1% WR)"], "consHi": ["बड़े टाइमफ्रेम पर बहुत कम सेटअप बनते हैं (1h/30m में 9 ट्रेड)", "30m के हालिया डेटा में (-6.2R, 11.1% WR) कमज़ोर रहा"], "confluenceEn": "Twin Confirmed Pivots (<=0.45 ATR) + Neckline Break Close", "confluenceHi": "दो कन्फर्म पिवट (<=0.45 ATR) + नेकलाइन ब्रेक क्लोज", "bestUpgradeEn": "Trade neckline-confirmed M & W patterns on 1h (4H bias) (88.9% WR, +13.4R across 9 trades) or 5m (44.1% WR, +8.0R, 1.42 PF); skip 30m (-6.2R).", "bestUpgradeHi": "नेकलाइन कन्फर्मेशन के साथ 1h (4H बायस) पर ट्रेड करें (88.9% WR, +13.4R) या 5m (+8.0R) पर; 30m (-6.2R) से बचें।", "whatIsEn": "Identifies two confirmed pivot peaks/troughs within 0.45 ATR of each other (5–32 bars apart) and enters ONLY after price breaks and closes beyond the intervening neckline, avoiding blind 2nd-touch guessing.", "whatIsHi": "जब दो कन्फर्म स्विंग हाई या लो 0.45 ATR के दायरे में बनें (5–32 बार के अंतर पर) और प्राइस बीच की नेकलाइन को तोड़कर क्लोज दे, तभी M या W पैटर्न की एंट्री ली जाती है।"},
+      {"id": "sr-polarity", "category": "SR", "catLabel": "Support & Resistance", "name": "Horizontal Key Level Polarity Flip", "nameHi": "हॉरिजॉन्टल की-लेवल पोलैरिटी फ्लिप (S&R)", "defaultTier": "B", "worked": 164, "total": 500, "reactionRate": 68.8, "accuracy": 32.8, "freqPerMonth": 64.3, "freqLabel": "Very High (~15.0/wk)", "freqLabelHi": "बहुत हाई (~15.0/हफ्ता)", "rr": 2.2, "expectancy": 0.05, "profitFactor": 1.07, "trapRisk": 31.2, "bestTF": "4h (1D Bias)", "diagramType": "sr_flip", "whyEn": "Ranked Tier B: across 500 15m setups at 1:2.2 R:R, Polarity Flips earned +24.8R (+0.05R/trade, 1.07 PF) with 32.8% WR—and explodes in accuracy on HTF (4h: 77.8% WR, +13.4R; 1h: 43.3% WR, +11.6R).", "whyHi": "Tier B: 500 15m सेटअप्स में 1:2.2 R:R पर +24.8R (32.8% WR, 1.07 PF) मिला — और बड़े टाइमफ्रेम पर (4h: 77.8% WR, +13.4R; 1h: 43.3% WR, +11.6R) शानदार चलता है।", "prosEn": ["+24.8R net across 500 15m setups (1.07 PF)", "Elite HTF precision: 4h 77.8% WR (+13.4R, 7.7 PF) & 1h 43.3% WR (+11.6R)", "68.8% reaction rate at confirmed structural flips"], "prosHi": ["500 15m सेटअप्स में +24.8R प्रॉफिट (1.07 PF)", "HTF पर बेहतरीन सटीकता: 4h 77.8% WR (+13.4R) और 1h पर +11.6R", "मजबूत की-लेवल पर 68.8% रिएक्शन रेट"], "consEn": ["15m recent 30d window dipped (-7.0R, 28.2% WR) in whipsaw ranges", "Requires waiting for true 0.25 ATR break rather than wicks"], "consHi": ["15m के हालिया 30 दिन की रेंज में (-7.0R, 28.2% WR) स्लिप हुआ", "कैंडल क्लोज ब्रेकआउट का इंतजार जरूरी है"], "confluenceEn": "Pivot(8,3) Key Level Break (>0.25 ATR) + Retest + HTF Bias", "confluenceHi": "Pivot(8,3) की-लेवल ब्रेक (>0.25 ATR) + रीटेस्ट + HTF बायस", "bestUpgradeEn": "Trade Polarity Flips on 4h (1D bias) for 77.8% WR, +13.4R & 7.7 PF, or 1h (4H bias: 43.3% WR, +11.6R, 1.68 PF). Avoid 15m chops (-7.0R).", "bestUpgradeHi": "4h (1D बायस) पर पोलैरिटी फ्लिप ट्रेड करें — 77.8% WR, +13.4R और 7.7 PF मिलता है (या 1h पर +11.6R, 1.68 PF)।", "whatIsEn": "Waits for a major Pivot(8,3) resistance level to break decisively (>0.25 ATR) and retest as new support (or support turning into resistance) with confirmation candle close in the HTF EMA20/50 trend direction.", "whatIsHi": "जब कोई मजबूत Pivot(8,3) रेजिस्टेंस (>0.25 ATR से) टूटकर नया सपोर्ट बन जाए (या सपोर्ट टूटकर रेजिस्टेंस) और प्राइस HTF ट्रेंड की दिशा में रीटेस्ट क्लोज दे, तो एंट्री ली जाती है।"},
+      {"id": "ict-ob", "category": "ICT", "catLabel": "ICT", "name": "Order Block (Standalone OB)", "nameHi": "Order Block (अकेला OB कॉन्सेप्ट)", "defaultTier": "B", "worked": 126, "total": 437, "reactionRate": 70.5, "accuracy": 28.8, "freqPerMonth": 18.4, "freqLabel": "Medium (~4.3/wk)", "freqLabelHi": "मीडियम (~4.3/हफ्ता)", "rr": 2.5, "expectancy": 0.01, "profitFactor": 1.01, "trapRisk": 29.5, "bestTF": "15m (1H Bias)", "diagramType": "ob", "whyEn": "Ranked Tier B: across all 437 audited 15m setups (2yr BTCUSD) at 1:2.5 R:R, standalone Order Blocks barely broke even at +4.0R (+0.01R/trade, 1.01 PF, 28.8% WR) despite a 70.5% reaction rate.", "whyHi": "Tier B: 2 साल के सभी 437 15m सेटअप्स में 1:2.5 R:R पर अकेला OB सिर्फ ब्रेक-ईवन के पास (+4.0R, 1.01 PF, 28.8% WR) रहा, हालांकि 70.5% रिएक्शन मिला।", "prosEn": ["Highest reaction rate (70.5%) in the entire 14-concept study", "Strong recent 15m window (42.9% WR, +7.0R, 1.87 PF)", "1:2.5 R:R keeps expectancy non-negative even at 28.8% WR"], "prosHi": ["सभी 14 कॉन्सेप्ट्स में सबसे ज्यादा 70.5% रिएक्शन रेट", "हालिया 15m विंडो में 42.9% WR (+7.0R, 1.87 PF)", "1:2.5 R:R से 28.8% WR पर भी लॉस नहीं हुआ"], "consEn": ["Lowest full-sample win rate (28.8%) across 437 trades (+0.01R exp)", "5m (-3.0R) & 4h (0% WR, -5.0R) bleed without FVG/sweep confluence"], "consHi": ["437 ट्रेड्स में सबसे कम 28.8% विन रेट (+0.01R एक्सपेक्टेंसी)", "बिना FVG/स्वीप कन्फ्लुएंस के 5m (-3.0R) और 4h (-5.0R) पर फेल होता है"], "confluenceEn": "Last Opposite Candle Before >1.35 ATR Impulse + HTF Bias", "confluenceHi": ">1.35 ATR इम्पल्स से पहले आखिरी विपरीत कैंडल + HTF बायस", "bestUpgradeEn": "Filter Order Blocks to 15m (1H bias) for 42.9% WR, +7.0R and 1.87 PF (or 30m: 50.0% WR, +3.0R). Always require FVG departure.", "bestUpgradeHi": "OB को सिर्फ 15m (1H बायस) पर ट्रेड करें (42.9% WR, +7.0R, 1.87 PF) और साथ में FVG जरूर देखें।", "whatIsEn": "Marks the final opposite-colored candle immediately preceding a >1.35 ATR institutional breakout candle, entering on the first unmitigated retest aligned with HTF EMA20/50 bias.", "whatIsHi": ">1.35 ATR की तेज इंस्टीट्यूशनल कैंडल से ठीक पहले बनी आखिरी विपरीत रंग की कैंडल Order Block कहलाती है। प्राइस के पहली बार इस अनटेस्टेड ज़ोन में लौटने पर एंट्री ली जाती है।"},
+      {"id": "ind-ema", "category": "IND", "catLabel": "Fib & Indicators", "name": "EMA Pullback (20 / 50 EMA)", "nameHi": "EMA पुलबैक (20 / 50 EMA ट्रेंड)", "defaultTier": "B", "worked": 167, "total": 500, "reactionRate": 64.8, "accuracy": 33.4, "freqPerMonth": 48.0, "freqLabel": "Very High (~11.2/wk)", "freqLabelHi": "बहुत हाई (~11.2/हफ्ता)", "rr": 2.0, "expectancy": 0.0, "profitFactor": 1.0, "trapRisk": 35.2, "bestTF": "15m (1H Bias)", "diagramType": "ind_ema", "whyEn": "Ranked Tier B overall, Tier A in trending windows: across 500 15m setups (1:2.0 R:R), EMA Pullback sits at breakeven (+1.0R, 1.0 PF, 33.4% WR) due to 2025/26 range chop—but explodes in trending BTC regimes (15m: 52.1% WR, +27.0R, 2.17 PF!).", "whyHi": "ओवरऑल Tier B पर ट्रेंड में Tier A: 500 15m सेटअप्स में रेंजिंग चॉप की वजह से ब्रेक-ईवन (+1.0R, 1.0 PF, 33.4% WR) रहा, लेकिन ट्रेंडिंग मार्केट (15m: 52.1% WR, +27.0R, 2.17 PF) में नंबर #1 रिटर्न दिया।", "prosEn": ["Best 30d BTCUSD performer: 15m 52.1% WR, +27.0R, 2.17 PF", "Profitable on ALL 5 recent TF windows (5m +14R, 15m +27R, 30m +17R, 1h +11R, 4h +3R)", "100% mechanical, zero-subjectivity indicator rules"], "prosHi": ["हालिया BTCUSD में #1: 15m पर 52.1% WR, +27.0R, 2.17 PF", "सभी 5 टाइमफ्रेम (5m से 4h तक) में पॉजिटिव रिटर्न", "100% मैकेनिकल नियम, कोई कन्फ्यूजन नहीं"], "consEn": ["Long-horizon 500-trade 15m sample flattens to 1.0 PF (+1.0R) during sideways regimes", "Lagging moving averages get whipsawed in tight ranges"], "consHi": ["लंबे रेंजिंग मार्केट में 500 ट्रेड्स का औसत 1.0 PF (+1.0R) तक सिमट जाता है", "साइडवेज मार्केट में बार-बार SL कटता है"], "confluenceEn": "LTF + HTF EMA20 > EMA50 Alignment + Dynamic Zone Rejection", "confluenceHi": "LTF + HTF EMA20 > EMA50 ट्रेंड + 20/50 EMA पुलबैक क्लोज", "bestUpgradeEn": "Run 20/50 EMA pullbacks on 15m (1H bias) for 52.1% WR, +27.0R & 2.17 PF, or 30m (59.1% WR, +17.0R, 2.89 PF). Filter out flat/choppy EMA slopes.", "bestUpgradeHi": "15m (1H बायस) पर 20/50 EMA पुलबैक ट्रेड करें — 52.1% WR, +27.0R और 2.17 PF मिलता है (30m पर 59.1% WR, +17.0R)।", "whatIsEn": "Uses the 20 EMA and 50 EMA as dynamic trend support/resistance. When both HTF and execution-timeframe EMAs align, enters on the pullback tap into the 20–50 EMA zone with confirmation close.", "whatIsHi": "जब HTF और चार्ट दोनों पर 20 EMA और 50 EMA एक ही ट्रेंड दिखाएं, तो प्राइस के 20–50 EMA ज़ोन पर पुलबैक लेने और ट्रेंड की दिशा में क्लोज करने पर एंट्री ली जाती है।"},
+      {"id": "pa-pinbar", "category": "PA", "catLabel": "Price Action", "name": "Pin Bar / Rejection Wick", "nameHi": "पिन बार / रिजेक्शन विक कैंडल", "defaultTier": "C", "worked": 170, "total": 500, "reactionRate": 68.6, "accuracy": 34.0, "freqPerMonth": 94.2, "freqLabel": "Very High (~21.9/wk)", "freqLabelHi": "बहुत हाई (~21.9/हफ्ता)", "rr": 1.9, "expectancy": -0.01, "profitFactor": 0.98, "trapRisk": 31.4, "bestTF": "1h (4H Bias)", "diagramType": "pa_pinbar", "whyEn": "Ranked Tier C on 15m standalone (-7.0R, 0.98 PF, 34.0% WR across 500 setups; -81.6R over 2yr 15m), because noisy intraday wicks fail frequently—though shifting up to 1h (4H bias) flips it to Tier A (48.7% WR, +16.1R, 1.8 PF).", "whyHi": "15m पर Tier C (-7.0R, 0.98 PF, 34.0% WR; 2 साल में -81.6R) क्योंकि इंट्राडे विक्स बार-बार फेल होती हैं — पर 1h (4H बायस) पर शिफ्ट करते ही 48.7% WR (+16.1R, 1.8 PF) देता है।", "prosEn": ["Very high frequency (94.2/mo on 15m) & 68.6% initial reaction", "Strong 1h performance: 48.7% WR, +16.1R, 1.8 PF", "Easy to spot single-candle rejection trigger"], "prosHi": ["महीने में 94.2 बार मिलता है और 68.6% शुरुआती रिएक्शन", "1h पर 48.7% WR, +16.1R और 1.8 PF", "सिंगल कैंडल पैटर्न पहचानना आसान है"], "consEn": ["Negative expectancy on 500 15m setups (-7.0R, 0.98 PF) & 2yr 15m (-81.6R)", "Mid-range 5m/15m wicks trap traders without HTF S&R location"], "consHi": ["15m के 500 सेटअप्स में निगेटिव (-7.0R, 0.98 PF) और 2 साल में -81.6R", "बिना HTF S&R लेवल के छोटे टाइमफ्रेम की पिन बार ट्रैप बनती हैं"], "confluenceEn": "Wick >= 2x Body + Close in Top/Bottom 35% + HTF Bias", "confluenceHi": "विक >= 2x बॉडी + मजबूत क्लोज + HTF EMA बायस", "bestUpgradeEn": "Avoid 15m standalone Pin Bars (-81.6R 2yr) and trade them strictly on 1h (4H bias) where they reach 48.7% WR, +16.1R and 1.8 PF.", "bestUpgradeHi": "15m को छोड़कर सिर्फ 1h (4H बायस) पर पिन बार ट्रेड करें — वहां 48.7% WR, +16.1R और 1.8 PF मिलता है।", "whatIsEn": "A single-candle rejection pattern with a rejection wick at least 2x the candle body and a strong close in the opposing 35% of bar range, filtered by HTF EMA20/50 trend bias.", "whatIsHi": "एक ऐसी सिंगल कैंडल जिसकी विक (पूंछ) बॉडी से कम से कम दोगुनी हो और क्लोज रेंज के टॉप/बॉटम 35% में हो — HTF ट्रेंड की दिशा में रिवर्सल सिग्नल के रूप में ट्रेड की जाती है।"},
+      {"id": "sr-trendline", "category": "SR", "catLabel": "Support & Resistance", "name": "Dynamic Trendline (3rd Touch)", "nameHi": "डायनामिक ट्रेंडलाइन (तीसरा टच बाउंस)", "defaultTier": "C", "worked": 180, "total": 500, "reactionRate": 66.6, "accuracy": 36.0, "freqPerMonth": 95.2, "freqLabel": "Very High (~22.1/wk)", "freqLabelHi": "बहुत हाई (~22.1/हफ्ता)", "rr": 1.7, "expectancy": -0.03, "profitFactor": 0.96, "trapRisk": 33.4, "bestTF": "1h (4H Bias)", "diagramType": "sr_trendline", "whyEn": "Ranked Tier C: across 500 15m setups (1:1.7 R:R), Dynamic Trendline lost -14.0R (-0.03R/trade, 0.96 PF, 36.0% WR; -67.9R over 2yr 15m). Crowded 3rd-touch stops get hunted on intraday charts.", "whyHi": "Tier C: 500 15m सेटअप्स में 1:1.7 R:R पर -14.0R (-0.03R/ट्रेड, 0.96 PF, 36.0% WR) का लॉस रहा। छोटे टाइमफ्रेम पर 3rd टच स्टॉप-हंट का शिकार होता है।", "prosEn": ["Visualizes diagonal momentum slope clearly", "Slightly positive on 1h (39.6% WR, +3.3R, 1.11 PF) & 1h 2yr (+50.8R)"], "prosHi": ["ट्रेंड की ढलान समझने में मददगार", "1h (39.6% WR, +3.3R, 1.11 PF) और 1h पर बेहतर चलता है"], "consEn": ["Negative on 500 15m setups (-14.0R, 0.96 PF)", "5m (-16.1R), 30m (-2.8R), and 4h (-9.9R, 16.7% WR) all bleed heavily"], "consHi": ["500 15m सेटअप्स में निगेटिव (-14.0R, 0.96 PF)", "5m (-16.1R), 30m (-2.8R) और 4h (-9.9R, 16.7% WR) में भारी लॉस"], "confluenceEn": "2 Confirmed Pivot Anchors + Projected 3rd Touch Rejection Close", "confluenceHi": "2 कन्फर्म पिवट पॉइंट्स + 3rd टच पर रिजेक्शन क्लोज", "bestUpgradeEn": "Skip 5m (-16.1R) & 4h (-9.9R) trendline bounces; only use 1h (4H bias) (39.6% WR, +3.3R, 1.11 PF) or wait for 3rd-touch sweep reversals.", "bestUpgradeHi": "5m (-16.1R) व 4h (-9.9R) से बचें; सिर्फ 1h (4H बायस) (39.6% WR, +3.3R) या 3rd टच स्वीप के बाद ट्रेड करें।", "whatIsEn": "Connects two confirmed diagonal pivot lows (or highs) and enters on the 3rd touch bounce at 1:1.7 R:R. Because diagonal trendlines form obvious retail stop pools, lower timeframes frequently sweep the 3rd touch.", "whatIsHi": "दो कन्फर्म स्विंग हाई या लो को जोड़कर तिरछी ट्रेंडलाइन बनाई जाती है और तीसरे टच बाउंस पर 1:1.7 R:R से ट्रेड लिया जाता है। लेकिन 3rd टच पर सबके SL होने से अक्सर स्वीप हो जाता है।"},
+      {"id": "sd-flip", "category": "SR", "catLabel": "Support & Resistance", "name": "Supply-Turned-Demand Flip Zone", "nameHi": "S&D फ्लिप ज़ोन (टूटा हुआ ज़ोन)", "defaultTier": "C", "worked": 159, "total": 500, "reactionRate": 66.0, "accuracy": 31.8, "freqPerMonth": 140.2, "freqLabel": "Very High (~32.6/wk)", "freqLabelHi": "बहुत हाई (~32.6/हफ्ता)", "rr": 2.0, "expectancy": -0.05, "profitFactor": 0.93, "trapRisk": 34.0, "bestTF": "1h (4H Bias)", "diagramType": "sd_flip", "whyEn": "Ranked Tier C: across 500 15m setups (1:2.0 R:R), unfiltered Flip Zones bled -23.0R (-0.05R/trade, 0.93 PF, 31.8% WR; -66.0R over 2yr 15m) due to overtrading minor broken levels (140.2/mo).", "whyHi": "Tier C: बिना HTF फिल्टर के 500 15m सेटअप्स में -23.0R (0.93 PF, 31.8% WR) का लॉस रहा, क्योंकि महीने में 140.2 छोटे टूटे लेवल्स पर ओवरट्रेडिंग होती है।", "prosEn": ["High setup frequency for active filtering", "Positive on 1h (43.8% WR, +20.0R, 1.56 PF) & 4h (47.6% WR, +9.0R, 1.82 PF)"], "prosHi": ["अधिक कन्फ्लुएंस फिल्टर के लिए पर्याप्त मौके", "1h (+20.0R, 1.56 PF) और 4h (+9.0R, 1.82 PF) पर पॉजिटिव रहता है"], "consEn": ["Negative on 500 15m setups (-23.0R, 0.93 PF) & 30m (-7.0R)", "Minor broken zones absorb orders and fail on retest"], "consHi": ["500 15m सेटअप्स में निगेटिव (-23.0R, 0.93 PF) और 30m में -7.0R", "छोटे टूटे ज़ोन रीटेस्ट पर बार-बार फेल होते हैं"], "confluenceEn": "Wait for HTF Bias + FVG Inside Flip (Standalone Bleeds)", "confluenceHi": "HTF बायस + FVG जरूरी (अकेला फ्लिप लॉस देता है)", "bestUpgradeEn": "Filter Flip Zones to 1h (4H bias) (43.8% WR, +20.0R, 1.56 PF) or 1h (43.8% WR, +20.0R, 1.56 PF) instead of noisy 15m/30m flips.", "bestUpgradeHi": "15m/30m की भीड़ छोड़कर 1h (4H बायस) (43.8% WR, +20.0R) या 1h (+20.0R, 1.56 PF) पर ही फ्लिप ट्रेड करें।", "whatIsEn": "Flips a broken minor Pivot(5,2) resistance/supply level into demand/support without higher-timeframe filtering. Because opposing orders were already absorbed breaking the level, high-frequency standalone flips bleed over time.", "whatIsHi": "जब कोई छोटा Pivot(5,2) सप्लाई/रेजिस्टेंस टूटता है तो बिना HTF फिल्टर के उसे नया डिमांड ज़ोन मानकर रीटेस्ट पर ट्रेड किया जाता है — पर ऑर्डर्स पहले ही खर्च होने से अकेला फ्लिप लॉस देता है।"},
+      {"id": "ind-rsi", "category": "IND", "catLabel": "Fib & Indicators", "name": "RSI Divergence & Extreme (14 RSI)", "nameHi": "RSI डाइवर्जेंस और ओवरबॉट/ओवरसोल्ड", "defaultTier": "C", "worked": 164, "total": 500, "reactionRate": 63.4, "accuracy": 32.8, "freqPerMonth": 55.5, "freqLabel": "Very High (~12.9/wk)", "freqLabelHi": "बहुत हाई (~12.9/हफ्ता)", "rr": 1.8, "expectancy": -0.08, "profitFactor": 0.88, "trapRisk": 36.6, "bestTF": "30m (4H Bias)", "diagramType": "ind_rsi", "whyEn": "Ranked Tier C: across 500 15m setups (1:1.8 R:R), standalone RSI reversals lost -40.8R (-0.08R/trade, 0.88 PF, 32.8% WR) with the highest trap rate (36.6%) in the study.", "whyHi": "Tier C: 500 15m सेटअप्स में 1:1.8 R:R पर अकेला RSI -40.8R (0.88 PF, 32.8% WR) का लॉस देता है और पूरे स्टडी में सबसे ज्यादा 36.6% ट्रैप रेट दिखाता है।", "prosEn": ["63.4% initial bounce reaction at stretched extremes", "Modest edge on 30m (41.2% WR, +5.2R, 1.26 PF)"], "prosHi": ["एक्सट्रीम लेवल पर 63.4% शुरुआती बाउंस", "30m पर हल्का एज (41.2% WR, +5.2R, 1.26 PF)"], "consEn": ["Highest trap risk (36.6%) & negative -40.8R across 500 setups (0.88 PF)", "Loses heavily on 5m (-26.8R), 15m (-15.0R), 1h (-4.0R) & 4h (-2.6R)"], "consHi": ["सबसे ज्यादा 36.6% ट्रैप रिस्क और 500 ट्रेड्स में -40.8R लॉस (0.88 PF)", "5m (-26.8R), 15m (-15.0R), 1h (-4.0R) और 4h (-2.6R) सभी में नुकसान"], "confluenceEn": "Never Trade RSI Alone — Pair With HTF S&R Sweep + MSS", "confluenceHi": "RSI को कभी अकेले ट्रेड न करें — HTF S&R स्वीप + MSS के साथ उपयोग करें", "bestUpgradeEn": "Standalone RSI bleeds on 5m (-26.8R), 15m (-15.0R), 1h (-4.0R) & 4h (-2.6R), turning mildly positive only on 30m (41.2% WR, +5.2R). Use strictly as a secondary filter.", "bestUpgradeHi": "अकेला RSI 5m (-26.8R) और 15m (-15.0R) में लॉस देता है — सिर्फ 30m (41.2% WR, +5.2R) पर थोड़ा चलता है। इसे सिर्फ कन्फर्मेशन फिल्टर मानें।", "whatIsEn": "Enters counter-trend reversals when 14-period Wilder RSI crosses back from overbought (>=70) or oversold (<=30) extremes at 1:1.8 R:R. Strong crypto trends stay overbought/oversold and repeatedly stop out early counter-trend entries.", "whatIsHi": "जब 14-पीरियड RSI ओवरबॉट (>=70) से नीचे या ओवरसोल्ड (<=30) से ऊपर क्रॉस करता है तो रिवर्सल ट्रेड लिया जाता है। लेकिन तेज ट्रेंड में RSI लंबे समय तक एक्सट्रीम पर रहकर SL काटता रहता है।"},
+      {"id": "sr-round", "category": "SR", "catLabel": "Support & Resistance", "name": "Psychological Round Numbers (00/50)", "nameHi": "राउंड नंबर लेवल्स (00 / 50 साइकोलॉजिकल)", "defaultTier": "C", "worked": 183, "total": 500, "reactionRate": 64.2, "accuracy": 36.6, "freqPerMonth": 238.5, "freqLabel": "Very High (~55.5/wk)", "freqLabelHi": "बहुत हाई (~55.5/हफ्ता)", "rr": 1.5, "expectancy": -0.08, "profitFactor": 0.87, "trapRisk": 35.8, "bestTF": "1h (4H Bias)", "diagramType": "sr_round", "whyEn": "Ranked Tier C (#14 Worst Overall): across 500 15m setups (1:1.5 R:R), Round Numbers lost -42.5R (-0.08R/trade, 0.87 PF, 36.6% WR) and bled -319.0R across all 5,759 15m 2yr setups!", "whyHi": "Tier C (#14 सबसे कमजोर): 500 15m सेटअप्स में -42.5R (0.87 PF, 36.6% WR) और 2 साल के 5,759 15m ट्रेड्स में -319.0R का भारी नुकसान हुआ!", "prosEn": ["Highest frequency (238.5/mo) for liquidity targets", "Turns slightly positive on 1h (43.3% WR, +11.0R, 1.14 PF)"], "prosHi": ["सबसे ज्यादा बार (238.5/महीना) दिखने वाले लेवल्स", "1h पर हल्का पॉजिटिव (43.3% WR, +11.0R, 1.14 PF)"], "consEn": ["Worst 500-setup expectancy (-42.5R, 0.87 PF) & -319.0R over 2yr 15m", "Low 1:1.5 R:R cannot offset 5m stop-hunt sweeps (-20.5R)"], "consHi": ["पूरे स्टडी में सबसे खराब -42.5R (0.87 PF) और 2 साल में -319.0R", "कम 1:1.5 R:R से 5m के स्टॉप-हंट (-20.5R) रिकवर नहीं होते"], "confluenceEn": "Wait for Round-Number Sweep & Reclaim (Never Blind Limit)", "confluenceHi": "राउंड नंबर के पार स्वीप होकर वापस लौटने पर ट्रेड करें", "bestUpgradeEn": "Never scalp 5m Round Numbers (-20.5R); even on 1h (43.3% WR, +11.0R, 1.14 PF) the edge is thin. Use round numbers as sweep/TP targets, not blind entries.", "bestUpgradeHi": "5m पर राउंड नंबर (-20.5R) कभी ट्रेड न करें; 1h पर भी एज बहुत कम (1.14 PF) है। इन्हें सिर्फ टारगेट या स्वीप लेवल मानें।", "whatIsEn": "Tests bouncing off major $500 psychological round figures (e.g., 60,000 / 60,500) at 1:1.5 R:R. Because retail limit orders and stops cluster visibly at round numbers, algorithms spike through them before reversing.", "whatIsHi": "बड़े $500 राउंड नंबर्स (जैसे 60,000 या 60,500) के टच बाउंस पर 1:1.5 R:R का ट्रेड। चूंकि हर कोई इन्हीं नंबर्स पर ऑर्डर्स लगाता है, मार्केट अक्सर स्पाइक मारकर स्टॉप-हंट करता है।"}
     ];
 
-    // Real Delta Exchange BTCUSD 5-Timeframe Benchmark Data (5m:14d, 15m/30m:30d, 1h:60d, 4h:90d)
+    // Real Delta Exchange BTCUSD 5-Timeframe Benchmark Data (ending 2026-12-18)
     const REAL_TF_DATA = {
-      "ict-sweep-mss": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 48.3, netR: 20, pf: 2.33, tr: 29 }, "15m": { wr: 30.4, netR: 1.5, pf: 1.09, tr: 23 }, "30m": { wr: 27.3, netR: -0.5, pf: 0.94, tr: 11 }, "1h": { wr: 33.3, netR: 1.5, pf: 1.25, tr: 9 }, "4h": { wr: 0, netR: -3, pf: 0, tr: 3 } } },
-      "ict-fvg": { bestExec: "15m", bias: "1H", tf: { "5m": { wr: 40.9, netR: 40.8, pf: 1.52, tr: 132 }, "15m": { wr: 46.9, netR: 48, pf: 1.94, tr: 96 }, "30m": { wr: 36.8, netR: 10.2, pf: 1.28, tr: 57 }, "1h": { wr: 41.2, netR: 16.2, pf: 1.54, tr: 51 }, "4h": { wr: 33.3, netR: 1.4, pf: 1.1, tr: 21 } } },
-      "ict-ob": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 33.3, netR: 17, pf: 1.25, tr: 102 }, "15m": { wr: 30.3, netR: 4.5, pf: 1.08, tr: 76 }, "30m": { wr: 36.5, netR: 14.5, pf: 1.44, tr: 52 }, "1h": { wr: 36.8, netR: 11, pf: 1.46, tr: 38 }, "4h": { wr: 28.6, netR: 0, pf: 1, tr: 21 } } },
-      "ict-judas-swing": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 15.8, netR: -8.5, pf: 0.47, tr: 19 }, "15m": { wr: 36.4, netR: 3.0, pf: 1.43, tr: 11 }, "30m": { wr: 66.7, netR: 4.0, pf: 5.00, tr: 3 }, "1h": { wr: 57.1, netR: 7.0, pf: 3.33, tr: 7 }, "4h": { wr: 0, netR: -3.0, pf: 0, tr: 3 } } },
-      "ind-fib-gp": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 33.3, netR: 6.8, pf: 1.20, tr: 51 }, "15m": { wr: 34.8, netR: 8.4, pf: 1.28, tr: 46 }, "30m": { wr: 31.6, netR: 1.4, pf: 1.11, tr: 19 }, "1h": { wr: 48.0, netR: 15.8, pf: 2.22, tr: 25 }, "4h": { wr: 25.0, netR: -0.6, pf: 0.80, tr: 4 } } },
-      "ind-ema": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 33.3, netR: 0.0, pf: 1.00, tr: 102 }, "15m": { wr: 41.5, netR: 29.0, pf: 1.42, tr: 118 }, "30m": { wr: 48.1, netR: 24.0, pf: 1.86, tr: 54 }, "1h": { wr: 50.0, netR: 26.0, pf: 2.00, tr: 52 }, "4h": { wr: 40.0, netR: 2.0, pf: 1.33, tr: 10 } } },
-      "ind-rsi": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 26.1, netR: -12.4, pf: 0.64, tr: 46 }, "15m": { wr: 28.0, netR: -5.4, pf: 0.70, tr: 25 }, "30m": { wr: 11.8, netR: -11.4, pf: 0.24, tr: 17 }, "1h": { wr: 23.1, netR: -4.6, pf: 0.54, tr: 13 }, "4h": { wr: 0, netR: -5.0, pf: 0, tr: 5 } } },
-      "sd-flip": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 34.5, netR: 10, pf: 1.05, tr: 287 }, "15m": { wr: 29.9, netR: -20, pf: 0.86, tr: 197 }, "30m": { wr: 32.5, netR: -3, pf: 0.96, tr: 117 }, "1h": { wr: 40, netR: 21, pf: 1.33, tr: 105 }, "4h": { wr: 43.2, netR: 11, pf: 1.52, tr: 37 } } },
-      "sr-polarity": { bestExec: "30m", bias: "4H", tf: { "5m": { wr: 32, netR: 2.4, pf: 1.04, tr: 100 }, "15m": { wr: 29.8, netR: -4, pf: 0.93, tr: 84 }, "30m": { wr: 45.9, netR: 17.4, pf: 1.87, tr: 37 }, "1h": { wr: 26.2, netR: -6.8, pf: 0.78, tr: 42 }, "4h": { wr: 54.5, netR: 8.2, pf: 2.64, tr: 11 } } },
-      "sr-round": { bestExec: "5m", bias: "1H", tf: { "5m": { wr: 40, netR: 0, pf: 1, tr: 255 }, "15m": { wr: 38.8, netR: -7, pf: 0.95, tr: 242 }, "30m": { wr: 35.9, netR: -16, pf: 0.84, tr: 156 }, "1h": { wr: 37.6, netR: -10.5, pf: 0.9, tr: 173 }, "4h": { wr: 26, netR: -27, pf: 0.53, tr: 77 } } },
-      "sr-trendline": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 34, netR: -15.2, pf: 0.88, tr: 188 }, "15m": { wr: 35, netR: -8, pf: 0.91, tr: 143 }, "30m": { wr: 29, netR: -15, pf: 0.69, tr: 69 }, "1h": { wr: 36.7, netR: -0.7, pf: 0.99, tr: 79 }, "4h": { wr: 33.3, netR: -2.7, pf: 0.85, tr: 27 } } },
-      "pa-break-retest": { bestExec: "30m", bias: "4H", tf: { "5m": { wr: 34.6, netR: 4, pf: 1.06, tr: 107 }, "15m": { wr: 31.1, netR: -4, pf: 0.9, tr: 61 }, "30m": { wr: 47.8, netR: 10, pf: 1.83, tr: 23 }, "1h": { wr: 31.4, netR: -2, pf: 0.92, tr: 35 }, "4h": { wr: 45.5, netR: 4, pf: 1.67, tr: 11 } } },
-      "pa-pinbar": { bestExec: "30m", bias: "4H", tf: { "5m": { wr: 31.8, netR: -17, pf: 0.89, tr: 220 }, "15m": { wr: 32, netR: -12.5, pf: 0.89, tr: 172 }, "30m": { wr: 36.8, netR: 6.5, pf: 1.11, tr: 95 }, "1h": { wr: 27.2, netR: -17.2, pf: 0.71, tr: 81 }, "4h": { wr: 29.4, netR: -5, pf: 0.79, tr: 34 } } },
-      "pa-double": { bestExec: "1h", bias: "4H", tf: { "5m": { wr: 37.5, netR: 2, pf: 1.08, tr: 40 }, "15m": { wr: 25, netR: -6, pf: 0.6, tr: 20 }, "30m": { wr: 25, netR: -2.4, pf: 0.6, tr: 8 }, "1h": { wr: 50, netR: 3.2, pf: 1.8, tr: 8 }, "4h": { wr: 33.3, netR: -0.2, pf: 0.9, tr: 3 } } }
+      "ict-fvg": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 38.7, "netR": 14.8, "pf": 1.39, "tr": 62}, "15m": {"wr": 26.4, "netR": -11.2, "pf": 0.79, "tr": 72}, "30m": {"wr": 50.0, "netR": 15.6, "pf": 2.2, "tr": 26}, "1h": {"wr": 48.4, "netR": 17.0, "pf": 2.06, "tr": 31}, "4h": {"wr": 50.0, "netR": 6.0, "pf": 2.2, "tr": 10}}},
+      "ict-sweep-mss": {"bestExec": "5m", "bias": "1H", "tf": {"5m": {"wr": 55.6, "netR": 8.5, "pf": 3.12, "tr": 9}, "15m": {"wr": 25.0, "netR": -1.5, "pf": 0.83, "tr": 12}, "30m": {"wr": 66.7, "netR": 4.0, "pf": 5.0, "tr": 3}, "1h": {"wr": 100.0, "netR": 2.5, "pf": 2.5, "tr": 1}, "4h": {"wr": 50.0, "netR": 1.5, "pf": 2.5, "tr": 2}}},
+      "ict-judas-swing": {"bestExec": "15m", "bias": "1H", "tf": {"5m": {"wr": 9.1, "netR": -7.5, "pf": 0.25, "tr": 11}, "15m": {"wr": 50.0, "netR": 7.5, "pf": 2.5, "tr": 10}, "30m": {"wr": 60.0, "netR": 5.5, "pf": 3.75, "tr": 5}, "1h": {"wr": 42.9, "netR": 3.5, "pf": 1.88, "tr": 7}, "4h": {"wr": 0.0, "netR": -1.0, "pf": 0.0, "tr": 1}}},
+      "ind-fib-gp": {"bestExec": "15m", "bias": "1H", "tf": {"5m": {"wr": 26.3, "netR": -4.0, "pf": 0.86, "tr": 38}, "15m": {"wr": 46.2, "netR": 22.2, "pf": 2.06, "tr": 39}, "30m": {"wr": 21.4, "netR": -3.8, "pf": 0.65, "tr": 14}, "1h": {"wr": 50.0, "netR": 9.8, "pf": 2.4, "tr": 14}, "4h": {"wr": 50.0, "netR": 4.2, "pf": 2.4, "tr": 6}}},
+      "pa-break-retest": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 27.5, "netR": -9.0, "pf": 0.76, "tr": 51}, "15m": {"wr": 30.0, "netR": -4.0, "pf": 0.86, "tr": 40}, "30m": {"wr": 37.5, "netR": 3.0, "pf": 1.2, "tr": 24}, "1h": {"wr": 38.5, "netR": 4.0, "pf": 1.25, "tr": 26}, "4h": {"wr": 50.0, "netR": 3.0, "pf": 2.0, "tr": 6}}},
+      "pa-double": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 44.1, "netR": 8.0, "pf": 1.42, "tr": 34}, "15m": {"wr": 39.3, "netR": 2.8, "pf": 1.16, "tr": 28}, "30m": {"wr": 11.1, "netR": -6.2, "pf": 0.22, "tr": 9}, "1h": {"wr": 88.9, "netR": 13.4, "pf": 14.4, "tr": 9}, "4h": {"wr": 50.0, "netR": 2.4, "pf": 1.8, "tr": 6}}},
+      "sr-polarity": {"bestExec": "4h", "bias": "1D", "tf": {"5m": {"wr": 36.2, "netR": 14.8, "pf": 1.25, "tr": 94}, "15m": {"wr": 28.2, "netR": -7.0, "pf": 0.86, "tr": 71}, "30m": {"wr": 33.3, "netR": 2.0, "pf": 1.1, "tr": 30}, "1h": {"wr": 43.3, "netR": 11.6, "pf": 1.68, "tr": 30}, "4h": {"wr": 77.8, "netR": 13.4, "pf": 7.7, "tr": 9}}},
+      "ict-ob": {"bestExec": "15m", "bias": "1H", "tf": {"5m": {"wr": 20.0, "netR": -3.0, "pf": 0.62, "tr": 10}, "15m": {"wr": 42.9, "netR": 7.0, "pf": 1.87, "tr": 14}, "30m": {"wr": 50.0, "netR": 3.0, "pf": 2.5, "tr": 4}, "1h": {"wr": 25.0, "netR": -0.5, "pf": 0.83, "tr": 4}, "4h": {"wr": 0.0, "netR": -5.0, "pf": 0.0, "tr": 5}}},
+      "ind-ema": {"bestExec": "15m", "bias": "1H", "tf": {"5m": {"wr": 40.6, "netR": 14.0, "pf": 1.37, "tr": 64}, "15m": {"wr": 52.1, "netR": 27.0, "pf": 2.17, "tr": 48}, "30m": {"wr": 59.1, "netR": 17.0, "pf": 2.89, "tr": 22}, "1h": {"wr": 50.0, "netR": 11.0, "pf": 2.0, "tr": 22}, "4h": {"wr": 50.0, "netR": 3.0, "pf": 2.0, "tr": 6}}},
+      "pa-pinbar": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 35.8, "netR": 6.3, "pf": 1.06, "tr": 159}, "15m": {"wr": 36.4, "netR": 6.1, "pf": 1.09, "tr": 107}, "30m": {"wr": 40.7, "netR": 9.8, "pf": 1.31, "tr": 54}, "1h": {"wr": 48.7, "netR": 16.1, "pf": 1.8, "tr": 39}, "4h": {"wr": 33.3, "netR": -0.5, "pf": 0.95, "tr": 15}}},
+      "sr-trendline": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 32.9, "netR": -16.1, "pf": 0.83, "tr": 143}, "15m": {"wr": 38.2, "netR": 3.3, "pf": 1.05, "tr": 102}, "30m": {"wr": 34.8, "netR": -2.8, "pf": 0.91, "tr": 46}, "1h": {"wr": 39.6, "netR": 3.3, "pf": 1.11, "tr": 48}, "4h": {"wr": 16.7, "netR": -9.9, "pf": 0.34, "tr": 18}}},
+      "sd-flip": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 37.2, "netR": 25.0, "pf": 1.18, "tr": 218}, "15m": {"wr": 35.3, "netR": 9.0, "pf": 1.09, "tr": 150}, "30m": {"wr": 30.0, "netR": -7.0, "pf": 0.86, "tr": 70}, "1h": {"wr": 43.8, "netR": 20.0, "pf": 1.56, "tr": 64}, "4h": {"wr": 47.6, "netR": 9.0, "pf": 1.82, "tr": 21}}},
+      "ind-rsi": {"bestExec": "30m", "bias": "4H", "tf": {"5m": {"wr": 25.5, "netR": -26.8, "pf": 0.62, "tr": 94}, "15m": {"wr": 28.2, "netR": -15.0, "pf": 0.71, "tr": 71}, "30m": {"wr": 41.2, "netR": 5.2, "pf": 1.26, "tr": 34}, "1h": {"wr": 31.2, "netR": -4.0, "pf": 0.82, "tr": 32}, "4h": {"wr": 27.3, "netR": -2.6, "pf": 0.67, "tr": 11}}},
+      "sr-round": {"bestExec": "1h", "bias": "4H", "tf": {"5m": {"wr": 37.2, "netR": -20.5, "pf": 0.89, "tr": 288}, "15m": {"wr": 41.6, "netR": 9.5, "pf": 1.07, "tr": 238}, "30m": {"wr": 39.7, "netR": -1.0, "pf": 0.99, "tr": 131}, "1h": {"wr": 43.3, "netR": 11.0, "pf": 1.14, "tr": 134}, "4h": {"wr": 45.9, "netR": 5.5, "pf": 1.27, "tr": 37}}}
     };
 
     const TF_WINDOW_DAYS = { "5m": 14, "15m": 30, "30m": 30, "1h": 60, "4h": 90 };
@@ -2376,7 +1919,7 @@
       activeTab: "tier", // "tier" | "tiermaker" | "table" | "charts"
       categoryFilter: "ALL",
       timeframeFilter: "ALL", // "ALL" | "BEST" | "5m" | "15m" | "30m" | "1h" | "4h"
-      selectedId: "ict-sweep-mss",
+      selectedId: "ict-fvg",
       revealMode: false,
       revealedIds: new Set(CONCEPTS.map(c => c.id)),
       customTiers: {}, // id -> "A" | "B" | "C"
@@ -2392,24 +1935,13 @@
       }
     };
 
-    // Compute composite Reliability Score (0 - 100) dynamically from weights
+    // Compute composite Reliability Score (0 - 100) rewarding PF, Expectancy, Reaction & Trap Safety
     function computeScore(c) {
-      const w = state.weights;
-      const totalW = w.accuracy + w.reaction + w.frequency + w.safety || 1;
-      // Normalize metrics to 0-100 scale (60% max benchmark ceiling so 58% scales cleanly)
-      const accNorm = Math.min(100, Math.max(0, (c.accuracy / 60) * 100));
+      const pfNorm = Math.min(100, Math.max(0, ((c.profitFactor - 0.75) / 0.50) * 100));
+      const expNorm = Math.min(100, Math.max(0, ((c.expectancy + 0.12) / 0.28) * 100));
       const reactNorm = Math.min(100, Math.max(0, c.reactionRate));
-      const freqNorm = Math.min(100, Math.max(0, (c.freqPerMonth / 35) * 100));
       const safetyNorm = Math.min(100, Math.max(0, 100 - c.trapRisk));
-
-      const raw = (
-        accNorm * w.accuracy +
-        reactNorm * w.reaction +
-        freqNorm * w.frequency +
-        safetyNorm * w.safety
-      ) / totalW;
-
-      return Math.round(raw);
+      return Math.round((pfNorm * 35 + expNorm * 30 + reactNorm * 20 + safetyNorm * 15) / 100);
     }
 
     function computeTFScore(wr, pf, netR, per30d) {
@@ -2514,8 +2046,8 @@
 
     function getRiskBadge(trapRisk) {
       const hi = state.lang === "hi";
-      if (trapRisk <= 24) return { cls: "risk-low", text: hi ? `लो रिस्क (${trapRisk}%)` : `Low Risk (${trapRisk}%)` };
-      if (trapRisk <= 38) return { cls: "risk-med", text: hi ? `मीडियम रिस्क (${trapRisk}%)` : `Med Risk (${trapRisk}%)` };
+      if (trapRisk <= 31.8) return { cls: "risk-low", text: hi ? `लो रिस्क (${trapRisk}%)` : `Low Risk (${trapRisk}%)` };
+      if (trapRisk <= 33.8) return { cls: "risk-med", text: hi ? `मीडियम रिस्क (${trapRisk}%)` : `Med Risk (${trapRisk}%)` };
       return { cls: "risk-high", text: hi ? `हाई रिस्क (${trapRisk}%)` : `High Risk (${trapRisk}%)` };
     }
 
@@ -2560,7 +2092,7 @@
       const tierA = enriched.filter(c => c.tier === "A");
       const avgAccA = tierA.length ? (tierA.reduce((s, c) => s + c.accuracy, 0) / tierA.length).toFixed(1) : "0.0";
       const totalNetR = isTFMode ? enriched.reduce((s, c) => s + (c.netR || 0), 0).toFixed(1) : null;
-      const totalTrades = isTFMode ? enriched.reduce((s, c) => s + c.total, 0) : CONCEPTS.length * 500;
+      const totalTrades = enriched.reduce((s, c) => s + c.total, 0);
       const avgWorkA = tierA.length ? (tierA.reduce((s, c) => s + c.reactionRate, 0) / tierA.length).toFixed(1) : "0.0";
       const top = [...enriched].sort((a, b) => (isTFMode ? (b.netR - a.netR) || (b.score - a.score) : b.score - a.score))[0];
       const tfTag = state.timeframeFilter === "BEST"
@@ -2576,7 +2108,7 @@
         <div class="kpi-card">
           <div class="kpi-label"><span>${isTFMode ? t("Real BTCUSD Sample", "रियल BTCUSD ट्रेड्स") : t("Total Sample Tested", "कुल बैकटेस्ट सैंपल")}</span><span>🧪</span></div>
           <div class="kpi-value tabular">${totalTrades.toLocaleString()} ${isTFMode ? t("Trades", "ट्रेड्स") : t("Setups", "सेटअप्स")}</div>
-          <div class="kpi-sub">${isTFMode ? `${t("Combined Net Return:", "कुल नेट रिटर्न:")} <strong style="color:${Number(totalNetR) >= 0 ? "var(--tier-a)" : "var(--tier-c)"}">${Number(totalNetR) >= 0 ? "+" : ""}${totalNetR}R</strong>` : t("500 setups audited per concept", "हर कॉन्सेप्ट पर 500 सेटअप टेस्ट")}</div>
+          <div class="kpi-sub">${isTFMode ? `${t("Combined Net Return:", "कुल नेट रिटर्न:")} <strong style="color:${Number(totalNetR) >= 0 ? "var(--tier-a)" : "var(--tier-c)"}">${Number(totalNetR) >= 0 ? "+" : ""}${totalNetR}R</strong>` : t("Pine-verified BTCUSD setups (2025–2026)", "TradingView-वेरिफाइड BTCUSD सेटअप्स (2025–2026)")}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label"><span>${t("Tier A Avg Accuracy", "Tier A औसत एक्यूरेसी")}</span><span style="color:var(--tier-a)">★</span></div>
@@ -2590,7 +2122,7 @@
           <div class="kpi-value" style="font-size:19px;">${top.name}</div>
           <div class="kpi-sub tabular">${isTFMode
           ? `${top.activeTF} (${top.biasTF}) • ${top.accuracy}% WR • <strong style="color:${top.netR >= 0 ? "var(--tier-a)" : "var(--tier-c)"}">${top.netR >= 0 ? "+" : ""}${top.netR}R</strong> (${top.profitFactor} PF)`
-          : t(`Score ${top.score}/100 • ${top.worked}/500 Worked`, `स्कोर ${top.score}/100 • ${top.worked}/500 सफल`)}</div>
+          : t(`Score ${top.score}/100 • ${top.worked}/${top.total} Worked`, `स्कोर ${top.score}/100 • ${top.worked}/${top.total} सफल`)}</div>
         </div>
       `;
     }
@@ -2636,7 +2168,7 @@
             const secondLbl = c.isTFMode ? t("Net Return", "नेट रिटर्न") : t("Worked", "कितनी बार चला");
             const secondVal = c.isTFMode
               ? `<span style="color:${c.netR > 0 ? "var(--tier-a)" : c.netR < 0 ? "var(--tier-c)" : "var(--text-muted)"}">${c.netR > 0 ? "+" : ""}${c.netR}R</span>`
-              : `${c.worked}/500`;
+              : `${c.worked}/${c.total}`;
             const thirdLbl = c.isTFMode ? t("Trades/30d", "ट्रेड्स/30d") : t("Repeat/Mo", "रिपीट/महीना");
             const thirdVal = c.isTFMode ? `${c.per30d}x` : `${c.freqPerMonth}x`;
             return `
@@ -2862,7 +2394,7 @@
           <th data-sort="name">Concept &amp; Category ↕</th>
           <th data-sort="${isTFMode ? "activeTF" : "bestExecTF"}">${isTFMode ? (state.timeframeFilter === "BEST" ? "Best Exec TF ↕" : "Selected TF ↕") : "Best TF (BTCUSD) ↕"}</th>
           <th data-sort="freqPerMonth">${isTFMode ? "Trades / 30d ↕" : "Repeat Freq ↕"}</th>
-          <th data-sort="worked">${isTFMode ? "Wins / Trades ↕" : "Worked / 500 ↕"}</th>
+          <th data-sort="worked">${isTFMode ? "Wins / Trades ↕" : "Worked / Total ↕"}</th>
           <th data-sort="${isTFMode ? "netR" : "reactionRate"}">${isTFMode ? "Net Return (R) ↕" : "Reaction Rate ↕"}</th>
           <th data-sort="accuracy">${isTFMode ? "Win Rate (%) ↕" : "Accuracy (Win%) ↕"}</th>
           <th data-sort="trapRisk">${isTFMode ? "Loss Rate ↕" : "Trap / Fakeout Risk ↕"}</th>
@@ -3048,10 +2580,17 @@
       const mode = modeOverride || state.tmMode;
       if (mode === "custom") return state.tmCustom[c.id] || "BENCH";
       if (mode === "accuracy") {
-        if (c.accuracy >= 50) return "S";
-        if (c.accuracy >= 45) return "A";
-        if (c.accuracy >= 35) return "B";
-        if (c.accuracy >= 27) return "C";
+        if (c.isTFMode) {
+          if (c.accuracy >= 50) return "S";
+          if (c.accuracy >= 45) return "A";
+          if (c.accuracy >= 35) return "B";
+          if (c.accuracy >= 27) return "C";
+          return "D";
+        }
+        if (c.accuracy >= 36.5) return "S";
+        if (c.accuracy >= 34.5) return "A";
+        if (c.accuracy >= 32.5) return "B";
+        if (c.accuracy >= 31.0) return "C";
         return "D";
       }
       if (mode === "edge") {
@@ -3062,10 +2601,10 @@
           if (c.profitFactor >= 0.80 && c.netR > -8) return "C";
           return "D";
         }
-        if (c.profitFactor >= 2.5 && c.expectancy >= 0.80) return "S";
-        if (c.profitFactor >= 1.8 && c.expectancy >= 0.45) return "A";
-        if (c.profitFactor >= 1.05 && c.expectancy > 0) return "B";
-        if (c.profitFactor >= 0.65) return "C";
+        if (c.profitFactor >= 1.19 && c.expectancy >= 0.13) return "S";
+        if (c.profitFactor >= 1.15 && c.expectancy >= 0.10) return "A";
+        if (c.profitFactor >= 1.00) return "B";
+        if (c.profitFactor >= 0.92) return "C";
         return "D";
       }
       // Default: "stats" (holistic reliability + profitability across S / A / B / C / D)
@@ -3076,10 +2615,10 @@
         if (c.netR > -8 && c.profitFactor >= 0.80) return "C";
         return "D";
       }
-      if (c.score >= 82 && c.accuracy >= 50 && c.profitFactor >= 2.5) return "S";
-      if (c.score >= 71 || (c.accuracy >= 45 && c.profitFactor >= 1.8)) return "A";
-      if (c.expectancy > 0 && c.profitFactor >= 1.05) return "B";
-      if (c.accuracy >= 25 && c.profitFactor >= 0.65) return "C";
+      if (c.score >= 80 && c.profitFactor >= 1.19) return "S";
+      if (c.score >= 75 && c.profitFactor >= 1.15) return "A";
+      if (c.profitFactor >= 1.00) return "B";
+      if (c.profitFactor >= 0.92) return "C";
       return "D";
     }
 
@@ -3124,35 +2663,35 @@
         {
           key: "S",
           name: t("God Tier", "गॉड टियर"),
-          rule: state.tmMode === "accuracy" ? t("WR ≥ 50%", "WR ≥ 50%")
+          rule: state.tmMode === "accuracy" ? (isTF ? t("WR ≥ 50%", "WR ≥ 50%") : t("WR ≥ 36.5%", "WR ≥ 36.5%"))
             : state.tmMode === "edge" ? t("Top PF & Net Edge", "टॉप PF + रिटर्न")
             : isTF ? t("High WR + Big Net R", "बेस्ट WR + हाई R")
-            : t("Score ≥ 82 • PF ≥ 2.5", "स्कोर ≥ 82 • PF ≥ 2.5")
+            : t("Score ≥ 80 • PF ≥ 1.19", "स्कोर ≥ 80 • PF ≥ 1.19")
         },
         {
           key: "A",
           name: t("Elite Edge", "एलीट एज"),
-          rule: state.tmMode === "accuracy" ? t("WR 45–49.9%", "WR 45–49.9%")
+          rule: state.tmMode === "accuracy" ? (isTF ? t("WR 45–49.9%", "WR 45–49.9%") : t("WR 34.5–36.4%", "WR 34.5–36.4%"))
             : isTF ? t("PF ≥ 1.5 • Net ≥ +8R", "PF ≥ 1.5 • +8R")
-            : t("Score ≥ 71 • PF ≥ 1.8", "स्कोर ≥ 71 • PF ≥ 1.8")
+            : t("Score ≥ 75 • PF ≥ 1.15", "स्कोर ≥ 75 • PF ≥ 1.15")
         },
         {
           key: "B",
           name: t("Situational", "कंडीशनल"),
-          rule: state.tmMode === "accuracy" ? t("WR 35–44.9%", "WR 35–44.9%")
-            : t("Positive Exp (PF ≥ 1.05)", "पॉजिटिव एज (PF ≥ 1.05)")
+          rule: state.tmMode === "accuracy" ? (isTF ? t("WR 35–44.9%", "WR 35–44.9%") : t("WR 32.5–34.4%", "WR 32.5–34.4%"))
+            : t("Positive / Breakeven (PF ≥ 1.00)", "पॉजिटिव एज (PF ≥ 1.00)")
         },
         {
           key: "C",
           name: t("Weak / Trap", "कमजोर / ट्रैप"),
-          rule: state.tmMode === "accuracy" ? t("WR 27–34.9%", "WR 27–34.9%")
-            : t("Mild Loss / 40–58% Trap", "हल्का लॉस / हाई ट्रैप")
+          rule: state.tmMode === "accuracy" ? (isTF ? t("WR 27–34.9%", "WR 27–34.9%") : t("WR 31.0–32.4%", "WR 31.0–32.4%"))
+            : t("Negative Exp (PF 0.92–0.99)", "हल्का लॉस (PF 0.92–0.99)")
         },
         {
           key: "D",
           name: t("Avoid Alone", "अकेले से बचें"),
-          rule: state.tmMode === "accuracy" ? t("WR < 27%", "WR < 27%")
-            : t("Lowest Win% & PF", "सबसे कम Win% व PF")
+          rule: state.tmMode === "accuracy" ? (isTF ? t("WR < 27%", "WR < 27%") : t("WR < 31.0%", "WR < 31.0%"))
+            : t("Lowest Net R & PF", "सबसे कम रिटर्न व PF")
         }
       ];
 
